@@ -12,7 +12,7 @@
 
 * **2026年12月**：テイクアウト注文サイト開設しました（[テイクアウト注文サイトを見る](takeout.html)）<br>※テイクアウトのご注文は24時間受け付けています。注文の確認とご連絡、商品の受け渡しは営業時間内に行います。
 * **2026年11月**：公式サイト移設しました（[公式サイト](https://jikaseimen.github.io/jikaseimenkirinji/)）
-* * **2026年11月**：3Dマップサイト開設しました（[3Dマップ](https://jikaseimen.github.io/jikaseimenkirinji/3dmap.html)）
+* **2026年11月**：3Dマップサイト開設しました（[3Dマップ](https://jikaseimen.github.io/jikaseimenkirinji/3dmap.html)）
 * **2023年1月**：TikTok開設しました（[TikTok](https://www.tiktok.com/@jikaseimenkirinji)）
 * **2020年3月**：ウーバーイーツはじめました（[ウーバーイーツ](https://www.ubereats.com/store-browse-uuid/3da01a20-e74a-4f64-a9f1-dcd158757c9c?diningMode=DELIVERY)）
 * **2015年9月**：京都音楽博覧会に出店しました（[はてなブログ](https://jikaseimenkirinji.hatenablog.com/entry/2015/09/21/084851)）
