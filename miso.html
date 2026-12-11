@@ -79,14 +79,27 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 </section>
 
 <style>
-.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px;margin-top:10px}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-areas:"side main" "rel main";grid-template-rows:auto 1fr;gap:8px;margin-top:10px}
+.side{grid-area:side}.main{grid-area:main}
+.rel{grid-area:rel;background:#000;border:4px ridge var(--gy);padding:6px;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.rel .ban{display:block;border:3px outset var(--ye);text-decoration:none;position:relative}
+.rel .ban img{width:100%;height:150px;object-fit:cover;display:block}
+.rel .ban span{position:absolute;left:0;right:0;bottom:0;background:rgba(255,0,0,.85);color:var(--ye);text-align:center;font:800 14px/1.8 "Shippori Mincho B1",serif}
+.rel h3{margin:0 0 6px;background:var(--ye);color:var(--rd);text-align:center;font-size:15px;line-height:1.9;border:2px outset #fff}
+.rel h4{margin:8px 0 2px;color:#fff;font-size:14px;padding:2px 6px;border:2px outset #888}
+.rel ul{margin:0;padding:0;list-style:none}
+.rel li{font-size:14px;line-height:1.5;padding:7px 0;border-bottom:1px dotted #555}
+.rel li::before{content:"≫ ";color:var(--ye)}
+.rel .lang{margin:2px 0;font-size:13px;line-height:2.2}
+.rel .mail{margin:10px 0 0;text-align:center;font-size:12px;color:var(--gr);border-top:3px groove #888;padding-top:6px}
+
 .side{background:var(--gy);border:4px outset #fff;padding:6px;align-self:start;color:#000}
 .side h3{margin:0 0 6px;background:#000080;color:#fff;text-align:center;font-size:14px;line-height:1.9}
 .side a{display:block;color:#000;background:var(--gy);border:2px outset #fff;text-decoration:none;padding:5px 8px;margin-bottom:3px;font-size:14px;min-height:34px}
 .side a::before{content:"■ ";color:#800000}
 .side a:hover,.side a:focus-visible{border-style:inset;background:#a8a8a8;color:#000;outline:none}
 .main{display:grid;gap:8px}
-@media(max-width:680px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr;gap:2px}.side h3{grid-column:1/-1}.side a{margin:0}}
+@media(max-width:680px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main" "rel";grid-template-rows:auto}.rel ul{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}.side{display:grid;grid-template-columns:1fr 1fr;gap:2px}.side h3{grid-column:1/-1}.side a{margin:0}}
 </style>
 <div class="layout">
 <nav class="side" aria-label="メニュー">
@@ -107,6 +120,85 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
   <a href="#tools">厨房ツール</a>
   <a href="#links">リンク</a>
 </nav>
+<aside class="rel" aria-label="自家製麺キリンジ 関連リンク">
+  <h3>◆ 関連リンク集 ◆</h3>
+  <section>
+  <h4 style="background:#800000">お店・メニュー</h4>
+  <ul>
+    <li><a href="./">公式サイト トップ</a></li>
+    <li><a href="3d.html">3Dメニュー</a></li>
+    <li><a href="01-3d.html">こってりカスラーメン</a></li>
+    <li><a href="02-3d.html">あっさりカスラーメン</a></li>
+    <li><a href="03-3d.html">汁無し豚</a></li>
+    <li><a href="04-3d.html">油そば（冷or温）</a></li>
+    <li><a href="aburakasu.html">あぶらかすラーメン メニュー</a></li>
+    <li><a href="takeout.html">テイクアウトメニュー</a></li>
+    <li><a href="3dmap.html">仙台・二日町 3D街案内</a></li>
+    <li><a href="eigyo.html">営業中サイネージ</a></li>
+    <li><a href="live.html">店内サイネージ</a></li>
+  </ul>
+  </section>
+  <a class="ban" href="takeout.html"><img src="miso-kasu.jpg" alt="あぶらかす" loading="lazy"><span>テイクアウト受付中</span></a>
+  <section>
+  <h4 style="background:#006000">ブラウザゲーム</h4>
+  <ul>
+    <li><a href="bouken.html">麺打ち拳 冒険編</a></li>
+    <li><a href="kirinji_kungfu.html">麺打ち拳 ホテル木町編</a></li>
+    <li><a href="hakai.html">麺打ち拳 破壊編</a></li>
+    <li><a href="game.html">あぶらかすキャッチ</a></li>
+    <li><a href="donburi.html">丼チャレンジ</a></li>
+    <li><a href="rules.html">丼チャレンジ 遊び方</a></li>
+    <li><a href="menmatchi.html">麺マッチ</a></li>
+    <li><a href="drone.html">あぶらかす配達ドローン</a></li>
+    <li><a href="now.html">仙台 昔と今 3D</a></li>
+    <li><a href="sendaiwan.html">仙台湾ライブ</a></li>
+  </ul>
+  </section>
+  <a class="ban" href="3d.html"><img src="miso-menu.jpg" alt="メニュー表" loading="lazy"><span>3Dメニューを見る</span></a>
+  <section>
+  <h4 style="background:#000080">ポケモンGO 仙台</h4>
+  <ul>
+    <li><a href="pokemon-wildarea-sendai.html">ワイルドエリア仙台 完全ガイド</a></li>
+    <li><a href="pokemon-wildarea-sendai-news.html">最新情報・更新履歴</a></li>
+    <li><a href="pokemon-wildarea-sendai-family-guide.html">子連れ・ファミリー攻略</a></li>
+    <li><a href="pokemon-wildarea-sendai-netcafe-sauna-onsen.html">ネットカフェ・サウナ・温泉</a></li>
+    <li><a href="pokemon-sendai.html">北四番丁の荷物預かり予約</a></li>
+    <li><a href="ecbo-cloak.html">荷物預かり ecbo cloak</a></li>
+    <li><a href="pokemon-wildarea-report.html">仙台西公園になる9個の理由</a></li>
+    <li><a href="pokemon-wildarea-sendai-column.html">コラム：なぜラーメン屋が</a></li>
+    <li><a href="pokemon-wildarea-sendai-column-v2.html">コラム：ガイドを作った理由</a></li>
+  </ul>
+  </section>
+  <a class="ban" href="3dmap.html"><img src="miso-front.jpg" alt="店先の縦看板" loading="lazy"><span>3D街案内で道順</span></a>
+  <section>
+  <h4 style="background:#604000">厨房ツール</h4>
+  <ul>
+    <li><a href="timer-lp.html">Hands-Free Kitchen Timer</a></li>
+    <li><a href="timer.html">キッチンタイマー本体</a></li>
+    <li><a href="ramen-genka-all.html">ラーメン原価図鑑</a></li>
+    <li><a href="RAMEN_PROMPT.html">RAMEN_PROMPT</a></li>
+    <li><a href="ramen_prompt_lp.html">RAMEN_PROMPT 紹介</a></li>
+    <li><a href="works.html">Claude Code 実績一覧</a></li>
+  </ul>
+  </section>
+  <section>
+  <h4 style="background:#600060">タイマー 多言語版</h4>
+  <p class="lang"><a href="timer-lp-en.html" lang="en">English</a> ｜ <a href="timer-lp-zh.html" lang="zh">中文</a> ｜ <a href="timer-lp-ko.html" lang="ko">한국어</a> ｜ <a href="timer-lp-es.html" lang="es">Español</a> ｜ <a href="timer-lp-fr.html" lang="fr">Français</a> ｜ <a href="timer-lp-de.html" lang="de">Deutsch</a> ｜ <a href="timer-lp-it.html" lang="it">Italiano</a> ｜ <a href="timer-lp-pt.html" lang="pt">Português</a> ｜ <a href="timer-lp-ru.html" lang="ru">Русский</a> ｜ <a href="timer-lp-ar.html" lang="ar">العربية</a> ｜ <a href="timer-lp-hi.html" lang="hi">हिन्दी</a> ｜ <a href="timer-lp-th.html" lang="th">ไทย</a> ｜ <a href="timer-lp-vi.html" lang="vi">Tiếng Việt</a> ｜ <a href="timer-lp-id.html" lang="id">Indonesia</a></p>
+  </section>
+  <section>
+  <h4 style="background:#000">公式SNS・外部</h4>
+  <ul>
+    <li><a href="https://www.tiktok.com/@jikaseimenkirinji">TikTok</a></li>
+    <li><a href="https://www.tiktok.com/@jikaseimenkirinji/video/7707186707363417345">TikTok 駅からの案内動画</a></li>
+    <li><a href="https://www.youtube.com/@%E4%BB%99%E5%8F%B0%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%E3%82%AD%E3%83%AA%E3%83%B3%E3%82%B8">YouTube</a></li>
+    <li><a href="https://x.com/ramen_after_all">X（旧Twitter）</a></li>
+    <li><a href="https://jikaseimenkirinji.hatenablog.com/">はてなブログ</a></li>
+    <li><a href="https://jikaseimenkirinji.hatenablog.com/entry/2015/09/21/084851">京都音楽博覧会 出店記</a></li>
+    <li><a href="https://www.ubereats.com/store-browse-uuid/3da01a20-e74a-4f64-a9f1-dcd158757c9c?diningMode=DELIVERY">ウーバーイーツ</a></li>
+  </ul>
+  </section>
+  <p class="mail">ご連絡は<br>jikaseimen@gmail.com</p>
+</aside>
 <div class="main">
 
 <style>
