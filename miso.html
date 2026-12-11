@@ -34,6 +34,10 @@ h2{font-size:clamp(30px,5vw,46px)}
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.photo{margin:0;position:relative;justify-self:center;width:100%;max-width:520px}
+.photo img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.photo .badge{position:absolute;top:-14px;left:-10px;width:112px;height:112px;border-radius:50%;background:var(--yel);color:#c8102e;display:grid;place-items:center;text-align:center;font:400 22px/1.15 "Dela Gothic One",sans-serif;transform:rotate(-10deg);box-shadow:4px 6px 0 rgba(0,0,0,.35)}
+.movie{display:grid;justify-items:center;gap:18px;text-align:center;padding-top:0}
 .machine{background:#141010;border-radius:22px;padding:18px 18px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 2px 0 #3a3030;max-width:430px;justify-self:center;width:100%}
 .machine .slot{display:flex;justify-content:space-between;align-items:center;color:#b9aaa0;font-size:13px;padding:0 4px 10px}
 .machine .slot b{width:46px;height:8px;border-radius:4px;background:#000;box-shadow:inset 0 1px 2px #000}
@@ -51,17 +55,14 @@ h2{font-size:clamp(30px,5vw,46px)}
 .chips li.hot{background:var(--mint);border-color:var(--mint);color:#062a22}
 .until{display:flex;align-items:baseline;gap:14px;border-top:2px solid rgba(255,255,255,.25);padding-top:18px}
 .until strong{font-family:"Dela Gothic One",sans-serif;font-size:clamp(30px,4vw,42px);color:var(--yel);line-height:1}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{order:-1}.machine{max-width:380px}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.photo{max-width:440px}.photo .badge{width:92px;height:92px;font-size:18px;left:0}.machine{max-width:380px}}
 </style>
 <header class="band">
   <div class="wrap hero">
-    <div class="machine">
-      <div class="slot"><span>自家製麺キリンジ</span><b></b></div>
-      <div class="screen">
-        <video id="v" src="miso-video.mp4" poster="miso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="限定みそラーメンの告知動画"></video>
-        <button class="snd" id="snd" type="button" aria-pressed="false">音を出す</button>
-      </div>
-    </div>
+    <figure class="photo">
+      <img src="miso-ramen.jpg" alt="限定みそラーメン。山盛りのヤサイに辛味噌がのった一杯" width="864" height="1150" fetchpriority="high">
+      <span class="badge">2月まで<br>限定</span>
+    </figure>
     <div class="txt">
       <p class="shop">仙台・二日町　自家製麺キリンジ</p>
       <div class="ticket"><h1>限定みそラーメン</h1><span class="p">1,150円</span></div>
@@ -73,6 +74,17 @@ h2{font-size:clamp(30px,5vw,46px)}
     </div>
   </div>
 </header>
+
+<section class="band movie">
+  <h2>動画で見る</h2>
+  <div class="machine">
+      <div class="slot"><span>自家製麺キリンジ</span><b></b></div>
+      <div class="screen">
+        <video id="v" src="miso-video.mp4" poster="miso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="限定みそラーメンの告知動画"></video>
+        <button class="snd" id="snd" type="button" aria-pressed="false">音を出す</button>
+      </div>
+    </div>
+</section>
 
 <style>
 .paper{background:var(--card);color:var(--cardink)}
