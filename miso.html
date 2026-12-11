@@ -142,6 +142,19 @@ body{animation:bgmove 10s linear infinite}
 .mise td{animation:cblink 3s steps(1) infinite}
 .foot td{animation:hue 5s linear infinite,bl 2s steps(2,start) infinite}
 .upd{animation:bl 1s steps(2,start) infinite}
+
+.counter{margin:8px auto;text-align:center;font-size:17px;color:#fff}
+.counter .digits{display:inline-flex;gap:3px;vertical-align:middle;padding:4px;background:#111;border:3px inset #888;margin:0 6px}
+.counter .d{display:inline-block;width:30px;height:42px;line-height:42px;background:#000;border:1px solid #333;font:800 32px/42px "Courier New",monospace;text-align:center}
+.counter .d:nth-child(4n+1){color:#39ff14;text-shadow:0 0 4px #39ff14,0 0 10px #39ff14}
+.counter .d:nth-child(4n+2){color:#ff2bd6;text-shadow:0 0 4px #ff2bd6,0 0 10px #ff2bd6}
+.counter .d:nth-child(4n+3){color:#00ffff;text-shadow:0 0 4px #0ff,0 0 10px #0ff}
+.counter .d:nth-child(4n){color:#ffff00;text-shadow:0 0 4px #ff0,0 0 10px #ff0}
+.counter .d{animation:glow2 1.2s ease-in-out infinite alternate}
+@keyframes glow2{to{filter:brightness(1.6)}}
+.counter .kiri{display:none;margin-top:4px;font:800 22px "Shippori Mincho B1",serif;color:#ff0;background:#f00;padding:2px 10px;animation:bl .7s steps(2,start) infinite}
+.counter.hit .kiri{display:inline-block}
+.counter small{display:block;color:#aaa;font-size:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -163,6 +176,9 @@ body{animation:bgmove 10s linear infinite}
 <div class="page">
 <p class="upd">◆最終更新日 2026.12.11　◆ since 2006.12　◆ 自家製麺キリンジ ホームページ</p>
 <div class="hyo" aria-hidden="true"></div>
+<div class="counter" id="counter" aria-live="polite">あなたは<span class="digits" id="digits"><span class="d">-</span><span class="d">-</span><span class="d">-</span><span class="d">-</span><span class="d">-</span><span class="d">-</span><span class="d">-</span></span>人目のお客様です
+  <br><span class="kiri">☆★キリ番おめでとうございます！メールでご報告ください★☆</span>
+  <small>（2026.12.11 設置）</small></div>
 <h1 class="rainbow">ようこそ自家製麺キリンジへ</h1>
 <p class="welcome">〜 仙台・二日町の、あぶらかすのカスラーメンの店です 〜</p>
 
@@ -745,6 +761,14 @@ body{animation:bgmove 10s linear infinite}
 
 <a class="sticker" href="#top">2月まで<br>限定！</a>
 <script>
+{
+  const box=document.getElementById('counter'), dg=document.getElementById('digits');
+  const show=n=>{const s=String(n).padStart(7,'0');dg.innerHTML='';for(const ch of s){const e=document.createElement('span');e.className='d';e.textContent=ch;dg.appendChild(e)}
+    const t=String(n);if(n>0&&(/^\d0{2,}$/.test(t)||/^(\d)\1{2,}$/.test(t)))box.classList.add('hit')};
+  let seen=false;try{seen=sessionStorage.getItem('kirinji-miso-count')==='1'}catch(e){}
+  const url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/jikaseimenkirinji/miso-page';
+  fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(typeof j.value==='number'){show(j.value);try{sessionStorage.setItem('kirinji-miso-count','1')}catch(e){}}}).catch(()=>{});
+}
 {
   const v = document.getElementById('v');
   const b = document.getElementById('snd');
