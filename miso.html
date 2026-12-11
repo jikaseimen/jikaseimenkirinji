@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>限定みそラーメン｜自家製麺キリンジ</title>
+<meta name="description" content="自家製麺キリンジの限定みそラーメン。新鮮ヤサイ、ラード、味噌、辛味噌、あぶらかす。1,150円、麺大盛無料、2月まで。">
+<meta property="og:title" content="限定みそラーメン｜自家製麺キリンジ">
+<meta property="og:description" content="新鮮ヤサイ、ラード、味噌、辛味噌、あぶらかす。1,150円、麺大盛無料、2月まで。">
+<meta property="og:image" content="https://jikaseimen.github.io/jikaseimenkirinji/miso-poster.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 質実剛健。短い断定文、店主の一人称。
+   IDEA: 券売機に貼った手書きの黄色い食券札。
+   PICTURE: 縦型の告知動画を、札を貼った黒い券売機の枠に収める。
+   COLOUR and TYPE: 深紅の地、食券札の黄、動画のミントを差し色に。Dela Gothic One + Zen Kaku Gothic New。
+   LAYOUT: 1画面目は動画と見出し。下に中身、食べ方、注文、店舗の帯。 */
+:root{color-scheme:light dark;--bg:light-dark(#8c0b1f,#3a0710);--ink:#fff7ea;--sub:light-dark(#ffd9c9,#e9c3b6);--card:light-dark(#fff7ea,#1d0a0d);--cardink:light-dark(#1a1210,#fff3e6);--yel:#ffd200;--mint:#1fb996;--line:light-dark(#e8d8c4,#4a2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,5vw,46px)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.machine{background:#141010;border-radius:22px;padding:18px 18px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 2px 0 #3a3030;max-width:430px;justify-self:center;width:100%}
+.machine .slot{display:flex;justify-content:space-between;align-items:center;color:#b9aaa0;font-size:13px;padding:0 4px 10px}
+.machine .slot b{width:46px;height:8px;border-radius:4px;background:#000;box-shadow:inset 0 1px 2px #000}
+.screen{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:12px;bottom:12px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(0,0,0,.65);color:#fff;font:700 15px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.snd:focus-visible,.btn:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.shop{font-weight:700;color:var(--sub);margin:0 0 14px;font-size:17px}
+.ticket{display:inline-block;background:var(--yel);color:#1a1210;padding:18px 26px 14px;transform:rotate(-2deg);box-shadow:6px 8px 0 rgba(0,0,0,.35);margin-bottom:26px}
+.ticket h1{font-size:clamp(40px,6.6vw,72px)}
+.ticket .p{display:block;text-align:right;font-family:"Dela Gothic One",sans-serif;font-size:clamp(26px,3.6vw,38px);margin-top:4px}
+.lead{font-size:18px;max-width:30em;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700}
+.chips li.hot{background:var(--mint);border-color:var(--mint);color:#062a22}
+.until{display:flex;align-items:baseline;gap:14px;border-top:2px solid rgba(255,255,255,.25);padding-top:18px}
+.until strong{font-family:"Dela Gothic One",sans-serif;font-size:clamp(30px,4vw,42px);color:var(--yel);line-height:1}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .txt{order:-1}.machine{max-width:380px}}
+</style>
+<header class="band">
+  <div class="wrap hero">
+    <div class="machine">
+      <div class="slot"><span>自家製麺キリンジ</span><b></b></div>
+      <div class="screen">
+        <video id="v" src="miso-video.mp4" poster="miso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="限定みそラーメンの告知動画"></video>
+        <button class="snd" id="snd" type="button" aria-pressed="false">音を出す</button>
+      </div>
+    </div>
+    <div class="txt">
+      <p class="shop">仙台・二日町　自家製麺キリンジ</p>
+      <div class="ticket"><h1>限定みそラーメン</h1><span class="p">1,150円</span></div>
+      <p class="lead">新鮮ヤサイ、ラード、味噌、辛味噌、あぶらかす。全部入れた一杯を出します。途中からニンニクと生姜を入れて、ガッツリ食べてください。</p>
+      <ul class="chips">
+        <li class="hot">麺大盛無料</li><li>辛味噌付き</li><li>あぶらかす入り</li><li>ニンニク・生姜 入れ放題</li>
+      </ul>
+      <div class="until"><strong>2月まで</strong><span>期間限定で出します。</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.paper{background:var(--card);color:var(--cardink)}
+.paper h2{margin-bottom:28px}
+.parts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid var(--cardink);margin:0;padding:0;list-style:none}
+.parts li{padding:22px 18px 8px 0;border-right:1px solid var(--line);padding-left:18px}
+.parts li:first-child{padding-left:0}.parts li:last-child{border-right:0}
+.parts h3{font-size:24px;margin-bottom:8px}
+.parts p{margin:0;font-size:15.5px}
+@media(max-width:900px){.parts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.parts li{border-right:0;border-bottom:1px solid var(--line);padding:18px 0}}
+@media(max-width:520px){.parts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper">
+  <div class="wrap">
+    <h2>中身は5つ</h2>
+    <ul class="parts">
+      <li><h3>新鮮ヤサイ</h3><p>ヤサイは中華鍋で炒めて、山盛りにのせます。</p></li>
+      <li><h3>ラード</h3><p>ヤサイはラードで炒めます。</p></li>
+      <li><h3>味噌</h3><p>味噌のラーメンです。</p></li>
+      <li><h3>辛味噌</h3><p>辛味噌が付きます。溶かして辛さを足します。</p></li>
+      <li><h3>あぶらかす</h3><p>うちの看板のあぶらかすを入れます。</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.kasu{background:#140c08;color:#fff3e6}
+.kasu .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kasu img{width:100%;height:auto;display:block;border-radius:14px;max-height:620px;object-fit:cover}
+.kasu h2{color:var(--yel);margin-bottom:18px}
+.kasu p{margin:0 0 12px;font-size:17px;max-width:30em}
+.kasu .tag{display:inline-block;border:2px solid var(--yel);color:var(--yel);border-radius:999px;padding:4px 14px;font-weight:700;margin-bottom:16px}
+@media(max-width:760px){.kasu .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band kasu">
+  <div class="wrap">
+    <img src="miso-kasu.jpg" alt="丼の上に舞うあぶらかす" width="747" height="1000" loading="lazy">
+    <div>
+      <span class="tag">東北で唯一のあぶらかす専門店</span>
+      <h2>あぶらかすが入るのは、ラーメンだけ</h2>
+      <p>あぶらかすは、うちの看板です。限定みそラーメンにも入れます。</p>
+      <p>テイクアウトのあぶらかすも出しています。</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(0,0,0,.22);border-radius:16px;padding:24px 22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yel);color:#1a1210;font:400 22px "Dela Gothic One",sans-serif;margin-bottom:14px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;color:var(--sub)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>食べ方</h2>
+    <ol class="steps">
+      <li><h3>まずそのまま</h3><p>最初は辛味噌を溶かさずに食べてください。</p></li>
+      <li><h3>辛味噌を溶かす</h3><p>途中で辛味噌をスープに溶かします。</p></li>
+      <li><h3>ニンニクと生姜</h3><p>入れ放題です。好きなだけ入れて、ガッツリ仕上げてください。</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.order ol{margin:20px 0 0;padding-left:1.4em}
+.order li{margin-bottom:10px;font-size:17px}
+.order li b{background:var(--yel);color:#1a1210;padding:0 6px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:6.5em;font-weight:900;padding-right:12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--cardink);color:var(--card);font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--cardink);border:2px solid var(--cardink)}
+.sizes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:24px 0 18px}
+.sizes div{border:3px solid var(--cardink);border-radius:14px;padding:14px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sizes span{font-weight:900;font-size:18px}
+.sizes b{font:400 30px "Dela Gothic One",sans-serif}
+.sizes .free{background:var(--yel);border-color:var(--yel);color:#1a1210}
+.sizes i{font-style:normal;background:#c8102e;color:#fff;border-radius:6px;padding:2px 10px;font-weight:900}
+.rice{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.rice img{width:96px;height:128px;object-fit:cover;border-radius:10px;flex:none}
+.rice p{margin:0;font-size:17px}
+.note{font-size:14px;opacity:.8;margin:0}
+.front{width:100%;height:auto;display:block;border-radius:14px;margin-bottom:18px;max-height:420px;object-fit:cover}
+@media(max-width:760px){.order{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band paper">
+  <div class="wrap order">
+    <div>
+      <h2>注文の仕方</h2>
+      <ol>
+        <li>券売機で<b>みそラーメン 1,150円</b>の食券を買います。</li>
+        <li>食券を渡すときに「大盛」と伝えてください。大盛は無料です。</li>
+        <li>お支払いは現金のみです。カード手数料がない分を価格に回しています。</li>
+      </ol>
+      <div class="sizes">
+        <div><span>並盛</span><b>200g</b></div>
+        <div class="free"><span>大盛</span><b>250g</b><i>無料</i></div>
+      </div>
+      <div class="rice"><img src="miso-rice.jpg" alt="木札に貼られたライス100円の札" width="525" height="700" loading="lazy"><p><b>ライス 100円</b>もあります。スープと一緒にどうぞ。</p></div>
+      <p class="note">店内の撮影は、ラーメンのみでお願いします。</p>
+    </div>
+    <div>
+      <h2>お店</h2>
+      <img class="front" src="miso-front.jpg" alt="自家製麺キリンジの店先。黒地に白文字の縦看板" width="675" height="900" loading="lazy">
+      <table>
+        <tr><th>店名</th><td>自家製麺キリンジ</td></tr>
+        <tr><th>住所</th><td>宮城県仙台市青葉区二日町15-15<br>第2石原ビル 101</td></tr>
+        <tr><th>アクセス</th><td>地下鉄南北線 北四番丁駅 南1出入口から徒歩約2分（約360m）。黒い縦看板が目印です。</td></tr>
+        <tr><th>営業時間</th><td><span class="nw">11:00〜14:00</span>　<span class="nw">17:00〜20:00</span></td></tr>
+        <tr><th>定休日</th><td>木曜日</td></tr>
+        <tr><th>支払い</th><td>現金のみ</td></tr>
+        <tr><th>駐車場</th><td>ありません</td></tr>
+      </table>
+      <div class="btns">
+        <a class="btn" href="https://jikaseimen.github.io/jikaseimenkirinji/3dmap.html">3Dマップで道順を見る</a>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%E3%82%AD%E3%83%AA%E3%83%B3%E3%82%B8%20%E4%BB%99%E5%8F%B0">Googleマップ</a>
+        <a class="btn alt" href="./">公式サイトトップ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.menu img{width:100%;height:auto;display:block;border-radius:14px}
+.menu .pics{display:grid;gap:14px}
+.menu h2{margin-bottom:16px}
+.menu ul{margin:0 0 20px;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px}
+.menu li{border-bottom:1px solid rgba(255,255,255,.25);padding:8px 0;font-weight:700;font-size:18px}
+.menu p{color:var(--sub);margin:0 0 18px}
+.menu .btn{background:var(--yel);color:#1a1210}
+.menu .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+@media(max-width:760px){.menu .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band menu">
+  <div class="wrap">
+    <div class="pics">
+      <img src="miso-menu.jpg" alt="自家製麺キリンジのメニュー表。こってり、あっさり、汁無し豚、油そば" width="1000" height="1000" loading="lazy">
+    </div>
+    <div>
+      <h2>いつものメニューも出しています</h2>
+      <ul><li>こってり</li><li>あっさり</li><li>汁無し豚</li><li>油そば（冷・温）</li></ul>
+      <p>ニンニクと生姜は、どのメニューでも入れ放題です。食券を渡すときに「大盛」などを口頭で伝えてください。</p>
+      <img src="miso-splash.jpg" alt="丼から持ち上がる自家製麺とあぶらかす" width="900" height="900" loading="lazy" style="margin-bottom:18px">
+      <div class="btns">
+        <a class="btn" href="https://jikaseimen.github.io/jikaseimenkirinji/3d.html">メニュー表を見る</a>
+        <a class="btn alt" href="https://jikaseimen.github.io/jikaseimenkirinji/takeout.html">テイクアウト注文</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{text-align:center}
+footer .sns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+footer .sns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}
+footer .sns a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+footer .big{font-family:"Dela Gothic One",sans-serif;font-size:clamp(28px,4.5vw,44px);line-height:1.2}
+footer .big span{color:var(--yel)}
+footer p{margin:8px 0 0;color:var(--sub)}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <div class="big">限定みそラーメン　<span>2月まで</span></div>
+    <p>自家製麺キリンジ　木曜定休・現金のみ</p>
+    <div class="sns">
+      <a href="https://www.tiktok.com/@jikaseimenkirinji">TikTok</a>
+      <a href="https://www.youtube.com/@%E4%BB%99%E5%8F%B0%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%E3%82%AD%E3%83%AA%E3%83%B3%E3%82%B8">YouTube</a>
+      <a href="https://x.com/ramen_after_all">X</a>
+      <a href="https://jikaseimenkirinji.hatenablog.com/">ブログ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const v = document.getElementById('v');
+  const b = document.getElementById('snd');
+  b.addEventListener('click', () => {
+    v.muted = !v.muted;
+    b.textContent = v.muted ? '音を出す' : '音を消す';
+    b.setAttribute('aria-pressed', String(!v.muted));
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  });
+  const p0 = v.play();
+  if (p0 && p0.catch) p0.catch(() => {});
+}
+</script>
+</body>
+</html>

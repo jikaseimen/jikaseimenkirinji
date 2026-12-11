@@ -1,5 +1,14 @@
 <a href="https://jikaseimen.github.io/jikaseimenkirinji/takeout.html"><img src="takeout-banner.jpg" alt="自家製麺キリンジ テイクアウトメニュー（かすめし）。ご来店頂いてからのご注文でもOKです。" width="100%" style="display:block;margin:0 auto 1em;"></a>
 
+<div style="background:#8c0b1f;color:#fff7ea;border-radius:14px;padding:16px;margin:0 auto 1em;text-align:center;">
+  <p style="margin:0 0 4px;font-weight:900;font-size:1.5em;">限定みそラーメン 1,150円</p>
+  <p style="margin:0 0 12px;">新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす。麺大盛無料。<b style="color:#ffd200;">2月まで</b></p>
+  <div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;margin:0 auto 12px;">
+    <video src="miso-video.mp4" poster="miso-poster.jpg" autoplay loop muted playsinline controls preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:10px;background:#000;"></video>
+  </div>
+  <a href="miso.html" style="display:inline-block;background:#ffd200;color:#1a1210;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;">限定みそラーメンのページを見る</a>
+</div>
+
 <div style="position:relative;width:100%;aspect-ratio:16/9;margin:0 auto 1em;">
   <iframe src="https://www.youtube-nocookie.com/embed/7vxkwY1di5E" title="自家製麺キリンジ" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
@@ -10,6 +19,7 @@
 
 ## 📰 最新ニュース
 
+* **2026年12月**：限定みそラーメン（1,150円・麺大盛無料）を2月まで販売します（[限定みそラーメンのページを見る](miso.html)）
 * **2026年12月**：テイクアウト注文サイト開設しました（[テイクアウト注文サイトを見る](takeout.html)）<br>※テイクアウトのご注文は24時間受付。注文の確認とご連絡、商品の受け渡しは営業時間内に行います。
 * **2026年11月**：公式サイト移設しました（[公式サイト](https://jikaseimen.github.io/jikaseimenkirinji/)）
 * **2026年11月**：3Dマップサイト開設しました（[3Dマップ](https://jikaseimen.github.io/jikaseimenkirinji/3dmap.html)）
