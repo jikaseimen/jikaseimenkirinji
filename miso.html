@@ -299,14 +299,128 @@ body{animation:bgmove 10s linear infinite}
 .k1{background:#a00000}.k2{background:#000080}.k3{background:#a00000}.k4{background:#006000}.k5{background:#600080}.k6{background:#804000}
 @media(max-width:560px){.cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
-<h3 class="bar g" id="nakami">◎ 中身は5つ ◎</h3>
-<div class="cells">
-  <div class="cell k1"><h4>新鮮ヤサイ</h4><img src="miso-cabbage.jpg" alt="紙袋に入ったキャベツ" loading="lazy"><p>山盛りにのせます。</p></div>
-  <div class="cell k2"><h4>ラード</h4><img src="miso-wok.jpg" alt="中華鍋でヤサイを炒めているところ" loading="lazy"><p>ヤサイはラードで炒めます。</p></div>
-  <div class="cell k3"><h4>味噌</h4><img src="miso-ramen.jpg" alt="みそラーメンの丼" loading="lazy" style="object-position:50% 70%"><p>味噌のラーメンです。</p></div>
-  <div class="cell k4"><h4>辛味噌</h4><img src="miso-ramen.jpg" alt="丼にのった辛味噌" loading="lazy" style="object-position:62% 22%"><p>辛味噌が付きます。</p></div>
-  <div class="cell k5"><h4>あぶらかす</h4><img src="miso-kasu.jpg" alt="あぶらかす" loading="lazy"><p>うちの看板です。</p></div>
-  <div class="cell k6"><h4>自家製麺</h4><img src="miso-noodle.jpg" alt="箸で持ち上げた自家製麺" loading="lazy"><p>麺は自家製。大盛無料。</p></div>
+<style>
+.tana{display:grid;grid-template-columns:26px minmax(0,1fr);background:#000}
+.tate{writing-mode:vertical-rl;background:linear-gradient(#8a8aff,#d0d0ff,#8a8aff);color:#fff;font:italic 800 18px/26px "Shippori Mincho B1",serif;letter-spacing:.2em;overflow:hidden;white-space:nowrap;text-shadow:1px 1px 0 #00f;animation:tateflow 6s linear infinite}
+@keyframes tateflow{from{text-indent:0}to{text-indent:-200px}}
+.thead{background:#ff00cc;border:2px solid #fff;text-align:center;padding:8px}
+.thead .im{display:flex;justify-content:center;align-items:center;gap:10px}
+.thead img{width:70px;height:70px;object-fit:cover;border:2px solid #fff}
+.thead h3{margin:0;font-size:clamp(28px,6vw,46px);color:#fff;letter-spacing:.06em;text-shadow:3px 3px 0 #000}
+.thead p{margin:4px 0 0;color:#000;font-size:18px}
+.tline{margin:0;padding:8px;text-align:center;background:#000;color:var(--gr);font-size:19px}
+.tline em{font-style:normal;color:var(--rd)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:6px double var(--cy)}
+.tgrid .tc:nth-child(3n+1),.tgrid .tc:nth-child(3n+2),.tgrid .tc:nth-child(3n){border-bottom:6px double var(--cy)}
+.tc{padding:8px 6px;text-align:center;min-height:250px}
+.tc.r{background:#cc0000}.tc.l{background:#9999cc}
+.tq{margin:0;color:var(--ye);font-size:15px}
+.tc.l .tq{color:#fff}
+.ts{margin:0 0 4px;color:#fff;font-size:14px}
+.tp{display:flex;align-items:center;justify-content:center;gap:4px}
+.tp img{width:62%;height:120px;object-fit:cover;border:2px solid #fff;background:#fff}
+.fl{display:inline-block;width:26px;height:18px;background:radial-gradient(circle at 50% 50%,#e00 0 4.5px,#fff 5px);border:1px solid #999;box-shadow:1px 1px 0 #000;flex:none;animation:wob 1.2s ease-in-out infinite}
+.ya{color:var(--ye);font-size:24px;text-shadow:1px 1px 0 #000;animation:ar .6s ease-in-out infinite alternate}
+@keyframes ar{to{transform:translateX(-6px)}}
+.tb{margin:6px 0 0;color:var(--ye);font-size:15px}
+.tc.l .tb{color:#ff3c3c}
+.tc .tb a{color:#000080}
+.cm{display:inline-block;margin:6px 0 0;background:#000;color:#ff2020;font:800 22px/1.2 "Shippori Mincho B1",serif;padding:2px 10px;-webkit-text-stroke:1px #fff;animation:bl 1s steps(2,start) infinite}
+.cm.y{color:var(--ye);-webkit-text-stroke:0;background:transparent;font-size:24px;text-shadow:2px 2px 0 #000}
+.nw2{margin:4px 0 0;color:var(--ye);font:italic 800 16px "Shippori Mincho B1",serif;animation:cblink 1s steps(1) infinite}
+.fire2{display:inline-block;color:#ff8a00;animation:fl .4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(1.3) rotate(10deg)}}
+.tband{position:relative;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='80'%3E%3Ctext x='4' y='52' font-size='26' font-family='serif' font-weight='900' fill='%23ffffff' fill-opacity='.28' transform='rotate(-20 70 40)'%3E%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%3C/text%3E%3C/svg%3E");padding:14px 8px;text-align:center;animation:bgmove 8s linear infinite}
+.tband p{margin:0 0 6px;color:#fff;font-size:18px}
+.tband .bg2{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px 18px;font:800 clamp(24px,5vw,36px)/1.2 "Shippori Mincho B1",serif}
+.tband .bg2 span:first-child{color:var(--gr);text-shadow:2px 2px 0 #060}
+.tband .bg2 span:last-child{color:var(--mg);text-shadow:2px 2px 0 #600}
+@media(max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tgrid .tc{border-bottom:6px double var(--cy)}.tc{min-height:0}.tana{grid-template-columns:18px minmax(0,1fr)}.tate{font-size:13px;line-height:18px}}
+</style>
+<div class="tana" id="nakami">
+  <div class="tate" aria-hidden="true">kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji</div>
+  <div>
+    <div class="thead">
+      <div class="im"><img src="miso-ramen.jpg" alt="" loading="lazy"><h3>限定みそラーメン</h3><img src="miso-kasu.jpg" alt="" loading="lazy"></div>
+      <p>1,150円：提供期間 2月まで</p>
+    </div>
+    <p class="tline">★限定みそラーメン、<em>辛味噌付き・あぶらかす入り</em>は店内で、ご来店下さい <b class="ya" aria-hidden="true">←</b></p>
+    <div class="tgrid">
+  <div class="tc r">
+    <p class="tq">＝新鮮ヤサイ＝</p><p class="ts">山盛りにのせます</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-cabbage.jpg" alt="紙袋に入ったキャベツ" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="cm">ご来店下さい</p>
+    <p class="tb">限定みそラーメン 1,150円</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝ラード＝</p><p class="ts">ヤサイはラードで炒めます</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-wok.jpg" alt="中華鍋でヤサイを炒めているところ" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">ラード×味噌</p>
+  </div>
+  <div class="tc r">
+    <p class="tq">＝味噌×辛味噌＝</p><p class="ts">辛味噌が付きます</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-ramen.jpg" alt="辛味噌がのった丼" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">途中で溶かしてガッツリと</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝あぶらかす＝</p><p class="ts">ラーメンにだけ入ります</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-kasu.jpg" alt="あぶらかす" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">東北で唯一のあぶらかす専門店</p>
+  </div>
+  <div class="tc r">
+    <p class="tq">＝自家製麺＝</p><p class="ts">麺は自家製</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-noodle.jpg" alt="箸で持ち上げた自家製麺" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="nw2">NEW <span class="fire2">✸</span></p><p class="cm y">麺大盛無料！</p>
+    <p class="tb">並盛200g　大盛250g</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝ニンニク・生姜＝</p><p class="ts">無料トッピング</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-m-ninniku.jpg" alt="山盛りのニンニク" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">入れ放題！</p>
+  </div>
+    </div>
+    <div class="tband">
+      <p>★あぶらかすはラーメンにだけ入ります、ご来店下さい</p>
+      <div class="bg2"><span>麺大盛無料</span><span>ニンニク・生姜 入れ放題</span></div>
+    </div>
+    <div class="tgrid" id="menu">
+  <div class="tc r">
+    <p class="tq">＝こってり＝</p><p class="ts">あぶらかすのカスラーメン</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-m-kotteri.jpg" alt="こってりカスラーメン" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">濃厚な背脂と旨みたっぷりの一杯。</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝あっさり＝</p><p class="ts">あぶらかすのカスラーメン</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-m-assari.jpg" alt="あっさりカスラーメン" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">すっきりしたスープと自家製麺の旨み。</p>
+  </div>
+  <div class="tc r">
+    <p class="tq">＝汁無し豚＝</p><p class="ts">タレと極太麺</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-m-shirunashi.jpg" alt="汁無し豚" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">タレと極太麺の絡みがクセになる一杯。</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝油そば＝</p><p class="ts">冷or温</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-m-aburasoba.jpg" alt="油そば" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb">特製ダレと香り油が決め手の油そば。</p>
+  </div>
+  <div class="tc r">
+    <p class="tq">＝ライス＝</p><p class="ts">100円</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-rice.jpg" alt="ライス100円の札" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="cm">100円</p>
+    <p class="tb">スープと一緒にどうぞ</p>
+  </div>
+  <div class="tc l">
+    <p class="tq">＝テイクアウト＝</p><p class="ts">24時間受付</p>
+    <div class="tp"><i class="fl" aria-hidden="true"></i><img src="miso-front.jpg" alt="店先の縦看板" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
+    <p class="tb"><a href="takeout.html">テイクアウト注文サイト</a></p>
+  </div>
+    </div>
+    <div class="tband">
+      <p>★食券を渡すときに「大盛」などを口頭で伝えてください</p>
+      <div class="bg2"><span>現金のみ</span><span>木曜定休</span></div>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -421,24 +535,6 @@ body{animation:bgmove 10s linear infinite}
   </div>
 </section>
 
-<style>
-.menu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;background:#000040;border:4px ridge var(--cy);padding:10px;align-items:center}
-.menu img{width:100%;height:auto;display:block;border:3px ridge #fff}
-.menu ul{margin:0 0 8px;padding:0;list-style:none}
-.menu li{font-size:20px;color:var(--ye)}
-.menu li::before{content:"→ ";color:var(--rd)}
-.menu p{margin:0 0 8px;font-size:14px}
-@media(max-width:560px){.menu{grid-template-columns:minmax(0,1fr)}}
-</style>
-<h3 class="bar c" id="menu">◇ いつものメニュー ◇</h3>
-<section class="menu">
-  <img src="miso-menu.jpg" alt="メニュー表。こってり、あっさり、汁無し豚、油そば" loading="lazy" width="1000" height="1000">
-  <div>
-    <ul><li>こってり</li><li>あっさり</li><li>汁無し豚</li><li>油そば（冷・温）</li></ul>
-    <p>無料トッピングのニンニク・生姜は入れ放題。食券を渡すときに「大盛」などを口頭で伝えてください。</p>
-    <a class="btn" href="3d.html">メニュー表を見る</a>
-  </div>
-</section>
 
 <style>
 .take{background:#ffffcc;color:#000;border:4px ridge var(--mg);padding:12px;text-align:center}
@@ -465,7 +561,7 @@ body{animation:bgmove 10s linear infinite}
 <h3 class="bar r" id="mise">★ 店舗情報・アクセス ★</h3>
 <section class="mise">
   <div>
-    <img src="miso-front.jpg" alt="店先。黒地に白文字の縦看板「自家製麺キリンジ」" loading="lazy" width="675" height="900">
+    <img src="miso-front.jpg" alt="店先。黒地に白文字の縦看板「自家製麺キリンジ」" loading="lazy" width="525" height="700">
     <p style="margin:6px 0 0;color:#c00"><b>→ 黒い縦看板が目印！</b></p>
   </div>
   <table>
