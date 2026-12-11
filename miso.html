@@ -108,6 +108,40 @@ body{animation:bgmove 10s linear infinite}
 .marq.r{background:#600060;color:#0ff;border-color:#f0f}
 .sticker{position:fixed;right:10px;bottom:10px;z-index:9;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#ff0;color:#f00;border:4px solid #f00;font:800 16px/1.15 "Shippori Mincho B1",serif;text-decoration:none!important;box-shadow:3px 3px 0 #000;animation:wob 1s ease-in-out infinite}
 .sticker:hover{background:#0ff;color:#00f}
+
+.rules{margin:10px 0;border:6px ridge #f00;background:#ffff00;color:#f00;text-align:center;padding:10px;animation:bcol 1s steps(1) infinite}
+.rules h3{margin:0 0 6px;color:#000080;font-size:clamp(18px,3.6vw,24px)}
+.rules .big1{display:block;margin:6px 0;font:800 clamp(30px,7.5vw,56px)/1.15 "Shippori Mincho B1",serif;color:#ff0000;text-shadow:3px 3px 0 #000;animation:bl .8s steps(2,start) infinite}
+.rules .big1.b2{color:#0000ff;text-shadow:3px 3px 0 #fff,5px 5px 0 #000;animation-delay:.4s}
+.rules p{margin:4px 0;color:#000;font-size:15px}
+.rules img{display:block;margin:6px auto;border:2px solid #000}
+.rules code{background:#fff;color:#000;padding:2px 6px;font-size:13px;border:1px inset #888;word-break:break-all;display:inline-block}
+.led{overflow:hidden;white-space:nowrap;margin:8px 0;padding:6px 0;background:#000;border:4px ridge #555;
+ background-image:radial-gradient(#222 30%,transparent 32%);background-size:4px 4px}
+.led span{display:inline-block;padding-left:100%;font:800 26px/1.2 "Shippori Mincho B1",serif;color:#ff8c00;text-shadow:0 0 6px #ff4000;animation:mq 14s linear infinite}
+.led.g span{color:#39ff14;text-shadow:0 0 6px #0f0;animation-duration:11s;animation-direction:reverse}
+.led.r span{color:#ff2020;text-shadow:0 0 6px #f00;animation-duration:9s}
+.koji{margin:10px 0;border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#ffd400 0 14px,#000 14px 28px) 8;background:#ffd400;color:#000;text-align:center;padding:12px;animation:pulse 1.4s ease-in-out infinite}
+.koji .k1{display:block;font:800 clamp(32px,8vw,60px)/1.1 "Shippori Mincho B1",serif;color:#000;animation:bl 1s steps(2,start) infinite}
+.koji .man{display:inline-block;font-size:44px;animation:dig .5s ease-in-out infinite alternate}
+@keyframes dig{to{transform:rotate(-25deg) translateY(4px)}}
+.koji ul{display:inline-block;text-align:left;margin:8px 0 0;padding:0;list-style:none;font-size:17px}
+.koji li{margin:3px 0}.koji li b{color:#c00;animation:bl 1.2s steps(2,start) infinite}
+.kstripe{height:22px;background:repeating-linear-gradient(45deg,#ffd400 0 20px,#000 20px 40px);background-size:56.6px 22px;animation:kflow 1s linear infinite;border:2px solid #000}
+@keyframes kflow{to{background-position:56.6px 0}}
+.side .wip{display:block;width:100%;text-align:left;color:#606060;background:repeating-linear-gradient(45deg,#ffd400 0 8px,#e8e8e8 8px 16px);border:2px outset #fff;padding:5px 8px;margin-bottom:3px;font:800 14px "Shippori Mincho B1","MS PMincho",serif;min-height:34px;cursor:not-allowed;animation:kflow 1.5s linear infinite;background-size:22.6px 22.6px}
+.side .wip b{color:#c00;animation:bl 1s steps(2,start) infinite}
+.ts{animation:glow 2.2s infinite}
+.tq{animation:bl 1.6s steps(2,start) infinite}
+.tc:nth-child(2n) .tq{animation-delay:.8s}
+.thead p{animation:bl 1.2s steps(2,start) infinite}
+.tline{animation:cblink 1s steps(1) infinite}
+.tband p{animation:bl 1.4s steps(2,start) infinite}
+.tband .bg2 span{display:inline-block;animation:bl 1s steps(2,start) infinite}
+.tband .bg2 span:last-child{animation-delay:.5s}
+.mise td{animation:cblink 3s steps(1) infinite}
+.foot td{animation:hue 5s linear infinite,bl 2s steps(2,start) infinite}
+.upd{animation:bl 1s steps(2,start) infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,6 +174,16 @@ body{animation:bgmove 10s linear infinite}
 </div>
 
 <div class="marq"><span>★限定みそラーメン 1,150円★　新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす　★麺大盛無料★　★ニンニク・生姜 入れ放題★　★2月まで★　★北四番丁駅 南1出入口から徒歩約2分★　★テイクアウトは24時間受付★</span></div>
+<div class="rules" id="rules">
+  <h3>★☆ 当サイトのお約束 ☆★</h3>
+  <span class="big1">バナー直リンク禁止！！</span>
+  <p>バナーは保存して、ご自分のサーバーに置いてお使いください。</p>
+  <img src="miso-banner.png" alt="自家製麺キリンジ since 2006.12 のバナー" width="200" height="40">
+  <p><code>https://jikaseimen.github.io/jikaseimenkirinji/</code></p>
+  <span class="big1 b2">キリ番踏み逃げ禁止！！</span>
+  <p>キリ番を踏んだ方は、メールでご報告ください。jikaseimen@gmail.com</p>
+</div>
+<div class="led"><span>■■ 限定みそラーメン 1,150円 ■■ 2月まで ■■ 辛味噌付き ■■ あぶらかす入り ■■ 麺大盛無料 ■■</span></div>
 <div class="marq r"><span>◆祝◆限定みそラーメン登場◆　辛味噌付き！あぶらかす入り！麺大盛無料！ニンニク・生姜 入れ放題！　◆現金のみ◆木曜定休◆　◆ブラウザゲームで高スコア達成でトッピング特典◆</span></div>
 <div class="hyo p" aria-hidden="true"></div>
 
@@ -205,6 +249,15 @@ body{animation:bgmove 10s linear infinite}
   <a href="#games">ゲーム</a>
   <a href="#tools">厨房ツール</a>
   <a href="#links">リンク</a>
+  <a href="#rules">お約束</a>
+  <a href="#koji">工事中</a>
+  <button class="wip" type="button" disabled>■ 掲示板 <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ 日記 <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ ゲストブック <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ チャット <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ 相互リンク <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ キリ番ギャラリー <b>工事中</b></button>
+  <button class="wip" type="button" disabled>■ 店主のプロフィール <b>工事中</b></button>
 </nav>
 <aside class="rel" aria-label="自家製麺キリンジ 関連リンク">
   <h3>◆ 関連リンク集 ◆</h3>
@@ -431,6 +484,7 @@ body{animation:bgmove 10s linear infinite}
 .steps p{margin:0;font-size:14px}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="led g"><span>◇◆ ニンニク・生姜 入れ放題 ◇◆ 食券を渡すときに「大盛」と伝えてください ◇◆ 大盛は無料 ◇◆</span></div>
 <h3 class="bar m" id="tabekata">♨ おすすめの食べ方 ♨</h3>
 <ol class="steps">
   <li><b>壱</b><h4>まずそのまま</h4><p>最初は辛味噌を溶かさずに食べてください。</p></li>
@@ -638,6 +692,7 @@ body{animation:bgmove 10s linear infinite}
 .links a:hover{background:#0000c0}
 @media(max-width:560px){.links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
+<div class="led r"><span>★★ 木曜定休 ★★ 11:00〜14:00 ★★ 17:00〜20:00 ★★ 現金のみ ★★ 駐車場なし ★★</span></div>
 <h3 class="bar y" id="links">☆ 公式自家製麺キリンジリンク ☆</h3>
 <div class="links">
   <a href="https://www.tiktok.com/@jikaseimenkirinji">TikTok</a>
@@ -659,6 +714,21 @@ body{animation:bgmove 10s linear infinite}
 .since{text-align:center;font-size:13px;color:#aaa;margin:0}
 @media(max-width:560px){.foot td{display:block}}
 </style>
+<div class="kstripe" aria-hidden="true"></div>
+<div class="koji" id="koji">
+  <div style="display:flex;justify-content:center;align-items:center;gap:10px"><span class="man" aria-hidden="true">⛏</span><span class="k1">只今 工事中！</span><span class="man" aria-hidden="true">⛏</span></div>
+  <ul>
+    <li>■ 掲示板（BBS） … <b>工事中</b></li>
+    <li>■ キリ番記念ギャラリー … <b>工事中</b></li>
+    <li>■ 店主の日記 … <b>工事中</b></li>
+    <li>■ ゲストブック … <b>工事中</b></li>
+    <li>■ チャット … <b>工事中</b></li>
+    <li>■ 相互リンク … <b>工事中</b></li>
+    <li>■ 店主のプロフィール … <b>工事中</b></li>
+  </ul>
+  <p style="margin:8px 0 0">完成まで、しばらくお待ちください。</p>
+</div>
+<div class="kstripe" aria-hidden="true"></div>
 <div class="hyo" aria-hidden="true"></div>
 <div class="marq"><span>★ご来店お待ちしております★　限定みそラーメン 1,150円　2月まで　★北四番丁駅 南1出入口から徒歩約2分★　★since 2006.12★</span></div>
 <p class="big"><b>限定みそラーメン<span>販売中！</span><br>御来店下サイ</b></p>
