@@ -100,7 +100,9 @@ body{animation:bgmove 10s linear infinite}
 .order li{animation:shake 1.2s infinite}
 .hyo{height:34px;margin:8px 0;border:3px outset #c90;background-color:#e8b33a;
  background-image:radial-gradient(ellipse 12px 9px at 16px 13px,#c98a1e 0 38%,#2a1800 42% 85%,transparent 90%),radial-gradient(ellipse 11px 8px at 52px 24px,#c98a1e 0 36%,#2a1800 40% 85%,transparent 90%),radial-gradient(ellipse 5px 4px at 76px 7px,#2a1800 0 70%,transparent 80%),radial-gradient(ellipse 4px 3px at 34px 30px,#2a1800 0 70%,transparent 80%);
- background-size:84px 34px;animation:bgmove 3s linear infinite}
+ background-size:84px 34px;animation:hyoflow 2.5s linear infinite}
+@keyframes hyoflow{to{background-position:84px 0}}
+.hyo.r{animation-direction:reverse}
 .hyo.p{background-color:#c060ff}
 .marq.r span{animation-direction:reverse;animation-duration:18s}
 .marq.r{background:#600060;color:#0ff;border-color:#f0f}
@@ -330,6 +332,7 @@ body{animation:bgmove 10s linear infinite}
 .btn:active{border-style:inset}
 .btn:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
 </style>
+<div class="hyo r" aria-hidden="true"></div>
 <h3 class="bar b" id="douga">▼ 動画 ▼</h3>
 <div class="vid">
   <div class="scr"><video id="v" src="miso-video.mp4" poster="miso-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="限定みそラーメンの告知動画"></video></div>
@@ -440,6 +443,7 @@ body{animation:bgmove 10s linear infinite}
 .take{background:#ffffcc;color:#000;border:4px ridge var(--mg);padding:12px;text-align:center}
 .take p{margin:0 0 6px}
 </style>
+<div class="hyo p r" aria-hidden="true"></div>
 <h3 class="bar m" id="takeout">◎ テイクアウト・デリバリー ◎</h3>
 <div class="take">
   <p><b>テイクアウト注文</b>：注文サイトから<b style="color:#c00">24時間受付</b>（営業時間外のご注文は、営業時間内に確認してご連絡します）</p>
@@ -456,6 +460,7 @@ body{animation:bgmove 10s linear infinite}
 .mise th{background:#c0c0ff;width:6.5em;white-space:nowrap}
 @media(max-width:560px){.mise{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="marq"><span>◆〒980-0802 宮城県仙台市青葉区二日町15-15 第2石原ビル 101◆　◆北四番丁駅 南1出入口から徒歩約2分（約360m）◆　◆黒い縦看板が目印◆</span></div>
 <h3 class="bar r" id="mise">★ 店舗情報・アクセス ★</h3>
 <section class="mise">
   <div>
@@ -502,6 +507,7 @@ body{animation:bgmove 10s linear infinite}
 .lead{margin:0 0 6px;text-align:center;color:var(--ye)}
 @media(max-width:560px){.games{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="marq r"><span>♪ 麺打ち拳 冒険編 ♪ あぶらかすキャッチ（1万点で味玉）♪ 丼チャレンジ（金の丼100個で生卵1個無料）♪ 麺打ち拳 ホテル木町編 ♪ 仙台ドローン ♪ 麺打ち拳 破壊王 ♪ 仙台3D今昔地図 ♪</span></div>
 <h3 class="bar g" id="games">♪ 自家製麺キリンジのブラウザゲーム（無料）♪</h3>
 <div class="box" style="background:#001a00">
   <p class="lead">暇つぶしにすぐ遊べるオリジナルゲームです。<b class="blink c-rd">高スコア達成でお店のトッピング特典も！</b></p>
