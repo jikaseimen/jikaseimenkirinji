@@ -167,6 +167,7 @@ body{animation:bgmove 10s linear infinite}
 </style>
 </head>
 <body>
+<div class="stars" aria-hidden="true"></div>
 
 <style>
 .page{max-width:820px;margin:0 auto;padding:8px 8px 30px}
@@ -798,5 +799,51 @@ body{animation:bgmove 10s linear infinite}
   const p0 = v.play(); if (p0 && p0.catch) p0.catch(() => {});
 }
 </script>
+<style>
+/* ===== 蛍光色マシマシ ===== */
+:root{--npk:#ff10f0;--ngr:#39ff14;--nbl:#1f51ff;--ncy:#00e5ff}
+.hero,.vid,.order,.about,.kasu,.take,.mise,.map,.rules,.tee,.koji,.newslist,.tools,.box,.tana,.big,.rel,.side{box-shadow:0 0 0 3px var(--npk),0 0 0 6px var(--ngr),0 0 16px 9px var(--nbl)}
+.layout{gap:22px}.main{gap:22px}
+.bar.g{background:var(--ngr)}.bar.m{background:var(--npk)}.bar.b{background:var(--nbl);color:#fff;text-shadow:0 0 6px var(--ngr),2px 2px 0 #000}.bar.c{background:var(--ncy)}.bar.y{background:#faff00}.bar.r{background:#ff073a}
+.bar{text-shadow:0 0 8px #fff}
+.tc.r{background:var(--npk)}.tc.l{background:var(--nbl)}
+.tc.l .tq,.tc.l .ts{color:#fff}.tc.l .tb{color:var(--ngr)}.tc .tb a{color:#fff}
+.tgrid{border-top-color:var(--ngr)}.tgrid .tc{border-bottom-color:var(--ngr)!important}
+.tate{background:linear-gradient(var(--npk),var(--nbl),var(--ngr),var(--npk))}
+.thead{background:var(--npk);box-shadow:inset 0 0 0 4px var(--ngr)}
+.thead h3{font-size:clamp(22px,4.4vw,38px);white-space:nowrap}.thead img{width:56px;height:56px}
+.tline{color:var(--ngr);text-shadow:0 0 8px var(--ngr)}
+.side{background:#000}
+.side h3{background:var(--nbl)}
+.side a{background:#000;color:var(--ngr);border:2px solid var(--ngr);text-shadow:0 0 6px var(--ngr)}
+.side a:nth-child(3n){color:var(--npk);border-color:var(--npk);text-shadow:0 0 6px var(--npk)}
+.side a:nth-child(3n+1){color:var(--ncy);border-color:var(--nbl);text-shadow:0 0 6px var(--ncy)}
+.side a::before{color:var(--npk)}
+.side a:hover,.side a:focus-visible{background:var(--npk);color:#fff}
+.about{background:#000;color:#fff;border-color:var(--ngr)}.about b{color:var(--ngr)}
+.take{background:#1a001a;color:#fff;border-color:var(--npk)}.take b{color:var(--npk)!important}
+.order{border-color:var(--npk)}
+.mise{border-color:var(--nbl)}.mise th{background:var(--ngr);color:#000}
+.newslist b{text-shadow:0 0 6px currentColor}
+.cell,.steps li{box-shadow:0 0 10px var(--npk)}
+.steps li{background:var(--nbl)}
+.games li{background:#000;border-color:var(--ngr);box-shadow:inset 0 0 12px var(--ngr)}
+.games a{text-shadow:0 0 8px currentColor}
+.links a{background:var(--npk);color:#fff;border-color:var(--ngr);text-shadow:0 0 6px #000}
+.links a:nth-child(2n){background:var(--nbl)}
+.marq{border-color:var(--ngr);box-shadow:0 0 12px var(--ngr)}
+.marq.r{border-color:var(--npk);box-shadow:0 0 12px var(--npk)}
+.marq span{text-shadow:0 0 6px currentColor}
+.led{box-shadow:0 0 12px var(--nbl)}
+.hyo.p{background-color:var(--npk)}
+.welcome{text-shadow:0 0 8px currentColor}
+.news p{text-shadow:0 0 10px currentColor}
+.counter .digits{box-shadow:0 0 0 2px var(--npk),0 0 14px var(--ngr)}
+.foot td:nth-child(1){background:var(--npk)}.foot td:nth-child(2){background:var(--nbl)}.foot td:nth-child(3){background:#00a000}
+body{background-color:#000}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 10% 20%,var(--npk),transparent),radial-gradient(2px 2px at 30% 70%,var(--ngr),transparent),radial-gradient(2px 2px at 55% 35%,var(--ncy),transparent),radial-gradient(2px 2px at 80% 80%,var(--npk),transparent),radial-gradient(2px 2px at 90% 15%,var(--ngr),transparent),radial-gradient(2px 2px at 65% 60%,var(--nbl),transparent);background-size:300px 300px;animation:twinkle 1.5s steps(2,start) infinite}
+@keyframes twinkle{to{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
 </body>
 </html>
