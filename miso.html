@@ -26,6 +26,86 @@ a{color:var(--cy);text-decoration:underline}a:visited{color:#ff80ff}a:hover{colo
 .nw{white-space:nowrap}
 hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 0}
 .blink{animation:bl 1s steps(2,start) infinite}@keyframes bl{to{visibility:hidden}}
+
+/* ===== 派手モード：ページの半分以上を点滅・動きに ===== */
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1deg)}75%{transform:translateX(3px) rotate(1deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cblink{0%{color:#ffff00}25%{color:#00ffff}50%{color:#ff00ff}75%{color:#00ff00}}
+@keyframes bcol{0%{border-color:#ff0000}20%{border-color:#ffff00}40%{border-color:#00ff00}60%{border-color:#00ffff}80%{border-color:#ff00ff}}
+@keyframes bgcol{0%{background:#ff0000}25%{background:#ff8800}50%{background:#ff00aa}75%{background:#cc0000}}
+@keyframes bgmove{to{background-position:160px 160px}}
+@keyframes rbmove{to{background-position:200% 0}}
+@keyframes glow{0%,100%{text-shadow:0 0 4px #fff,0 0 10px #ff0}50%{text-shadow:0 0 12px #f0f,0 0 24px #f00}}
+body{animation:bgmove 10s linear infinite}
+.upd{animation:cblink 2s steps(1) infinite}
+.rainbow{background-size:200% 100%!important;animation:rbmove 3s linear infinite,pulse 1.4s ease-in-out infinite}
+.welcome{animation:cblink 1.6s steps(1) infinite}
+.news p{animation:cblink 1.2s steps(1) infinite,bounce 1s ease-in-out infinite}
+.news p:nth-child(2){animation-delay:.3s}.news p:nth-child(3){animation-delay:.6s}.news p:nth-child(4){animation-delay:.9s}
+.hero{animation:bcol 1.2s steps(1) infinite}
+.hero h2{animation:shake .5s infinite,glow 1.2s infinite}
+.hero .pic{animation:pulse 2.4s ease-in-out infinite}
+.hero .price{animation:wob 1s ease-in-out infinite}
+.hero p{animation:glow 2s infinite}
+.bar{animation:hue 3s linear infinite,shake .7s infinite}
+.bar::before,.bar::after{content:"★";display:inline-block;margin:0 8px;color:#fff;animation:spin 1.5s linear infinite}
+.cell{animation:pulse 1.6s ease-in-out infinite}
+.cell:nth-child(2n){animation-delay:.4s}.cell:nth-child(3n){animation-delay:.8s}
+.cell h4{animation:cblink 1s steps(1) infinite}
+.steps li{animation:bounce 1.2s ease-in-out infinite,bcol 1.5s steps(1) infinite}
+.steps li:nth-child(2){animation-delay:.3s}.steps li:nth-child(3){animation-delay:.6s}
+.steps b{display:inline-block;animation:spin 3s linear infinite}
+.vid{animation:bcol 1s steps(1) infinite}
+.btn{animation:pulse 1s ease-in-out infinite}
+.order{animation:bcol 1.4s steps(1) infinite}
+.order mark{animation:bl 1s steps(2,start) infinite}
+.order .f{animation:bgcol 1.2s steps(1) infinite}
+.newslist{animation:bcol 2s steps(1) infinite}
+.newslist b{animation:cblink 1.4s steps(1) infinite}
+.about{animation:bcol 1.6s steps(1) infinite}
+.kasu{animation:bcol 1s steps(1) infinite}
+.kasu h3{animation:shake .6s infinite,cblink 1.2s steps(1) infinite}
+.kasu img{animation:pulse 2s ease-in-out infinite}
+.menu li{animation:bounce 1s ease-in-out infinite}.menu li:nth-child(2){animation-delay:.2s}.menu li:nth-child(3){animation-delay:.4s}.menu li:nth-child(4){animation-delay:.6s}
+.take{animation:bcol 1.2s steps(1) infinite}
+.mise{animation:bcol 1.8s steps(1) infinite}
+.mise th{animation:hue 4s linear infinite}
+.map{animation:bcol 1.4s steps(1) infinite}
+.games li{animation:bcol 1s steps(1) infinite}.games li:nth-child(2n){animation-delay:.5s}
+.games a{animation:cblink 1.2s steps(1) infinite}
+.tools li::marker{content:"★ "}
+.tools{animation:bcol 1.6s steps(1) infinite}
+.links a{animation:bounce 1s ease-in-out infinite,hue 3s linear infinite}.links a:nth-child(2){animation-delay:.25s}.links a:nth-child(3){animation-delay:.5s}.links a:nth-child(4){animation-delay:.75s}
+.side h3{animation:bgcol 1s steps(1) infinite}
+.side a:nth-child(odd)::before{display:inline-block;animation:spin 2s linear infinite}
+.side a:nth-child(3n){animation:pulse 1.2s ease-in-out infinite}
+.rel{animation:bcol 1.2s steps(1) infinite}
+.rel h3{animation:bgcol 1s steps(1) infinite}
+.rel h4{animation:hue 3s linear infinite}
+.rel li::before{display:inline-block;animation:bl 1s steps(2,start) infinite}
+.rel .ban{animation:pulse 1.4s ease-in-out infinite}
+.rel .ban span{animation:bgcol 1s steps(1) infinite}
+.big{animation:pulse 1s ease-in-out infinite,bcol 1s steps(1) infinite}
+.foot td{animation:hue 5s linear infinite}
+.num a{animation:cblink 1.5s steps(1) infinite}
+.since{animation:bl 1.2s steps(2,start) infinite}
+.rel li a{animation:cblink 2s steps(1) infinite}.rel li:nth-child(2n) a{animation-delay:.5s}.rel li:nth-child(3n) a{animation-delay:1s}
+.newslist li{animation:glow 2s infinite}
+.about li{animation:bounce 1.4s ease-in-out infinite}.about li:nth-child(2n){animation-delay:.4s}
+.games p{animation:glow 2.4s infinite}
+.order li{animation:shake 1.2s infinite}
+.hyo{height:34px;margin:8px 0;border:3px outset #c90;background-color:#e8b33a;
+ background-image:radial-gradient(ellipse 12px 9px at 16px 13px,#c98a1e 0 38%,#2a1800 42% 85%,transparent 90%),radial-gradient(ellipse 11px 8px at 52px 24px,#c98a1e 0 36%,#2a1800 40% 85%,transparent 90%),radial-gradient(ellipse 5px 4px at 76px 7px,#2a1800 0 70%,transparent 80%),radial-gradient(ellipse 4px 3px at 34px 30px,#2a1800 0 70%,transparent 80%);
+ background-size:84px 34px;animation:bgmove 3s linear infinite}
+.hyo.p{background-color:#c060ff}
+.marq.r span{animation-direction:reverse;animation-duration:18s}
+.marq.r{background:#600060;color:#0ff;border-color:#f0f}
+.sticker{position:fixed;right:10px;bottom:10px;z-index:9;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#ff0;color:#f00;border:4px solid #f00;font:800 16px/1.15 "Shippori Mincho B1",serif;text-decoration:none!important;box-shadow:3px 3px 0 #000;animation:wob 1s ease-in-out infinite}
+.sticker:hover{background:#0ff;color:#00f}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -46,6 +126,7 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 </style>
 <div class="page">
 <p class="upd">◆最終更新日 2026.12.11　◆ since 2006.12　◆ 自家製麺キリンジ ホームページ</p>
+<div class="hyo" aria-hidden="true"></div>
 <h1 class="rainbow">ようこそ自家製麺キリンジへ</h1>
 <p class="welcome">〜 仙台・二日町の、あぶらかすのカスラーメンの店です 〜</p>
 
@@ -57,6 +138,8 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 </div>
 
 <div class="marq"><span>★限定みそラーメン 1,150円★　新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす　★麺大盛無料★　★ニンニク・生姜 入れ放題★　★2月まで★　★北四番丁駅 南1出入口から徒歩約2分★　★テイクアウトは24時間受付★</span></div>
+<div class="marq r"><span>◆祝◆限定みそラーメン登場◆　辛味噌付き！あぶらかす入り！麺大盛無料！ニンニク・生姜 入れ放題！　◆現金のみ◆木曜定休◆　◆ブラウザゲームで高スコア達成でトッピング特典◆</span></div>
+<div class="hyo p" aria-hidden="true"></div>
 
 <style>
 .hero{border:6px ridge var(--mg);background:#300030;padding:10px;text-align:center}
@@ -101,6 +184,7 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 .main{display:grid;gap:8px}
 @media(max-width:680px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main" "rel";grid-template-rows:auto}.rel ul{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}.side{display:grid;grid-template-columns:1fr 1fr;gap:2px}.side h3{grid-column:1/-1}.side a{margin:0}}
 </style>
+<div class="hyo" aria-hidden="true"></div>
 <div class="layout">
 <nav class="side" aria-label="メニュー">
   <h3>◆ MENU ◆</h3>
@@ -277,7 +361,7 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
   <p class="note">※店内の撮影は、ラーメンのみでお願いします。</p>
 </div>
 
-<hr>
+<div class="hyo p" aria-hidden="true"></div>
 
 <style>
 .newslist{margin:0;padding:10px 10px 10px 2em;background:#000;border:3px inset var(--gy)}
@@ -472,6 +556,8 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 .since{text-align:center;font-size:13px;color:#aaa;margin:0}
 @media(max-width:560px){.foot td{display:block}}
 </style>
+<div class="hyo" aria-hidden="true"></div>
+<div class="marq"><span>★ご来店お待ちしております★　限定みそラーメン 1,150円　2月まで　★北四番丁駅 南1出入口から徒歩約2分★　★since 2006.12★</span></div>
 <p class="big"><b>限定みそラーメン<span>販売中！</span><br>御来店下サイ</b></p>
 <table class="foot"><tr>
   <td>〒980-0802<br>宮城県仙台市青葉区二日町15-15<br>第2石原ビル 101</td>
@@ -484,6 +570,7 @@ hr{border:0;border-top:3px groove #888;border-bottom:3px ridge #888;margin:14px 
 <p class="since">当店は2006年12月に誕生しました。</p>
 </div>
 
+<a class="sticker" href="#top">2月まで<br>限定！</a>
 <script>
 {
   const v = document.getElementById('v');
