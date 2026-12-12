@@ -236,7 +236,7 @@ body{padding-bottom:40px}
 .gsearch input[type=radio]{color-scheme:light}
 .win .tb>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .ufo .side2 .gbox{font-size:18px}
-.fb{display:inline-block;animation:fb .34s steps(2,start) infinite}
+.fb{display:inline-block;animation:fb 1s steps(2,start) infinite}
 @keyframes fb{0%{color:#ff10f0;-webkit-text-stroke-color:#000}50%{color:#39ff14}100%{visibility:hidden}}
 @media(max-width:680px){.ufo .grid{grid-template-columns:minmax(0,1fr)!important}.ufo .side2 img{height:160px}.pill{font-size:13px}}
 @media(max-width:560px){.task .apps a:nth-child(n+3){display:none}}
@@ -276,6 +276,22 @@ body{padding-bottom:40px}
  .blink,.hero .new{animation:bl 1s steps(2,start) infinite!important}
  .map .fr{height:70vh}.infobar span{font-size:14px}
 }
+</style>
+<style>
+/* 原色・点滅・流れる文 5倍（本人の指示。点滅は約1秒周期の文字単位のみ） */
+.x5{background:#000;border:3px ridge #c0c0c0;margin:10px 0;padding:5px 4px;overflow:hidden}
+.bk5row{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;text-align:center}
+.bk5{font-weight:800;font-size:14px;line-height:1.5;border:2px outset currentColor;padding:0 6px;animation:bl5 1s steps(2,start) infinite!important}
+@keyframes bl5{to{visibility:hidden}}
+.bk5row .bk5:nth-child(2n){animation-delay:.25s!important}
+.bk5row .bk5:nth-child(3n){animation-delay:.5s!important}
+.bk5row .bk5:nth-child(4n){animation-delay:.75s!important}
+.mq5{overflow:hidden;white-space:nowrap;border:2px inset #888;background:#000080;margin:4px 0 0;padding:2px 0;font-size:15px}
+.mq5>span{display:inline-block;padding-left:100%;animation:mq 24s linear infinite!important}
+.mq5.r>span{animation-direction:reverse!important;animation-duration:19s!important}
+.mq5 b{margin:0 14px}
+@media(max-width:680px){.bk5{font-size:12px;padding:0 4px}.mq5{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bk5,.mq5>span{animation:none!important}.mq5{white-space:normal}.mq5>span{padding-left:0}}
 </style>
 </head>
 <body>
@@ -341,6 +357,7 @@ body{padding-bottom:40px}
 </div>
 
 <div class="marq"><span>★限定みそラーメン 1,150円★　新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす　★麺大盛無料★　★ニンニク・生姜 入れ放題★　★2月まで★　★北四番丁駅 南1出入口から徒歩約2分★　★テイクアウトは24時間受付★　★自家製麺キリンジTシャツ メルカリで販売中★</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff2020">★当サイトのお約束★</span><span class="bk5" style="color:#ffff00">★NEW!★</span><span class="bk5" style="color:#00ff00">麺大盛無料</span><span class="bk5" style="color:#00ffff">2月まで</span><span class="bk5" style="color:#ff00ff">現金のみ</span><span class="bk5" style="color:#ff8800">木曜定休</span><span class="bk5" style="color:#39ff14">あぶらかす</span><span class="bk5" style="color:#ff10f0">キリ番踏み逃げ禁止</span></div><div class="mq5"><span><b style="color:#ff2020">★バナー直リンク禁止★</b><b style="color:#00ff00">バナーはお持ち帰り下さい</b><b style="color:#ff00ff">★キリ番踏み逃げ禁止★</b><b style="color:#39ff14">半角カナは使わないで下さい</b></span></div><div class="mq5 r"><span><b style="color:#00ffff">◆相互リンク募集中◆</b><b style="color:#ff8800">メールでご連絡下さい</b><b style="color:#ff10f0">◆2000年問題対応済み◆</b><b style="color:#ffff00">since 2006.12</b></span></div></div>
 <div class="rules" id="rules">
   <h3>★☆ 当サイトのお約束 ☆★</h3>
   <span class="big1">バナー直リンク禁止！！</span>
@@ -366,6 +383,7 @@ body{padding-bottom:40px}
 .hero .price small{font-size:16px;color:#000}
 .hero p{margin:16px 0 0;font-size:18px}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ffff00">★限定みそラーメン★</span><span class="bk5" style="color:#00ff00">現金のみ</span><span class="bk5" style="color:#00ffff">木曜定休</span><span class="bk5" style="color:#ff00ff">あぶらかす</span><span class="bk5" style="color:#ff8800">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#39ff14">相互リンク募集中</span><span class="bk5" style="color:#ff10f0">日記295件</span><span class="bk5" style="color:#ff2020">2000年問題対応済み</span></div><div class="mq5"><span><b style="color:#ffff00">☆限定みそラーメン 1,150円☆</b><b style="color:#00ffff">提供期間は2月まで</b><b style="color:#ff8800">☆辛味噌付き☆</b><b style="color:#ff10f0">あぶらかす入り</b></span></div><div class="mq5 r"><span><b style="color:#ff00ff">★新鮮ヤサイ★</b><b style="color:#39ff14">ラードと味噌</b><b style="color:#ff2020">★麺大盛無料★</b><b style="color:#00ff00">ニンニク・生姜 入れ放題</b></span></div></div>
 <section class="hero" id="top">
   <h2>☆限定みそラーメン☆</h2>
   <div class="pic">
@@ -552,6 +570,7 @@ body{padding-bottom:40px}
 .tband .bg2 span:last-child{color:var(--mg);text-shadow:2px 2px 0 #600}
 @media(max-width:560px){.tgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tgrid .tc{border-bottom:6px double var(--cy)}.tc{min-height:0}.tana{grid-template-columns:18px minmax(0,1fr)}.tate{font-size:13px;line-height:18px}}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ff00">★中身のご紹介★</span><span class="bk5" style="color:#00ffff">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#ff00ff">相互リンク募集中</span><span class="bk5" style="color:#ff8800">日記295件</span><span class="bk5" style="color:#39ff14">2000年問題対応済み</span><span class="bk5" style="color:#ff10f0">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#ff2020">限定みそ1,150円</span><span class="bk5" style="color:#ffff00">辛味噌付き</span></div><div class="mq5"><span><b style="color:#00ff00">◆新鮮ヤサイ◆</b><b style="color:#ff00ff">ラード</b><b style="color:#39ff14">◆味噌と辛味噌◆</b><b style="color:#ff2020">あぶらかす</b></span></div><div class="mq5 r"><span><b style="color:#ff8800">★麺大盛無料★</b><b style="color:#ff10f0">限定みそラーメン 1,150円</b><b style="color:#ffff00">★2月まで★</b><b style="color:#00ffff">現金のみ</b></span></div></div>
 <div class="tana" id="nakami">
   <div class="tate" aria-hidden="true">kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji kirinji</div>
   <div>
@@ -598,7 +617,8 @@ body{padding-bottom:40px}
       <p>★あぶらかすはラーメンにだけ入ります、ご来店下さい</p>
       <div class="bg2"><span>麺大盛無料</span><span>ニンニク・生姜 入れ放題</span></div>
     </div>
-    <div class="tgrid" id="menu">
+    <div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ffff">★MENU★</span><span class="bk5" style="color:#ff00ff">2000年問題対応済み</span><span class="bk5" style="color:#ff8800">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#39ff14">限定みそ1,150円</span><span class="bk5" style="color:#ff10f0">辛味噌付き</span><span class="bk5" style="color:#ff2020">ニンニク入れ放題</span><span class="bk5" style="color:#ffff00">生姜入れ放題</span><span class="bk5" style="color:#00ff00">直リンク禁止</span></div><div class="mq5"><span><b style="color:#00ffff">■カスラーメンこってり 950円■</b><b style="color:#ff8800">あっさり 900円</b><b style="color:#ff10f0">■汁無し 1,000円■</b><b style="color:#ffff00">油そば 800円</b></span></div><div class="mq5 r"><span><b style="color:#39ff14">★かすめし 350円★</b><b style="color:#ff2020">あぶらかすお持ち帰り 600円</b><b style="color:#00ff00">★麺大盛無料★</b><b style="color:#ff00ff">木曜定休</b></span></div></div>
+<div class="tgrid" id="menu">
   <div class="tc r">
     <p class="tq">＝こってり＝</p><p class="ts">あぶらかすのカスラーメン</p>
     <div class="tp"><img src="miso-m-kotteri.jpg" alt="こってりカスラーメン" loading="lazy"><b class="ya" aria-hidden="true">←</b></div>
@@ -647,6 +667,7 @@ body{padding-bottom:40px}
 @media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="led g"><span>◇◆ ニンニク・生姜 入れ放題 ◇◆ 食券を渡すときに「大盛」と伝えてください ◇◆ 大盛は無料 ◇◆</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff00ff">★おすすめの食べ方★</span><span class="bk5" style="color:#ff8800">辛味噌付き</span><span class="bk5" style="color:#39ff14">ニンニク入れ放題</span><span class="bk5" style="color:#ff10f0">生姜入れ放題</span><span class="bk5" style="color:#ff2020">直リンク禁止</span><span class="bk5" style="color:#ffff00">お気軽にメール下さい</span><span class="bk5" style="color:#00ff00">since 2006.12</span><span class="bk5" style="color:#00ffff">工事中</span></div><div class="mq5"><span><b style="color:#ff00ff">♨途中からニンニク♨</b><b style="color:#39ff14">途中から生姜</b><b style="color:#ff2020">♨入れ放題♨</b><b style="color:#00ff00">辛味噌付き</b></span></div><div class="mq5 r"><span><b style="color:#ff10f0">★麺大盛無料★</b><b style="color:#ffff00">限定みそラーメン</b><b style="color:#00ffff">★1,150円★</b><b style="color:#ff8800">2月まで</b></span></div></div>
 <h3 class="bar m" id="tabekata">♨ おすすめの食べ方 ♨</h3>
 <ol class="steps">
   <li><b>壱</b><h4>まずそのまま</h4><p>最初は辛味噌を溶かさずに食べてください。</p></li>
@@ -663,6 +684,7 @@ body{padding-bottom:40px}
 .btn:focus-visible{outline:3px solid var(--ye);outline-offset:2px}
 </style>
 <div class="hyo r" aria-hidden="true"></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff8800">★動画★</span><span class="bk5" style="color:#39ff14">直リンク禁止</span><span class="bk5" style="color:#ff10f0">お気軽にメール下さい</span><span class="bk5" style="color:#ff2020">since 2006.12</span><span class="bk5" style="color:#ffff00">工事中</span><span class="bk5" style="color:#00ff00">リンクフリー</span><span class="bk5" style="color:#00ffff">★NEW!★</span><span class="bk5" style="color:#ff00ff">麺大盛無料</span></div><div class="mq5"><span><b style="color:#ff8800">▼動画あります▼</b><b style="color:#ff10f0">自動再生はしません</b><b style="color:#ffff00">▼56kモデムの方はご注意▼</b><b style="color:#00ffff">テレホーダイの時間にどうぞ</b></span></div></div>
 <h3 class="bar b" id="douga">▼ 動画 ▼</h3>
 <div class="vid">
   <div class="win" style="max-width:360px"><div class="tb"><span>▶ 限定みそラーメン.mpg - メディア プレーヤー</span><span class="bt"><i>_</i><i>□</i><i>×</i></span></div><div class="mb"><u>ファイル(F)</u><u>表示(V)</u><u>再生(P)</u><u>ヘルプ(H)</u></div><div class="body">
@@ -683,6 +705,7 @@ body{padding-bottom:40px}
 .order .rice img{width:64px;height:85px;object-fit:cover;border:2px solid #000;vertical-align:middle;margin-right:6px}
 .note{font-size:13px;margin:8px 0 0}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#39ff14">★注文の仕方★</span><span class="bk5" style="color:#ff10f0">工事中</span><span class="bk5" style="color:#ff2020">リンクフリー</span><span class="bk5" style="color:#ffff00">★NEW!★</span><span class="bk5" style="color:#00ff00">麺大盛無料</span><span class="bk5" style="color:#00ffff">2月まで</span><span class="bk5" style="color:#ff00ff">現金のみ</span><span class="bk5" style="color:#ff8800">木曜定休</span></div><div class="mq5"><span><b style="color:#39ff14">☆券売機で食券をどうぞ☆</b><b style="color:#ff2020">麺大盛無料</b><b style="color:#00ff00">☆現金のみ☆</b><b style="color:#ff00ff">限定みそラーメン 1,150円</b></span></div><div class="mq5 r"><span><b style="color:#ffff00">◆11:00〜14:00◆</b><b style="color:#00ffff">17:00〜20:00</b><b style="color:#ff8800">◆木曜定休◆</b><b style="color:#ff10f0">北四番丁駅徒歩約2分</b></span></div></div>
 <h3 class="bar y" id="chumon">☆ 注文の仕方・麺の量 ☆</h3>
 <div class="order">
   <ol>
@@ -716,6 +739,7 @@ body{padding-bottom:40px}
 .newslist .new{color:var(--rd);background:var(--ye);font-size:12px;padding:0 4px;margin-left:4px}
 </style>
 <div class="marq"><span>★テイクアウトは24時間受付★　★あぶらかすのテイクアウトは2009年11月から★　★ウーバーイーツもあります★　★お支払いは現金のみ★</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff10f0">★最新ニュース★</span><span class="bk5" style="color:#ff2020">麺大盛無料</span><span class="bk5" style="color:#ffff00">2月まで</span><span class="bk5" style="color:#00ff00">現金のみ</span><span class="bk5" style="color:#00ffff">木曜定休</span><span class="bk5" style="color:#ff00ff">あぶらかす</span><span class="bk5" style="color:#ff8800">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#39ff14">相互リンク募集中</span></div><div class="mq5"><span><b style="color:#ff10f0">★限定みそラーメン登場★</b><b style="color:#ffff00">1,150円・2月まで</b><b style="color:#00ffff">★店主の日記295件★</b><b style="color:#ff8800">過去ログ公開中</b></span></div><div class="mq5 r"><span><b style="color:#00ff00">◆2000年問題対応済み◆</b><b style="color:#ff00ff">相互リンク募集中</b><b style="color:#39ff14">◆キリ番踏み逃げ禁止◆</b><b style="color:#ff2020">お気軽にメール下さい</b></span></div></div>
 <h3 class="bar r" id="news">★ 最新ニュース ★</h3>
 <ul class="newslist">
   <li><b>2026年12月</b>：限定みそラーメン（1,150円・麺大盛無料）を2月まで販売します<span class="new blink">NEW</span></li>
@@ -734,6 +758,7 @@ body{padding-bottom:40px}
 .about p{margin:0 0 6px}
 .about ul{margin:6px 0 0;padding-left:1.4em}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff2020">★自家製麺キリンジとは★</span><span class="bk5" style="color:#ffff00">木曜定休</span><span class="bk5" style="color:#00ff00">あぶらかす</span><span class="bk5" style="color:#00ffff">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#ff00ff">相互リンク募集中</span><span class="bk5" style="color:#ff8800">日記295件</span><span class="bk5" style="color:#39ff14">2000年問題対応済み</span><span class="bk5" style="color:#ff10f0">北四番丁駅徒歩約2分</span></div><div class="mq5"><span><b style="color:#ff2020">◆2006年12月オープン◆</b><b style="color:#00ff00">仙台市青葉区二日町15-15</b><b style="color:#ff00ff">◆あぶらかす◆</b><b style="color:#39ff14">仙台から、広めたい</b></span></div></div>
 <h3 class="bar g" id="about">◆ 自家製麺キリンジとは ◆</h3>
 <div class="about">
   <p>2006年12月創業、宮城県仙台市青葉区二日町のラーメン店です。</p>
@@ -754,6 +779,7 @@ body{padding-bottom:40px}
 .kasu .tag{display:inline-block;background:var(--rd);color:#fff;padding:0 8px;border:2px outset #f88;margin-bottom:8px}
 @media(max-width:560px){.kasu{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ffff00">★あぶらかす★</span><span class="bk5" style="color:#00ff00">相互リンク募集中</span><span class="bk5" style="color:#00ffff">日記295件</span><span class="bk5" style="color:#ff00ff">2000年問題対応済み</span><span class="bk5" style="color:#ff8800">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#39ff14">限定みそ1,150円</span><span class="bk5" style="color:#ff10f0">辛味噌付き</span><span class="bk5" style="color:#ff2020">ニンニク入れ放題</span></div><div class="mq5"><span><b style="color:#ffff00">★あぶらかす★</b><b style="color:#00ffff">牛の小腸をじっくり揚げました</b><b style="color:#ff8800">★お持ち帰り600円★</b><b style="color:#ff10f0">かすめし350円</b></span></div><div class="mq5 r"><span><b style="color:#ff00ff">◆限定みそにも入ります◆</b><b style="color:#39ff14">辛味噌付き</b><b style="color:#ff2020">◆麺大盛無料◆</b><b style="color:#00ff00">2月まで</b></span></div></div>
 <section class="kasu" id="kasu">
   <img src="miso-kasu.jpg" alt="丼の上に舞うあぶらかす" loading="lazy" width="747" height="1000">
   <div>
@@ -770,6 +796,7 @@ body{padding-bottom:40px}
 .take p{margin:0 0 6px}
 </style>
 <div class="hyo p r" aria-hidden="true"></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ff00">★テイクアウト★</span><span class="bk5" style="color:#00ffff">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#ff00ff">限定みそ1,150円</span><span class="bk5" style="color:#ff8800">辛味噌付き</span><span class="bk5" style="color:#39ff14">ニンニク入れ放題</span><span class="bk5" style="color:#ff10f0">生姜入れ放題</span><span class="bk5" style="color:#ff2020">直リンク禁止</span><span class="bk5" style="color:#ffff00">お気軽にメール下さい</span></div><div class="mq5"><span><b style="color:#00ff00">◎テイクアウト24時間受付◎</b><b style="color:#ff00ff">受け取り8:00〜20:00</b><b style="color:#39ff14">◎木曜は受け取り不可◎</b><b style="color:#ff2020">現金のみ</b></span></div><div class="mq5 r"><span><b style="color:#ff8800">★生卵はテイクアウト不可★</b><b style="color:#ff10f0">保健所の指導によるものです</b><b style="color:#ffff00">★あぶらかす600円★</b><b style="color:#00ffff">かすめし350円</b></span></div></div>
 <h3 class="bar m" id="takeout">◎ テイクアウト・デリバリー ◎</h3>
 <div class="take">
   <p><b>テイクアウト注文</b>：注文サイトから<b style="color:#c00">24時間受付</b>（営業時間外のご注文は、営業時間内に確認してご連絡します）</p>
@@ -787,6 +814,7 @@ body{padding-bottom:40px}
 @media(max-width:560px){.mise{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="marq"><span>◆〒980-0802 宮城県仙台市青葉区二日町15-15 第2石原ビル 101◆　◆北四番丁駅 南1出入口から徒歩約2分（約360m）◆　◆黒い縦看板が目印◆</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ffff">★店舗情報★</span><span class="bk5" style="color:#ff00ff">ニンニク入れ放題</span><span class="bk5" style="color:#ff8800">生姜入れ放題</span><span class="bk5" style="color:#39ff14">直リンク禁止</span><span class="bk5" style="color:#ff10f0">お気軽にメール下さい</span><span class="bk5" style="color:#ff2020">since 2006.12</span><span class="bk5" style="color:#ffff00">工事中</span><span class="bk5" style="color:#00ff00">リンクフリー</span></div><div class="mq5"><span><b style="color:#00ffff">★仙台市青葉区二日町15-15★</b><b style="color:#ff8800">北四番丁駅徒歩約2分</b><b style="color:#ff10f0">★木曜定休★</b><b style="color:#ffff00">現金のみ</b></span></div><div class="mq5 r"><span><b style="color:#39ff14">◆11:00〜14:00◆</b><b style="color:#ff2020">17:00〜20:00</b><b style="color:#00ff00">◆黒い縦看板が目印◆</b><b style="color:#ff00ff">ご来店お待ちしております</b></span></div></div>
 <h3 class="bar r" id="mise">★ 店舗情報・アクセス ★</h3>
 <section class="mise">
   <div>
@@ -815,6 +843,7 @@ body{padding-bottom:40px}
 .map .an{position:relative;width:100%;max-width:300px;aspect-ratio:9/16;margin:10px auto 0;border:4px ridge #fff}
 .map .an video{width:100%;height:100%;object-fit:cover;display:block}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff00ff">★3Dマップ★</span><span class="bk5" style="color:#ff8800">お気軽にメール下さい</span><span class="bk5" style="color:#39ff14">since 2006.12</span><span class="bk5" style="color:#ff10f0">工事中</span><span class="bk5" style="color:#ff2020">リンクフリー</span><span class="bk5" style="color:#ffff00">★NEW!★</span><span class="bk5" style="color:#00ff00">麺大盛無料</span><span class="bk5" style="color:#00ffff">2月まで</span></div><div class="mq5"><span><b style="color:#ff00ff">▼3Dマップ・道案内▼</b><b style="color:#39ff14">北四番丁駅 南1出入口から</b><b style="color:#ff2020">▼徒歩約2分▼</b><b style="color:#00ff00">アスキー地図もあります</b></span></div></div>
 <h3 class="bar y" id="map">▼ 3Dマップ・道案内 ▼</h3>
 <div class="map">
 <div class="vrml">
@@ -864,6 +893,7 @@ body{padding-bottom:40px}
 @media(max-width:560px){.games{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="marq r"><span>♪ 麺打ち拳 冒険編 ♪ あぶらかすキャッチ（1万点で味玉）♪ 丼チャレンジ（金の丼100個で生卵1個無料）♪ 麺打ち拳 ホテル木町編 ♪ 仙台ドローン ♪ 麺打ち拳 破壊王 ♪ 仙台3D今昔地図 ♪</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff8800">★ブラウザゲーム★</span><span class="bk5" style="color:#39ff14">リンクフリー</span><span class="bk5" style="color:#ff10f0">★NEW!★</span><span class="bk5" style="color:#ff2020">麺大盛無料</span><span class="bk5" style="color:#ffff00">2月まで</span><span class="bk5" style="color:#00ff00">現金のみ</span><span class="bk5" style="color:#00ffff">木曜定休</span><span class="bk5" style="color:#ff00ff">あぶらかす</span></div><div class="mq5"><span><b style="color:#ff8800">♪ブラウザゲーム無料♪</b><b style="color:#ff10f0">麺打ち拳</b><b style="color:#ffff00">♪あぶらかすキャッチ♪</b><b style="color:#00ffff">丼チャレンジ</b></span></div></div>
 <h3 class="bar g" id="games">♪ 自家製麺キリンジのブラウザゲーム（無料）♪</h3>
 <div class="box" style="background:#001a00">
   <p class="lead">暇つぶしにすぐ遊べるオリジナルゲームです。<b class="blink c-rd">高スコア達成でお店のトッピング特典も！</b></p>
@@ -884,6 +914,7 @@ body{padding-bottom:40px}
 .tools li{margin:6px 0}
 .tools a{color:#0000ee;font-weight:800}.tools a:visited{color:#551a8b}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#39ff14">★厨房Webアプリ★</span><span class="bk5" style="color:#ff10f0">2月まで</span><span class="bk5" style="color:#ff2020">現金のみ</span><span class="bk5" style="color:#ffff00">木曜定休</span><span class="bk5" style="color:#00ff00">あぶらかす</span><span class="bk5" style="color:#00ffff">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#ff00ff">相互リンク募集中</span><span class="bk5" style="color:#ff8800">日記295件</span></div><div class="mq5"><span><b style="color:#39ff14">■オリジナル厨房Webアプリ■</b><b style="color:#ff2020">キッチンタイマー</b><b style="color:#00ff00">■ラーメン原価図鑑■</b><b style="color:#ff00ff">RAMEN_PROMPT</b></span></div></div>
 <h3 class="bar b" id="tools">■ オリジナル厨房Webアプリ・ツール ■</h3>
 <p style="margin:0;text-align:center;color:var(--cy);font-size:14px">完全無料・登録なし・広告なし。飲食店経営や日々の調理・PRに役立つ実用ツールを公開しています。</p>
 <form class="cgiform" id="cgiform">
@@ -912,6 +943,7 @@ body{padding-bottom:40px}
 @media(max-width:560px){.links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <div class="led r"><span>★★ 木曜定休 ★★ 11:00〜14:00 ★★ 17:00〜20:00 ★★ 現金のみ ★★ 駐車場なし ★★</span></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff10f0">★公式リンク★</span><span class="bk5" style="color:#ff2020">あぶらかす</span><span class="bk5" style="color:#ffff00">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#00ff00">相互リンク募集中</span><span class="bk5" style="color:#00ffff">日記295件</span><span class="bk5" style="color:#ff00ff">2000年問題対応済み</span><span class="bk5" style="color:#ff8800">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#39ff14">限定みそ1,150円</span></div><div class="mq5"><span><b style="color:#ff10f0">☆公式自家製麺キリンジリンク☆</b><b style="color:#ffff00">相互リンク募集中</b><b style="color:#00ffff">☆バナーはお持ち帰り下さい☆</b><b style="color:#ff8800">直リンク禁止</b></span></div></div>
 <h3 class="bar y" id="links">☆ 公式自家製麺キリンジリンク ☆</h3>
 <div class="links">
   <a href="https://www.tiktok.com/@jikaseimenkirinji">TikTok</a>
@@ -952,6 +984,7 @@ body{padding-bottom:40px}
 .twbox{background:#fff;border:3px inset #888;padding:8px;max-width:560px;margin:0 auto}
 @media(max-width:560px){#twitter+.cgi90>div{grid-template-columns:64px minmax(0,1fr)!important}}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff2020">★CGIコーナー★</span><span class="bk5" style="color:#ffff00">日記295件</span><span class="bk5" style="color:#00ff00">2000年問題対応済み</span><span class="bk5" style="color:#00ffff">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#ff00ff">限定みそ1,150円</span><span class="bk5" style="color:#ff8800">辛味噌付き</span><span class="bk5" style="color:#39ff14">ニンニク入れ放題</span><span class="bk5" style="color:#ff10f0">生姜入れ放題</span></div><div class="mq5"><span><b style="color:#ff2020">◆今日の麺占い◆</b><b style="color:#00ff00">アンケートCGI</b><b style="color:#ff00ff">◆拍手ボタン◆</b><b style="color:#39ff14">ニンニクが降ります</b></span></div><div class="mq5 r"><span><b style="color:#00ffff">♪MIDIジュークボックス♪</b><b style="color:#ff8800">押したときだけ鳴ります</b><b style="color:#ff10f0">♪壁紙配布中♪</b><b style="color:#ffff00">サイト内検索あります</b></span></div></div>
 <h3 class="bar m" id="cgi">◆ CGIコーナー ◆</h3>
 <div class="cgi90">
 <p style="margin:0 0 8px"><code>/cgi-bin/kirinji.cgi</code>　当サイトの自作CGIです。半角カナは使わないで下さい。</p>
@@ -1023,6 +1056,7 @@ body{padding-bottom:40px}
 </div>
 <div id="garlicrain" aria-hidden="true"></div>
 
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ffff00">★ツイッター★</span><span class="bk5" style="color:#00ff00">限定みそ1,150円</span><span class="bk5" style="color:#00ffff">辛味噌付き</span><span class="bk5" style="color:#ff00ff">ニンニク入れ放題</span><span class="bk5" style="color:#ff8800">生姜入れ放題</span><span class="bk5" style="color:#39ff14">直リンク禁止</span><span class="bk5" style="color:#ff10f0">お気軽にメール下さい</span><span class="bk5" style="color:#ff2020">since 2006.12</span></div><div class="mq5"><span><b style="color:#ffff00">▼自家製麺キリンジのツイッター▼</b><b style="color:#00ffff">@ramen_after_all</b><b style="color:#ff8800">▼たまにやる限定のお知らせ▼</b><b style="color:#ff10f0">営業のお知らせもこちら</b></span></div><div class="mq5 r"><span><b style="color:#ff00ff">★店主の日記295件★</b><b style="color:#39ff14">過去ログ公開中</b><b style="color:#ff2020">★2013年から2026年まで★</b><b style="color:#00ff00">月別にどうぞ</b></span></div></div>
 <h3 class="bar b" id="twitter">▼ ツイッター ▼</h3>
 <div class="cgi90">
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 8px;background:#fff;border:2px inset #888;padding:8px"><img loading="lazy" decoding="async" src="data:image/jpeg;base64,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" width="130" height="164" alt="自家製麺キリンジの店主"><p style="margin:0;flex:1;min-width:200px"><b style="font-size:19px">店主の日記</b><br>日々のつぶやきは下のツイッターで。長い話は<a href="nikki.html" style="color:#000080;font-weight:800">店主の日記（過去ログ）</a>で。</p></div>
@@ -1134,10 +1168,12 @@ io.observe(tw);
 .ascii90{background:#000;color:#0f0;font:14px/1.5 monospace;padding:10px;overflow-x:auto;white-space:pre;border:3px inset #888}
 .y2k90{background:#ffffcc;border:3px ridge #c90;padding:8px;text-align:center;font-weight:800}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ff00">★よくある質問★</span><span class="bk5" style="color:#00ffff">生姜入れ放題</span><span class="bk5" style="color:#ff00ff">直リンク禁止</span><span class="bk5" style="color:#ff8800">お気軽にメール下さい</span><span class="bk5" style="color:#39ff14">since 2006.12</span><span class="bk5" style="color:#ff10f0">工事中</span><span class="bk5" style="color:#ff2020">リンクフリー</span><span class="bk5" style="color:#ffff00">★NEW!★</span></div><div class="mq5"><span><b style="color:#00ff00">◆あぶらかすって何ですか◆</b><b style="color:#ff00ff">牛の小腸をじっくり揚げた食材です</b><b style="color:#39ff14">◆現金のみです◆</b><b style="color:#ff2020">木曜定休です</b></span></div></div>
 <h3 class="bar g" id="faq">◆ よくある質問 ◆</h3>
 <div class="cgi90"><p style="margin:0 0 8px">メールでよく頂く質問をまとめました。質問の前に、まずこちらをご覧下さい。</p>
 <table class="faq90"><tr><th>Q</th><td><b>あぶらかすって何ですか？</b></td></tr><tr><th>A</th><td>牛の小腸をじっくり揚げて、水分と脂を飛ばし、旨味を凝縮した食材です。</td></tr><tr><th>Q</th><td><b>あぶらかすは買えますか？</b></td></tr><tr><th>A</th><td>お持ち帰りが600円です。かすめしは350円です。</td></tr><tr><th>Q</th><td><b>限定みそラーメンはいつまでですか？</b></td></tr><tr><th>A</th><td>1,150円で、2月までです。麺大盛無料、辛味噌付き。ニンニクと生姜は入れ放題です。</td></tr><tr><th>Q</th><td><b>営業時間は？</b></td></tr><tr><th>A</th><td>11:00〜14:00／17:00〜20:00、木曜定休です。</td></tr><tr><th>Q</th><td><b>支払いは？</b></td></tr><tr><th>A</th><td>現金のみです。</td></tr><tr><th>Q</th><td><b>どこにありますか？</b></td></tr><tr><th>A</th><td>仙台市青葉区二日町15-15。北四番丁駅 南1出入口から徒歩約2分です。</td></tr><tr><th>Q</th><td><b>テイクアウトに生卵は入りますか？</b></td></tr><tr><th>A</th><td>入りません。保健所の指導により、生卵のテイクアウトは不可となっております。</td></tr><tr><th>Q</th><td><b>テイクアウトの注文は？</b></td></tr><tr><th>A</th><td>24時間受付、受け取りは8:00〜20:00です。木曜は受け取りできません。</td></tr></table></div>
 
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#00ffff">★サムネイル写真館★</span><span class="bk5" style="color:#ff00ff">since 2006.12</span><span class="bk5" style="color:#ff8800">工事中</span><span class="bk5" style="color:#39ff14">リンクフリー</span><span class="bk5" style="color:#ff10f0">★NEW!★</span><span class="bk5" style="color:#ff2020">麺大盛無料</span><span class="bk5" style="color:#ffff00">2月まで</span><span class="bk5" style="color:#00ff00">現金のみ</span></div><div class="mq5"><span><b style="color:#00ffff">☆サムネイル写真館☆</b><b style="color:#ff8800">容量を書いてあります</b><b style="color:#ff10f0">☆押すと大きくなります☆</b><b style="color:#ffff00">256色モードもあります</b></span></div><div class="mq5 r"><span><b style="color:#39ff14">◆56kモデムで開く◆</b><b style="color:#ff2020">じわじわ表示</b><b style="color:#00ff00">◆写真は実物です◆</b><b style="color:#ff00ff">直リンク禁止</b></span></div></div>
 <h3 class="bar y" id="shashin">☆ サムネイル写真館 ☆</h3>
 <div class="cgi90">
 <p style="margin:0 0 8px">写真をクリックすると大きくなります。容量の大きい写真は、表示に時間がかかります。</p>
@@ -1152,6 +1188,7 @@ io.observe(tw);
 <p class="res" id="photo-res90" aria-live="polite"></p>
 </div>
 
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff00ff">★相互リンク・メール★</span><span class="bk5" style="color:#ff8800">★NEW!★</span><span class="bk5" style="color:#39ff14">麺大盛無料</span><span class="bk5" style="color:#ff10f0">2月まで</span><span class="bk5" style="color:#ff2020">現金のみ</span><span class="bk5" style="color:#ffff00">木曜定休</span><span class="bk5" style="color:#00ff00">あぶらかす</span><span class="bk5" style="color:#00ffff">キリ番踏み逃げ禁止</span></div><div class="mq5"><span><b style="color:#ff00ff">▼相互リンク募集中▼</b><b style="color:#39ff14">メールでご連絡下さい</b><b style="color:#ff2020">▼お気軽にメール下さい▼</b><b style="color:#00ff00">半角カナは使わないで下さい</b></span></div><div class="mq5 r"><span><b style="color:#ff10f0">★バナー3種★</b><b style="color:#ffff00">お持ち帰り下さい</b><b style="color:#00ffff">★2000年問題対応済み★</b><b style="color:#ff8800">iモード版もあります</b></span></div></div>
 <h3 class="bar b" id="sougo">▼ 相互リンク・メール ▼</h3>
 <div class="cgi90">
 <div class="box90"><h4>■ 相互リンク募集中 ■</h4>
@@ -1216,17 +1253,19 @@ if(b88)document.getElementById('bn88').src=b88.src;
 @keyframes cur90{50%{opacity:0}}
 @media(max-width:560px){.term90{font-size:12px}}
 </style>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff8800">★56kモデム★</span><span class="bk5" style="color:#39ff14">現金のみ</span><span class="bk5" style="color:#ff10f0">木曜定休</span><span class="bk5" style="color:#ff2020">あぶらかす</span><span class="bk5" style="color:#ffff00">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#00ff00">相互リンク募集中</span><span class="bk5" style="color:#00ffff">日記295件</span><span class="bk5" style="color:#ff00ff">2000年問題対応済み</span></div><div class="mq5"><span><b style="color:#ff8800">◆56kモデムでは何秒かかるか◆</b><b style="color:#ff10f0">実測です</b><b style="color:#ffff00">◆電話代も計算しました◆</b><b style="color:#00ffff">テレホーダイの時間にどうぞ</b></span></div></div>
 <h3 class="bar r" id="modem56">◆ 56kモデムでは何秒かかるか ◆</h3>
 <div class="cgi90">
-<p style="margin:0 0 6px;font-size:18px"><b>このページは当時なら 3分35秒、電話代 20円。</b></p>
-<p style="margin:0 0 8px">実測です。本文 miso.html 256,057バイト＋写真16点 1,065,279バイト＝<b>1,321,336バイト</b>。<br>
+<p style="margin:0 0 6px;font-size:18px"><b>このページは当時なら 3分39秒、電話代 20円。</b></p>
+<p style="margin:0 0 8px">実測です。本文 miso.html 281,829バイト＋写真16点 1,065,279バイト＝<b>1,347,108バイト</b>。<br>
 計算は「バイト数×8÷速度」。圧縮と回線の余分は入れていません。56kモデムは実効49,333bps、電話代は市内通話3分10円として、3分ごとに切り上げて計算しました。</p>
-<table><tr><td><b>回線</b></td><td><b>本文と写真</b></td><td><b>電話代</b></td></tr><tr><td>1,200bps（パソコン通信）</td><td>2時間26分49秒</td><td>490円</td></tr><tr><td>2,400bps</td><td>1時間13分25秒</td><td>250円</td></tr><tr><td>14,400bps</td><td>12分15秒</td><td>50円</td></tr><tr><td>56kモデム（実効49,333bps）</td><td>3分35秒</td><td>20円</td></tr><tr><td>ISDN 64k（64,000bps）</td><td>2分46秒</td><td>10円</td></tr></table>
-<p style="margin:8px 0 0">動画 miso-video.mp4（13,028,977バイト、自動再生はしません）まで入れると56kで <b>38分48秒・130円</b>。<br>
-3Dマップ本体 3dmap.html（4,028,072バイト、遅延読み込み）まで入れると <b>14分28秒・50円</b>。<br>
-全部入りは <b>49分41秒・170円</b>。テレホーダイの時間にどうぞ。</p>
+<table><tr><td><b>回線</b></td><td><b>本文と写真</b></td><td><b>電話代</b></td></tr><tr><td>1,200bps（パソコン通信）</td><td>2時間29分41秒</td><td>500円</td></tr><tr><td>2,400bps</td><td>1時間14分51秒</td><td>250円</td></tr><tr><td>14,400bps</td><td>12分29秒</td><td>50円</td></tr><tr><td>56kモデム（実効49,333bps）</td><td>3分39秒</td><td>20円</td></tr><tr><td>ISDN 64k（64,000bps）</td><td>2分49秒</td><td>10円</td></tr></table>
+<p style="margin:8px 0 0">動画 miso-video.mp4（13,028,977バイト、自動再生はしません）まで入れると56kで <b>38分52秒・130円</b>。<br>
+3Dマップ本体 3dmap.html（4,028,072バイト、遅延読み込み）まで入れると <b>14分32秒・50円</b>。<br>
+全部入りは <b>49分45秒・170円</b>。テレホーダイの時間にどうぞ。</p>
 </div>
 
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#39ff14">★パソコン通信ホスト局★</span><span class="bk5" style="color:#ff10f0">キリ番踏み逃げ禁止</span><span class="bk5" style="color:#ff2020">相互リンク募集中</span><span class="bk5" style="color:#ffff00">日記295件</span><span class="bk5" style="color:#00ff00">2000年問題対応済み</span><span class="bk5" style="color:#00ffff">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#ff00ff">限定みそ1,150円</span><span class="bk5" style="color:#ff8800">辛味噌付き</span></div><div class="mq5"><span><b style="color:#39ff14">■パソコン通信ホスト局■</b><b style="color:#ff2020">CONNECT 1200</b><b style="color:#00ff00">■回線は1回線のみ■</b><b style="color:#ff00ff">掲示板は製麺中</b></span></div><div class="mq5 r"><span><b style="color:#ffff00">★シスオペからのお知らせ★</b><b style="color:#00ffff">番号を入力して下さい</b><b style="color:#ff8800">★NO CARRIER★</b><b style="color:#ff10f0">またのご利用を</b></span></div></div>
 <h3 class="bar g" id="bbs80">■ パソコン通信ホスト局 ■</h3>
 <div class="cgi90">
 <p style="margin:0 0 6px">自家製麺キリンジ・ホスト局です。回線は1回線のみ。話し中の場合は、しばらくお待ち下さい。</p>
@@ -1291,6 +1330,7 @@ document.querySelectorAll('[data-term]').forEach(function(b){b.addEventListener(
   <div class="body"><span class="ic" aria-hidden="true">×</span><p style="margin:0">このページの一部は製麺中につき工事中です。<br>完成まで、しばらくお待ちください。</p></div>
   <div class="ok"><a href="#top">OK</a><a href="#koji">詳細 &gt;&gt;</a></div></div>
 <div class="kstripe" aria-hidden="true"></div>
+<div class="x5" aria-hidden="true"><div class="bk5row"><span class="bk5" style="color:#ff10f0">★製麺中につき工事中★</span><span class="bk5" style="color:#ff2020">2000年問題対応済み</span><span class="bk5" style="color:#ffff00">北四番丁駅徒歩約2分</span><span class="bk5" style="color:#00ff00">限定みそ1,150円</span><span class="bk5" style="color:#00ffff">辛味噌付き</span><span class="bk5" style="color:#ff00ff">ニンニク入れ放題</span><span class="bk5" style="color:#ff8800">生姜入れ放題</span><span class="bk5" style="color:#39ff14">直リンク禁止</span></div><div class="mq5"><span><b style="color:#ff10f0">⛏製麺中につき工事中⛏</b><b style="color:#ffff00">掲示板は製麺中</b><b style="color:#00ffff">⛏日記295件は公開中⛏</b><b style="color:#ff8800">相互リンク募集中</b></span></div><div class="mq5 r"><span><b style="color:#00ff00">★キリ番踏み逃げ禁止★</b><b style="color:#ff00ff">2000年問題対応済み</b><b style="color:#39ff14">★限定みそ1,150円★</b><b style="color:#ff2020">2月まで</b></span></div></div>
 <div class="koji" id="koji">
   <div style="display:flex;justify-content:center;align-items:center;gap:10px"><span class="man" aria-hidden="true">⛏</span><span class="k1">製麺中につき工事中</span><span class="man" aria-hidden="true">⛏</span></div>
   <ul>
