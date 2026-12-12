@@ -9,6 +9,13 @@
   <a href="miso.html" style="display:inline-block;background:#ffd200;color:#1a1210;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;">限定みそラーメンのページを見る</a>
 </div>
 
+<a href="okamoto.html" style="display:block;max-width:640px;margin:0 auto 1em;padding:16px 12px;background:#000040;border:4px ridge #c0c0c0;text-align:center;text-decoration:none;font-family:'ＭＳ Ｐゴシック','MS PGothic',sans-serif;">
+<span style="display:block;color:#ffff00;font-weight:900;font-size:1.25em;">■ 店主からのお知らせ ■</span>
+<span style="display:block;color:#00ff00;font-weight:900;font-size:1.7em;margin:4px 0;">【SNSでは言えない話】</span>
+<span style="display:block;color:#fff;">店主の投稿スレッド。SNSでは言えない話や写真をホームページだけで投稿しています。</span>
+<span style="display:inline-block;margin-top:10px;padding:8px 22px;background:#ff0000;color:#ffff00;border:3px outset #fff;font-weight:900;">店主の投稿を読む</span>
+</a>
+
 <div style="position:relative;width:100%;aspect-ratio:16/9;margin:0 auto 1em;">
   <iframe src="https://www.youtube-nocookie.com/embed/7vxkwY1di5E" title="自家製麺キリンジ" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
