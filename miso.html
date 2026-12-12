@@ -1210,6 +1210,83 @@ if(b468)document.getElementById('bn468').src=b468.src;
 if(b88)document.getElementById('bn88').src=b88.src;
 })();
 </script>
+<style>
+.term90{background:#000;color:#33ff66;font:14px/1.55 "MS Gothic",monospace;border:3px inset #888;padding:10px;min-height:300px;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;max-height:460px}
+.term90 .cur90{animation:cur90 1s steps(1) infinite}
+@keyframes cur90{50%{opacity:0}}
+@media(max-width:560px){.term90{font-size:12px}}
+</style>
+<h3 class="bar r" id="modem56">◆ 56kモデムでは何秒かかるか ◆</h3>
+<div class="cgi90">
+<p style="margin:0 0 6px;font-size:18px"><b>このページは当時なら 3分35秒、電話代 20円。</b></p>
+<p style="margin:0 0 8px">実測です。本文 miso.html 256,057バイト＋写真16点 1,065,279バイト＝<b>1,321,336バイト</b>。<br>
+計算は「バイト数×8÷速度」。圧縮と回線の余分は入れていません。56kモデムは実効49,333bps、電話代は市内通話3分10円として、3分ごとに切り上げて計算しました。</p>
+<table><tr><td><b>回線</b></td><td><b>本文と写真</b></td><td><b>電話代</b></td></tr><tr><td>1,200bps（パソコン通信）</td><td>2時間26分49秒</td><td>490円</td></tr><tr><td>2,400bps</td><td>1時間13分25秒</td><td>250円</td></tr><tr><td>14,400bps</td><td>12分15秒</td><td>50円</td></tr><tr><td>56kモデム（実効49,333bps）</td><td>3分35秒</td><td>20円</td></tr><tr><td>ISDN 64k（64,000bps）</td><td>2分46秒</td><td>10円</td></tr></table>
+<p style="margin:8px 0 0">動画 miso-video.mp4（13,028,977バイト、自動再生はしません）まで入れると56kで <b>38分48秒・130円</b>。<br>
+3Dマップ本体 3dmap.html（4,028,072バイト、遅延読み込み）まで入れると <b>14分28秒・50円</b>。<br>
+全部入りは <b>49分41秒・170円</b>。テレホーダイの時間にどうぞ。</p>
+</div>
+
+<h3 class="bar g" id="bbs80">■ パソコン通信ホスト局 ■</h3>
+<div class="cgi90">
+<p style="margin:0 0 6px">自家製麺キリンジ・ホスト局です。回線は1回線のみ。話し中の場合は、しばらくお待ち下さい。</p>
+<button type="button" id="term-connect">ホスト局に接続</button>
+<button type="button" id="term-fast">高速表示</button>
+<button type="button" id="term-skip">スキップ</button>
+<label style="font-size:13px"><input type="checkbox" id="term-sound"> 接続音を出す</label>
+<div class="term90" id="term90" aria-live="polite">NO CARRIER
+「ホスト局に接続」を押して下さい。<span class="cur90">■</span></div>
+<p style="margin:8px 0 4px">番号を入力して下さい。</p>
+<div id="term-menu">
+<button type="button" data-term="1">1 お知らせ</button>
+<button type="button" data-term="2">2 メニューと価格</button>
+<button type="button" data-term="3">3 あぶらかすとは</button>
+<button type="button" data-term="4">4 アクセス</button>
+<button type="button" data-term="5">5 日記</button>
+<button type="button" data-term="9">9 切断</button>
+</div>
+</div>
+<script>
+(function(){
+var t=document.getElementById('term90'),connected=false,fast=false,timers=[],pending='';
+var MENU='\n  1.お知らせ  2.メニューと価格  3.あぶらかすとは\n  4.アクセス  5.日記  6.掲示板（製麺中）  9.切断\n\n番号を入力して下さい > ';
+var PAGES={
+'1':'【お知らせ】\n限定みそラーメン 1,150円。提供期間は2月まで。\n麺大盛無料です。\n営業 11:00-14:00 / 17:00-20:00。木曜定休。\nお支払いは現金のみです。',
+'2':'【メニューと価格】\n限定みそラーメン      1,150円（2月まで・麺大盛無料）\nカスラーメンこってり    950円\nカスラーメンあっさり    900円\n汁無し                1,000円\n油そば                  800円\nかすめし                350円\nあぶらかすお持ち帰り    600円',
+'3':'【あぶらかすとは】\n牛の小腸をじっくり揚げて、水分と脂を飛ばし、\n旨味を凝縮した食材です。\nお持ち帰り 600円。かすめし 350円。',
+'4':'【アクセス】\n仙台市青葉区二日町15-15\n地下鉄 北四番丁駅 南1出入口から徒歩約2分。\n営業 11:00-14:00 / 17:00-20:00。木曜定休。現金のみ。',
+'5':'【日記】\n店主の日記は過去ログとして公開中です。\nこのページの「店主の日記（過去ログ）」からどうぞ。\nnikki.html',
+'9':'ご利用ありがとうございました。\nNO CARRIER'
+};
+function render(s){t.textContent=s;var c=document.createElement('span');c.className='cur90';c.textContent='■';t.appendChild(c);t.scrollTop=t.scrollHeight}
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function type(text){
+ clearT();pending=text;
+ if(fast){render(text);return}
+ var lines=text.split('\n'),out='';
+ lines.forEach(function(l,i){timers.push(setTimeout(function(){out+=(i?'\n':'')+l;render(out)},i*180))});
+}
+function beep(){
+ if(!document.getElementById('term-sound').checked)return;
+ try{var A=new (window.AudioContext||window.webkitAudioContext)(),o=A.createOscillator(),g=A.createGain();
+ o.type='square';g.gain.value=.04;o.connect(g);g.connect(A.destination);
+ [1200,2400,1200,2100].forEach(function(f,i){o.frequency.setValueAtTime(f,A.currentTime+i*.18)});
+ o.start();o.stop(A.currentTime+.8)}catch(e){}
+}
+document.getElementById('term-connect').addEventListener('click',function(){
+ connected=true;beep();
+ type('ATDT 022-XXX-XXXX\nCONNECT 1200\n\nID: GUEST\nPASSWORD: ********\nようこそ、ゲストさん。\n\n        ~  ~  ~\n      ___________\n     \\  自家製麺  /\n      \\ キリンジ /\n       \\_______/\n\n【シスオペからのお知らせ】\n自家製麺キリンジ・ホスト局へようこそ。\n回線は1回線のみです。長居はご遠慮下さい。\n掲示板は製麺中です。'+MENU);
+});
+document.getElementById('term-fast').addEventListener('click',function(){fast=!fast;this.textContent=fast?'通常表示':'高速表示';if(pending)render(pending)});
+document.getElementById('term-skip').addEventListener('click',function(){clearT();if(pending)render(pending)});
+document.querySelectorAll('[data-term]').forEach(function(b){b.addEventListener('click',function(){
+ if(!connected){type('NO CARRIER\n先に「ホスト局に接続」を押して下さい。');return}
+ var n=b.dataset.term;
+ if(n==='9'){connected=false;type(PAGES['9']);return}
+ type(PAGES[n]+'\n'+MENU);
+})});
+})();
+</script>
 <div class="win dlg" role="alert"><div class="tb"><span>エラー</span><span class="bt"><i>×</i></span></div>
   <div class="body"><span class="ic" aria-hidden="true">×</span><p style="margin:0">このページの一部は製麺中につき工事中です。<br>完成まで、しばらくお待ちください。</p></div>
   <div class="ok"><a href="#top">OK</a><a href="#koji">詳細 &gt;&gt;</a></div></div>
