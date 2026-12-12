@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自家製麺キリンジ 掲示板</title>
+<style>
+body{background:#000040;color:#fff;font-family:"ＭＳ Ｐゴシック",sans-serif;margin:0;padding:12px}
+main{max-width:720px;margin:auto}
+h1{color:#ffff00;text-align:center;font-size:26px;margin:8px}
+.sub{text-align:center;color:#00ffff}
+.box{background:#c0c0c0;color:#000;border:3px ridge #fff;padding:12px;margin:14px 0}
+label{display:block;margin:8px 0 3px;font-weight:bold}
+input,textarea{width:100%;box-sizing:border-box;font-size:16px;padding:6px}
+textarea{height:90px}
+button{font-size:16px;padding:6px 22px;margin-top:10px}
+.post{background:#ffffe0;color:#000;border:2px groove #999;padding:10px;margin:10px 0}
+.post b{color:#0000cc}.date{color:#555;font-size:12px}
+.body{white-space:pre-wrap;word-break:break-word;margin-top:6px}
+a{color:#00ff00}.err{color:#cc0000;font-weight:bold}
+.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+</style></head><body><main>
+<p><a href="miso.html">← トップへ戻る</a></p>
+<h1>■ 自家製麺キリンジ 掲示板 ■</h1>
+<p class="sub">足あとを残していって下さい。踏み逃げ禁止！ <span class="blink">★</span></p>
+<div class="box">
+<label>お名前（30字まで）</label><input id="name" maxlength="30" value="名無しさん">
+<label>本文（500字まで・リンク不可）</label><textarea id="body" maxlength="500"></textarea>
+<button id="send" type="button">書き込む</button>
+<p id="msg"></p>
+<p style="font-size:12px">宣伝・荒らしは管理人が消します。営業のお問い合わせは店へお願いします。</p>
+</div>
+<div id="posts">読み込み中…</div>
+<p style="text-align:center"><a href="miso.html">トップへ戻る</a></p>
+</main>
+<script>
+var URL_='https://kvvxirtcyxaonmowtlst.supabase.co/rest/v1/bbs_posts';
+var KEY='sb_publishable_9BikLBqO9QchFuKHND8y2A_7AiwhNKN';
+var H={apikey:KEY,'Content-Type':'application/json'};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function load(){
+ fetch(URL_+'?select=id,name,body,created_at&order=id.desc&limit=100',{headers:H})
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(rows){
+  document.getElementById('posts').innerHTML=rows.length?rows.map(function(p){
+   var d=new Date(p.created_at).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
+   return '<div class="post">No.'+p.id+'　<b>'+esc(p.name)+'</b>　<span class="date">'+esc(d)+'</span><div class="body">'+esc(p.body)+'</div></div>';
+  }).join(''):'<p>まだ書き込みがありません。一番乗りをどうぞ。</p>';
+ })
+ .catch(function(){document.getElementById('posts').innerHTML='<p>掲示板の準備中です。少し待ってから開き直して下さい。</p>'});
+}
+load();
+document.getElementById('send').addEventListener('click',function(){
+ var n=document.getElementById('name').value.trim(),b=document.getElementById('body').value.trim(),m=document.getElementById('msg');
+ if(!n||!b){m.className='err';m.textContent='名前と本文を入れて下さい。';return}
+ if(/https?:\/\/|www\./i.test(n+b)){m.className='err';m.textContent='リンクは書けません。';return}
+ var last=0;try{last=+localStorage.getItem('kirinji-bbs-last')||0}catch(e){}
+ if(Date.now()-last<30000){m.className='err';m.textContent='連続投稿は30秒あけて下さい。';return}
+ m.className='';m.textContent='送信中…';
+ fetch(URL_,{method:'POST',headers:Object.assign({Prefer:'return=minimal'},H),body:JSON.stringify({name:n,body:b})})
+ .then(function(r){if(!r.ok)throw 0;
+  try{localStorage.setItem('kirinji-bbs-last',Date.now())}catch(e){}
+  document.getElementById('body').value='';m.textContent='書き込みありがとうございました！';load();
+ })
+ .catch(function(){m.className='err';m.textContent='送信できませんでした。少し待ってからもう一度どうぞ。'});
+});
+</script></body></html>
