@@ -430,7 +430,7 @@ body{padding-bottom:40px}
   <button class="wip" type="button" disabled>■ 掲示板 <b>製麺中</b></button>
   <button class="wip" type="button" disabled>■ ゲストブック <b>製麺中</b></button>
   <button class="wip" type="button" disabled>■ チャット <b>製麺中</b></button>
-  <button class="wip" type="button" disabled>■ 相互リンク <b>製麺中</b></button>
+  <a href="#sougo">■ 相互リンク募集中</a>
   <button class="wip" type="button" disabled>■ キリ番ギャラリー <b>製麺中</b></button>
   <button class="wip" type="button" disabled>■ 店主のプロフィール <b>製麺中</b></button>
   <a href="kabe.html">■ 壁紙配布</a>
@@ -829,6 +829,31 @@ body{padding-bottom:40px}
   <br><a class="btn" href="https://jikaseimen.github.io/jikaseimenkirinji/annai.mp4">■ お店までの案内動画 ■</a>
   <a class="btn" href="https://www.tiktok.com/@jikaseimenkirinji/video/7707186707363417345">TikTokで駅からの案内動画を見る</a>
 </div>
+<div class="cgi90" style="text-align:left">
+<p style="margin:0 0 6px"><b>◆ 手書き地図・アスキー地図 ◆</b>　3Dが重い方はこちらをどうぞ。</p>
+<div class="ascii90">  [北四番丁駅]
+   南1出入口
+      |
+      |  徒歩 約2分
+      |  (約360m)
+      |
+      v
+  ★自家製麺キリンジ
+   二日町15-15
+   黒い縦看板が目印</div>
+<svg viewBox="0 0 360 150" style="width:100%;max-width:420px;height:auto;background:#fff;border:2px inset #888;display:block;margin:8px auto" role="img" aria-label="北四番丁駅南1出入口から店までの手書き風地図">
+<path d="M35 118 C90 104,120 128,165 92 S265 48,318 42" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/>
+<path d="M35 128 C100 116,150 132,205 82" fill="none" stroke="#999" stroke-width="1.5"/>
+<circle cx="35" cy="118" r="7" fill="#fff" stroke="#000080" stroke-width="3"/>
+<path d="M306 28 l5 10 11 1 -8 7 2 11 -10 -6 -10 6 2 -11 -8 -7 11 -1z" fill="#e00" stroke="#800"/>
+<text x="12" y="104" font-size="13" font-family="serif">北四番丁駅</text>
+<text x="12" y="144" font-size="12" font-family="serif">南1出入口</text>
+<text x="140" y="72" font-size="13" font-family="serif">徒歩約2分（約360m）</text>
+<text x="238" y="20" font-size="13" font-weight="bold" font-family="serif">自家製麺キリンジ</text>
+<text x="250" y="76" font-size="12" font-family="serif">黒い縦看板</text>
+</svg>
+<p style="font-size:13px;margin:0">※手書きのため、距離と向きは目安です。正確な道は上の3Dマップでご確認下さい。</p>
+</div>
 
 <style>
 .games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;margin:0;padding:0;list-style:none}
@@ -1098,6 +1123,93 @@ io.observe(tw);
 })();
 </script>
 
+<style>
+.gal90{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.gal90 figure{margin:0;text-align:center;font-size:13px}
+.gal90 .th90{padding:3px;width:100%}
+.gal90 img{width:100%;height:96px;object-fit:cover;display:block}
+#view90{background:#000;border:3px inset #888;padding:6px;text-align:center}
+#view90 img,#view90 canvas{max-width:100%;height:auto;display:block;margin:0 auto}
+.faq90 th{background:#000080;color:#fff;width:34px;text-align:center}
+.ascii90{background:#000;color:#0f0;font:14px/1.5 monospace;padding:10px;overflow-x:auto;white-space:pre;border:3px inset #888}
+.y2k90{background:#ffffcc;border:3px ridge #c90;padding:8px;text-align:center;font-weight:800}
+</style>
+<h3 class="bar g" id="faq">◆ よくある質問 ◆</h3>
+<div class="cgi90"><p style="margin:0 0 8px">メールでよく頂く質問をまとめました。質問の前に、まずこちらをご覧下さい。</p>
+<table class="faq90"><tr><th>Q</th><td><b>あぶらかすって何ですか？</b></td></tr><tr><th>A</th><td>牛の小腸をじっくり揚げて、水分と脂を飛ばし、旨味を凝縮した食材です。</td></tr><tr><th>Q</th><td><b>あぶらかすは買えますか？</b></td></tr><tr><th>A</th><td>お持ち帰りが600円です。かすめしは350円です。</td></tr><tr><th>Q</th><td><b>限定みそラーメンはいつまでですか？</b></td></tr><tr><th>A</th><td>1,150円で、2月までです。麺大盛無料、辛味噌付き。ニンニクと生姜は入れ放題です。</td></tr><tr><th>Q</th><td><b>営業時間は？</b></td></tr><tr><th>A</th><td>11:00〜14:00／17:00〜20:00、木曜定休です。</td></tr><tr><th>Q</th><td><b>支払いは？</b></td></tr><tr><th>A</th><td>現金のみです。</td></tr><tr><th>Q</th><td><b>どこにありますか？</b></td></tr><tr><th>A</th><td>仙台市青葉区二日町15-15。北四番丁駅 南1出入口から徒歩約2分です。</td></tr><tr><th>Q</th><td><b>テイクアウトに生卵は入りますか？</b></td></tr><tr><th>A</th><td>入りません。保健所の指導により、生卵のテイクアウトは不可となっております。</td></tr><tr><th>Q</th><td><b>テイクアウトの注文は？</b></td></tr><tr><th>A</th><td>24時間受付、受け取りは8:00〜20:00です。木曜は受け取りできません。</td></tr></table></div>
+
+<h3 class="bar y" id="shashin">☆ サムネイル写真館 ☆</h3>
+<div class="cgi90">
+<p style="margin:0 0 8px">写真をクリックすると大きくなります。容量の大きい写真は、表示に時間がかかります。</p>
+<div class="gal90"><figure><button type="button" class="th90" data-src="miso-ramen.jpg" data-kb="169" data-cap="限定みそラーメン"><img loading="lazy" decoding="async" src="miso-ramen.jpg" alt="限定みそラーメン"></button><figcaption>限定みそラーメン<br>miso-ramen.jpg (169KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-kasu.jpg" data-kb="116" data-cap="あぶらかす"><img loading="lazy" decoding="async" src="miso-kasu.jpg" alt="あぶらかす"></button><figcaption>あぶらかす<br>miso-kasu.jpg (116KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-front.jpg" data-kb="63" data-cap="店先の縦看板"><img loading="lazy" decoding="async" src="miso-front.jpg" alt="店先の縦看板"></button><figcaption>店先の縦看板<br>miso-front.jpg (63KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-noodle.jpg" data-kb="68" data-cap="自家製麺"><img loading="lazy" decoding="async" src="miso-noodle.jpg" alt="自家製麺"></button><figcaption>自家製麺<br>miso-noodle.jpg (68KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-wok.jpg" data-kb="94" data-cap="中華鍋の野菜"><img loading="lazy" decoding="async" src="miso-wok.jpg" alt="中華鍋の野菜"></button><figcaption>中華鍋の野菜<br>miso-wok.jpg (94KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-cabbage.jpg" data-kb="50" data-cap="新鮮ヤサイ"><img loading="lazy" decoding="async" src="miso-cabbage.jpg" alt="新鮮ヤサイ"></button><figcaption>新鮮ヤサイ<br>miso-cabbage.jpg (50KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-rice.jpg" data-kb="103" data-cap="かすめし"><img loading="lazy" decoding="async" src="miso-rice.jpg" alt="かすめし"></button><figcaption>かすめし<br>miso-rice.jpg (103KB)</figcaption></figure><figure><button type="button" class="th90" data-src="miso-menu.jpg" data-kb="193" data-cap="メニュー表"><img loading="lazy" decoding="async" src="miso-menu.jpg" alt="メニュー表"></button><figcaption>メニュー表<br>miso-menu.jpg (193KB)</figcaption></figure></div>
+<div id="view90"><p id="viewcap90" style="color:#fff;margin:4px">限定みそラーメン miso-ramen.jpg (169KB)</p>
+<img id="viewimg90" loading="lazy" decoding="async" src="miso-ramen.jpg" alt="限定みそラーメン"><canvas id="viewcv90" style="display:none"></canvas></div>
+<p style="margin:8px 0 4px"><b>◆ DHTML実験室 その2 ◆</b></p>
+<button type="button" id="inter90">じわじわ表示（インターレース）</button>
+<button type="button" id="dial90">56kモデムで開く</button>
+<button type="button" id="c25690">256色モード</button>
+<button type="button" id="normal90">通常に戻す</button>
+<p class="res" id="photo-res90" aria-live="polite"></p>
+</div>
+
+<h3 class="bar b" id="sougo">▼ 相互リンク・メール ▼</h3>
+<div class="cgi90">
+<div class="box90"><h4>■ 相互リンク募集中 ■</h4>
+<p style="margin:0 0 6px">相互リンク募集中。メールでご連絡下さい。<br>バナーは直リンク禁止です。保存して、ご自分のサーバーに置いてお使いください（お持ち帰り下さい）。</p>
+<p style="text-align:center"><img id="bn468" width="468" height="60" style="max-width:100%;height:auto" alt="自家製麺キリンジ 468×60バナー"><br><small>468×60</small></p>
+<p style="text-align:center"><img loading="lazy" src="miso-banner.png" width="200" height="40" style="max-width:100%;height:auto" alt="自家製麺キリンジ 200×40バナー"><br><small>200×40 (4KB)</small>
+&nbsp;&nbsp;<img id="bn88" width="88" height="31" alt="自家製麺キリンジ 88×31バナー"><br><small>88×31</small></p></div>
+<div class="box90" style="text-align:center">
+<a href="mailto:jikaseimen@gmail.com"><img src="data:image/gif;base64,R0lGODlhQAAsAIIAAP/////ceMDAwNwAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQANAAAACwAAAAAQAAsAAAI/wAFCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTpiTAsqXLlzBjypwpc2HLADhz6tzJs6fPnzhb2iQAgCXQo0iBsixKYCiAp0aTSu05oKrVqkydPoVKYKpXnFevZlW4dOvWqF+RhrU6NmFZs2e7pvXJci1WllrhmpU7VydRAHYHtEX4Vm/cvgHeBh58sLDhw14dL8ZL9u9jvWiVWjY7uWnly5cz73QMOm7e0me5jv67GTVjg6RBtzbquHVpym5tP45ddLduw7gJ/4Y7HHVx059vu5Zt3HNu2ceX8+Z6mvjy68ODN9Y9/Tpw7s6FYzf2Th4q5vDbrZcvPxs9bMvd10NH/ry3/Pv2tb+3j/8+Uf0F0STggATGNFSBCCYIk0oMNujgRQEBACH5BAEaAAUALAkADwAvAA4Agv/////ceMDAwNwAAAAAAAAAAAAAAAAAAAhlAAkIHEiggMGDCBMqXJiQ4EAAECMCcCiQoUWDFAlIjGhwo8eJDhdS9Hix48eTGU9KLHlQpcuXHFm2hElzo8yENWneXJjT5U6LPW3+LClRo0ejEIcOVam0aQGmTpsKjRoVANUCAQEAIfkEARoABQAsCAACADEAEQCC/////9x4wMDA3AAAAAAAAAAAAAAAAAAACH4ACwgcSLCgQYEEEh5cyLBhw4QBIip0SLHiQIgRMwaYaLFjQYwaQ3L0WBFkyJMbCZB0aBKly5ErCyQk4LLmyZkrW9rcmREmQ508g0pU+ZOm0KMofQJFyjQlQqNNo94kGrOqx5lYs2rdytUjgK9gw4odS1asVYFl0349a5Gs1YAAIfkEATQABgAsDgAEACUABgCC///////w/9x4wMDA3AAAAAAAAAAAAAAACDgACwgcSHCggYMIExooyHBggIcQIyqcmDCixQACLz6kyLGixowWO4r0GBFkgJEoJ0LMmLKlygIBAQAh+QQBGgAFACwOAAQAJQAGAIL/////3HjAwMDcAAAAAAAAAAAAAAAAAAAILAAFCBxIcGCBgwgTFijIsCFDhRATOpxoMKJFhBQfXtyIkSLHjxA1ghwpUUBAACH5BAEaAAUALAgAAgAxABEAgv/////ceMDAwNwAAAAAAAAAAAAAAAAAAAhuAAsIHEiwoEGBAhIeXMiwYcOEEBU6nEhxYMSLEitqLIixY8aNFD2K/Ajy4MiTJEuiXBlRJcuXECvCnNmSIc2bNQni3FmTp8+cJYOCDEC0qNGjSJMe3UigqVMCSqMSfepU6ECqUJFitaoRKwGrAQEAOw==" width="64" height="44" alt="メール"></a><br>
+<b>お気軽にメール下さい</b><br><a href="mailto:jikaseimen@gmail.com" style="color:#000080;font-weight:800">jikaseimen@gmail.com</a>
+<p style="font-size:13px;margin:6px 0 0">※半角カナは使わないで下さい。件名は必ず入れて下さい。</p></div>
+<div class="box90" style="text-align:center"><b>携帯電話の方はこちら</b><br>
+<a href="imode.html" style="color:#000080;font-weight:800;font-size:18px">＞＞ iモード版 ＜＜</a><br><small>1999年対応。パケット代にご注意下さい。</small></div>
+<p class="y2k90">【お知らせ】当サイトは2000年問題に対応済みです。<br><small>カウンター・日記・CGIとも、2000年1月1日以降も正常に動作いたします。</small></p>
+</div>
+<script>
+(function(){
+var img=document.getElementById('viewimg90'),cv=document.getElementById('viewcv90'),cap=document.getElementById('viewcap90'),res=document.getElementById('photo-res90'),kb=169,timers=[];
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function showImg(){clearT();cv.style.display='none';img.style.display='block';img.style.clipPath=''}
+document.querySelectorAll('.th90').forEach(function(b){b.addEventListener('click',function(){
+ showImg();kb=+b.dataset.kb;img.src=b.dataset.src;img.alt=b.dataset.cap;
+ cap.textContent=b.dataset.cap+' '+b.dataset.src+' ('+kb+'KB)';res.textContent='';
+})});
+function ready(fn){if(img.complete&&img.naturalWidth)fn();else img.addEventListener('load',fn,{once:true})}
+function setup(){cv.width=img.naturalWidth;cv.height=img.naturalHeight;img.style.display='none';cv.style.display='block';return cv.getContext('2d')}
+document.getElementById('inter90').addEventListener('click',function(){clearT();ready(function(){
+ var c=setup(),steps=[8,16,32,64,128,256,0];
+ steps.forEach(function(w,i){timers.push(setTimeout(function(){
+  c.imageSmoothingEnabled=false;
+  if(!w){c.imageSmoothingEnabled=true;c.drawImage(img,0,0);res.textContent='表示完了。';return}
+  var h=Math.max(1,Math.round(cv.height*w/cv.width)),t=document.createElement('canvas');t.width=w;t.height=h;
+  t.getContext('2d').drawImage(img,0,0,w,h);c.clearRect(0,0,cv.width,cv.height);c.drawImage(t,0,0,cv.width,cv.height);
+  c.fillStyle='rgba(0,0,0,.35)';for(var y=0;y<cv.height;y+=4)c.fillRect(0,y,cv.width,2);
+  res.textContent='インターレース表示中… '+(i+1)+' / '+steps.length+' パス';
+ },i*650))});
+})});
+document.getElementById('dial90').addEventListener('click',function(){showImg();ready(function(){
+ var n=20;for(var i=0;i<=n;i++)(function(i){timers.push(setTimeout(function(){
+  img.style.clipPath='inset(0 0 '+(100-i/n*100)+'% 0)';
+  res.textContent=i<n?('接続速度 49,333bps　転送中 '+(kb*i/n).toFixed(1)+'KB / '+kb+'KB（体験用に短縮しています）'):'ダウンロード完了。当時なら約'+Math.round(kb/5)+'秒かかりました。';
+ },i*220))})(i);
+})});
+document.getElementById('c25690').addEventListener('click',function(){clearT();ready(function(){
+ var c=setup();c.drawImage(img,0,0);
+ try{
+  var d=c.getImageData(0,0,cv.width,cv.height),p=d.data,B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  for(var y=0;y<cv.height;y++)for(var x=0;x<cv.width;x++){var j=(y*cv.width+x)*4,b=(B[(y%4)*4+x%4]/15-.5)*36;
+   for(var k=0;k<3;k++)p[j+k]=Math.max(0,Math.min(255,Math.round((p[j+k]+b)/51)*51));}
+  c.putImageData(d,0,0);res.textContent='256色モードです。65536色以上の環境では通常に戻して下さい。';
+ }catch(e){showImg();res.textContent='この環境では256色に変換できませんでした。'}
+})});
+document.getElementById('normal90').addEventListener('click',function(){showImg();res.textContent='通常表示です。'});
+var b468=document.querySelector('.banner468'),b88=document.querySelector('img[width="88"]');
+if(b468)document.getElementById('bn468').src=b468.src;
+if(b88)document.getElementById('bn88').src=b88.src;
+})();
+</script>
 <div class="win dlg" role="alert"><div class="tb"><span>エラー</span><span class="bt"><i>×</i></span></div>
   <div class="body"><span class="ic" aria-hidden="true">×</span><p style="margin:0">このページの一部は製麺中につき工事中です。<br>完成まで、しばらくお待ちください。</p></div>
   <div class="ok"><a href="#top">OK</a><a href="#koji">詳細 &gt;&gt;</a></div></div>
@@ -1111,7 +1223,7 @@ io.observe(tw);
     <li>■ 壁紙配布 … <a href="kabe.html" style="color:#000080;font-weight:800">完成しました！</a></li>
     <li>■ ゲストブック … <b>製麺中</b></li>
     <li>■ チャット … <b>製麺中</b></li>
-    <li>■ 相互リンク … <b>製麺中</b></li>
+    <li>■ 相互リンク … <a href="#sougo" style="color:#000080;font-weight:800">募集中！</a></li>
     <li>■ 店主のプロフィール … <b>製麺中</b></li>
   </ul>
   <p style="margin:8px 0 0">完成まで、しばらくお待ちください。</p>
