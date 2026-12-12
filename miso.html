@@ -965,7 +965,7 @@ body{padding-bottom:40px}
     const t=String(n);if(n>0&&(/^\d0{2,}$/.test(t)||/^(\d)\1{2,}$/.test(t)))box.classList.add('hit')};
   let seen=false;try{seen=sessionStorage.getItem('kirinji-miso-count')==='1'}catch(e){}
   const url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/jikaseimenkirinji/miso-page';
-  fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(typeof j.value==='number'){show(j.value);try{sessionStorage.setItem('kirinji-miso-count','1')}catch(e){}}}).catch(()=>{});
+  fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(typeof j.value==='number'){show(j.value+9989) /* 2026-12-12: 44人目を10033人目として開始 */;try{sessionStorage.setItem('kirinji-miso-count','1')}catch(e){}}}).catch(()=>{});
 }
 {
   const v = document.getElementById('v');
