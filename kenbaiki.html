@@ -173,7 +173,6 @@ b.disabled=!ok;b.classList.toggle('on',ok);
 document.querySelectorAll('[data-in]').forEach(function(b){
 b.addEventListener('click',function(){
 var v=Number(b.dataset.in);
-if(bal+v>10000){say('これ以上 入りません');return;}
 bal+=v;document.getElementById('change').textContent='';
 say('ボタンを おして下さい');draw();
 });
