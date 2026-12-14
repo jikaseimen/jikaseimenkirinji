@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仮想券売機 - 自家製麺キリンジ</title>
+<meta name="description" content="仙台・二日町 自家製麺キリンジの仮想券売機。1990年代前半のグレー基調ページで、店の券売機のボタン配置と価格をそのまま再現しました。">
+<style>
+body{background:#c0c0c0;color:#000;font-family:"MS Mincho","Hiragino Mincho ProN",serif;margin:8px;line-height:1.5}
+a{color:#0000ee}a:visited{color:#551a8b}a:active{color:#ff0000}
+h1{font-size:26px;margin:6px 0 2px}
+hr{border:0;border-top:2px groove #e8e8e8;margin:10px 0}
+.wrap{max-width:760px;margin:0 auto}
+.mono{font-family:"MS Gothic",monospace}
+.machine{background:#d4d0c8;border:3px outset #f0f0f0;padding:10px}
+.top{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.lcd{flex:1 1 200px;background:#000;color:#00ffcc;border:3px inset #888;padding:6px 10px;font-family:"MS Gothic",monospace;min-height:52px}
+.lcd.msg{font-size:17px;letter-spacing:2px}
+.lcd.bal{font-size:22px;text-align:right;color:#33ff66}
+.slot{border:2px groove #eee;padding:6px;background:#c0c0c0}
+.slot p{margin:0 0 4px;font-size:13px}
+button{font-family:inherit;cursor:pointer}
+.coin{background:#c0c0c0;border:2px outset #f4f4f4;border-radius:50%;width:46px;height:46px;font-size:13px;font-weight:bold;padding:0}
+.bill{background:#c8d8c0;border:2px outset #f4f4f4;height:46px;font-size:13px;font-weight:bold;padding:0 10px}
+.ret{background:#c0c0c0;border:2px outset #f4f4f4;height:46px;font-size:14px;font-weight:bold;padding:0 12px}
+.coin:active,.bill:active,.ret:active{border-style:inset}
+.body{display:flex;gap:6px;margin-top:10px}
+.side{flex:0 0 44px;display:flex;flex-direction:column;gap:6px}
+.side div{background:#000;color:#fff;writing-mode:vertical-rl;text-orientation:upright;text-align:center;padding:10px 2px;font-weight:bold;letter-spacing:4px}
+.side.s1{font-size:22px;flex:1}
+.side.s2{font-size:13px;letter-spacing:2px}
+.side.s3{font-size:24px;flex:1}
+.panel{flex:1;min-width:0}
+.row{display:grid;gap:5px;margin-bottom:5px}
+.r4{grid-template-columns:repeat(4,1fr)}
+.r6{grid-template-columns:repeat(6,1fr)}
+.btn{border:2px outset #f0f0f0;background:#b8b4ac;padding:3px 3px 4px;text-align:center}
+.btn.face{display:block;padding:7px 1px 5px;font-weight:bold;line-height:1.25;min-height:44px;box-sizing:border-box}
+.btn.name{display:block;font-size:15px;overflow-wrap:anywhere}
+.btn.price{display:block;font-size:14px;margin-top:2px}
+.r6.name{font-size:13px}.r6.price{font-size:12px}
+.black.face{background:#111;color:#fff}
+.white.face{background:#f2efe8;color:#000;border:1px solid #999}
+.miso.face{background:#f0d878;color:#000;font-family:"MS Gothic",monospace;transform:rotate(-1deg)}
+.miso.name{font-size:17px;letter-spacing:1px}
+.lamp{display:block;height:12px;margin-top:3px;background:#e8e4dc;border:1px inset #aaa}
+.btn.on.lamp{background:#ffee66}
+.btn:disabled{cursor:default}
+.btn:disabled.face{opacity:.55}
+.btn.on:active{border-style:inset}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.out{border:2px groove #eee;padding:6px;background:#c0c0c0;min-height:86px}
+.out b{font-size:15px}
+.hole{background:#222;border:3px inset #888;min-height:34px;margin-top:4px;padding:5px}
+.ticket{background:#fff8dc;border:1px solid #888;padding:4px 8px;margin:4px 0;font-family:"MS Gothic",monospace;font-size:14px}
+.ticket small{color:#c00;font-weight:bold}
+.change{color:#ffee66;font-family:"MS Gothic",monospace;font-size:15px}
+.egg{display:inline-block;background:#e8e0d0;border:1px solid #888;padding:2px 8px;font-size:13px;margin-top:6px}
+table{border-collapse:separate}
+.note{font-size:14px}
+address{font-style:italic;font-size:14px}
+@media(max-width:560px){
+body{margin:4px}h1{font-size:21px}.machine{padding:5px}
+.side{flex-basis:26px}.side.s1{font-size:15px}.side.s2{font-size:10px}.side.s3{font-size:16px}
+.row{gap:3px;margin-bottom:3px}.btn{padding:2px 1px 3px}
+.btn.face{min-height:46px;padding:5px 0 4px}
+.btn.name{font-size:12px}.btn.price{font-size:11px}
+.r6.name{font-size:10px}.r6.price{font-size:10px}
+.miso.name{font-size:12px}.lamp{height:9px}
+.coin{width:42px;height:42px}.bill,.ret{height:42px}
+.outs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="mono" style="margin:0;font-size:13px">自家製麺キリンジ ホームページ &gt; 仮想券売機</p>
+<h1>仮想券売機</h1>
+<p style="margin:2px 0">仙台市青葉区二日町15-15　自家製麺キリンジ</p>
+<hr>
+<p>店の券売機を、そのままのボタン配置と価格で再現しました。お金を入れて、光ったボタンを押して下さい。食券が出ます。</p>
+<p><b>※これは仮想の券売機です。</b>実際のお金は動きませんし、注文も送信されません。本物のテイクアウト注文は<a href="takeout.html">テイクアウト注文サイト</a>からどうぞ。店内は現金のみです。</p>
+
+<div class="machine" id="machine">
+<div class="top">
+<div class="lcd" aria-live="polite">
+<div class="msg" id="msg">いらっしゃいませ</div>
+<div class="bal"><span id="bal">0</span> 円</div>
+</div>
+<div class="slot">
+<p>硬貨・お札を入れて下さい</p>
+<button type="button" class="coin" data-in="500">500</button>
+<button type="button" class="coin" data-in="100">100</button>
+<button type="button" class="coin" data-in="50">50</button>
+<button type="button" class="coin" data-in="10">10</button>
+<button type="button" class="bill" data-in="1000">千円札</button>
+<button type="button" class="ret" id="ret">返却</button>
+</div>
+</div>
+
+<div class="body">
+<div class="side" aria-hidden="true">
+<div class="s1">牛の腸</div>
+<div class="s2">あぶらかすラーメン専門</div>
+<div class="s3">汁無し</div>
+</div>
+<div class="panel" id="panel"></div>
+</div>
+
+<div class="outs">
+<div class="out"><b>硬貨取出口</b>（おつり）
+<div class="hole"><span class="change" id="change"></span></div>
+<span class="egg">生卵　50円現金対応</span>
+</div>
+<div class="out"><b>券取出口</b>
+<div class="hole" id="tickets"></div>
+</div>
+</div>
+<p class="mono" style="font-size:12px;margin:8px 0 0">VT-S20 風 ／ 新500円対応 ／ 合計 <span id="total">0</span> 円分 買いました　<button type="button" id="reset">最初から</button></p>
+</div>
+
+<hr>
+<h2 style="font-size:19px">使い方</h2>
+<ol>
+<li>500円・100円・50円・10円・千円札を押して、お金を入れます。</li>
+<li>買えるボタンだけ、下のランプが黄色く光ります。</li>
+<li>ボタンを押すと券取出口に食券が出ます。残額があれば続けて買えます。</li>
+<li>「返却」を押すと、残りがおつりとして硬貨取出口に出ます。</li>
+</ol>
+<p class="note">麺大盛は無料です。食券を渡すときに口頭で伝えて下さい。生卵50円は券売機ではなく現金対応です。限定みそラーメンは1,150円、2月までです。</p>
+<p class="note">営業時間 11:00〜14:00／17:00〜20:00　木曜定休　現金のみ<br>
+地下鉄北四番丁駅 南1出入口から徒歩約2分</p>
+<hr>
+<p><a href="miso.html">限定みそラーメンのページへ戻る</a> ｜ <a href="./">公式サイト</a> ｜ <a href="takeout.html">テイクアウト注文</a></p>
+<address>自家製麺キリンジ　仙台市青葉区二日町15-15</address>
+<p class="mono" style="font-size:12px">This page is best viewed at 800x600. 画像は1枚も使っていません。</p>
+</div>
+
+<script>
+var ROWS=[
+[4,[["こってり",950,"black"],["味玉こってり",1050,"black"],["野菜こってり",1150,"black"],["豚増こってり",1330,"black"]]],
+[4,[["あっさり",900,"black"],["味玉あっさり",1000,"black"],["野菜あっさり",1050,"black"],["豚増あっさり",1250,"black"]]],
+[4,[["汁無し",1000,"black"],["チーズ汁無し",1150,"black"],["みそラーメン",1150,"miso"],["豚マシ汁無し",1350,"black"]]],
+[4,[["\u3010\u51b7\u3011油そば",800,"black"],["\u3010\u6e29\u3011油そば",800,"black"],["瓶コーラ",250,"white"],["ビール",600,"white"]]],
+[6,[["全部",450,"black"],["味玉",150,"white"],["やさい",250,"white"],["チーズ",300,"white"],["のり",300,"white"],["ライス",100,"black"]]],
+[6,[["豚マシ",400,"white"],["カス増",400,"white"],["テイクアウト あぶらかす",600,"black"],["粒ニンニク",400,"white"],["麺特盛",350,"white"],["かす飯",350,"black"]]]
+];
+var bal=0,total=0,btns=[];
+var panel=document.getElementById('panel');
+ROWS.forEach(function(r){
+var d=document.createElement('div');d.className='row r'+r[0];
+r[1].forEach(function(it){
+var b=document.createElement('button');b.type='button';b.className='btn '+it[2];
+b.innerHTML='<span class="face"><span class="name"></span><span class="price">'+it[1]+'円</span></span><span class="lamp"></span>';
+b.querySelector('.name').textContent=it[0];
+b.dataset.name=it[0];b.dataset.price=it[1];
+b.addEventListener('click',function(){buy(it[0],it[1]);});
+d.appendChild(b);btns.push(b);
+});
+panel.appendChild(d);
+});
+function yen(n){return n.toLocaleString('ja-JP');}
+function say(s){document.getElementById('msg').textContent=s;}
+function draw(){
+document.getElementById('bal').textContent=yen(bal);
+document.getElementById('total').textContent=yen(total);
+btns.forEach(function(b){
+var ok=bal>=Number(b.dataset.price);
+b.disabled=!ok;b.classList.toggle('on',ok);
+});
+}
+document.querySelectorAll('[data-in]').forEach(function(b){
+b.addEventListener('click',function(){
+var v=Number(b.dataset.in);
+if(bal+v>10000){say('これ以上 入りません');return;}
+bal+=v;document.getElementById('change').textContent='';
+say('ボタンを おして下さい');draw();
+});
+});
+function buy(name,price){
+if(bal<price)return;
+bal-=price;total+=price;
+var t=document.createElement('div');t.className='ticket';
+t.innerHTML='<small>食券</small>　<span></span>　'+yen(price)+'円<br><small style="color:#000">自家製麺キリンジ（仮想）</small>';
+t.querySelectorAll('span')[0].textContent=name;
+document.getElementById('tickets').appendChild(t);
+say(name+' です');draw();
+}
+document.getElementById('ret').addEventListener('click',function(){
+if(!bal){say('お金が 入っていません');return;}
+var rest=bal,parts=[];
+[500,100,50,10].forEach(function(c){var n=Math.floor(rest/c);if(n){parts.push(c+'円×'+n);rest-=c*n;}});
+document.getElementById('change').textContent='おつり '+yen(bal)+'円（'+parts.join('　')+'）';
+bal=0;say('ありがとうございました');draw();
+});
+document.getElementById('reset').addEventListener('click',function(){
+bal=0;total=0;document.getElementById('tickets').innerHTML='';
+document.getElementById('change').textContent='';say('いらっしゃいませ');draw();
+});
+draw();
+</script>
+</body>
+</html>
