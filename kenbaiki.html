@@ -19,12 +19,13 @@ body{background:#d3d3d3;background-image:repeating-linear-gradient(0deg,rgba(255
 a{color:#0000ee;text-decoration:underline}a:visited{color:#551a8b}a:active{color:#ff0000}
 hr{border:0;border-top:1px solid #9a9a9a;border-bottom:1px solid #e6e6e6;margin:14px 0}
 .center{text-align:center}
-.head{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
-.intro{font-size:13px;line-height:1.5;min-width:0}
-.intro h1{font-size:20px;margin:0 0 6px}
-.intro ul{padding-left:20px;margin:0}
-.intro li{margin:4px 0}
-.kenbaiki-icon{flex:0 0 auto;display:block;margin:0;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid #9a9a9a}
+.head{display:flex;gap:16px;align-items:flex-start;max-width:704px;margin:0 auto 8px}
+.intro{font-size:12.5px;line-height:1.5;min-width:0;flex:1}
+.intro h1{font-size:18px;margin:0 0 5px;line-height:1.3}
+.intro ul{padding-left:18px;margin:0}
+.intro li{margin:3px 0}
+.nw{white-space:nowrap}
+.kenbaiki-icon{display:block;margin:0;width:132px;height:132px;max-width:100%;image-rendering:pixelated;border:1px solid #9a9a9a}
 .machine{max-width:680px;margin:6px auto 0;background:#c9c9c9;border:2px outset #e2e2e2;padding:10px;text-align:left}
 .top{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
 .lcd{flex:1 1 200px;background:#1a1a1a;color:#9fd8c8;border:2px inset #8a8a8a;padding:6px 10px;font-family:"MS Gothic",monospace;min-height:52px}
@@ -63,10 +64,20 @@ button{font-family:inherit;cursor:pointer}
 .change{color:#d8d8d8;font-family:"MS Gothic",monospace;font-size:15px}
 .egg{display:inline-block;background:#e0dcd2;border:1px solid #888;padding:2px 8px;font-size:13px;margin-top:6px}
 .mono{font-family:"MS Gothic",monospace}
-.left{flex:0 0 162px;max-width:162px}
-.sig{font-size:12px;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+.left{flex:0 0 176px;max-width:176px}
+.sig{font-size:11px;line-height:1.55;margin:7px 0 0}
 @media(max-width:560px){
- body{margin:6px}.head{display:block}.intro{margin-top:8px}.intro h1{font-size:19px}.machine{padding:5px}
+ body{margin:6px 8px}
+ .head{display:block;margin-bottom:6px}
+ .head::after{content:"";display:block;clear:both}
+ .left{float:left;width:128px;max-width:128px;margin:0 10px 4px 0}
+ .kenbaiki-icon{width:104px;height:104px}
+ .sig{font-size:10px;line-height:1.5;margin-top:6px}
+ .intro{font-size:12px;line-height:1.5}
+ .intro h1{font-size:15px;margin:1px 0 5px}
+ .intro ul{padding-left:0;list-style-position:inside}
+ .intro li{margin:3px 0}
+ .machine{padding:5px;clear:both}
  .side{flex-basis:26px}.side .s1{font-size:15px}.side .s2{font-size:10px}.side .s3{font-size:16px}
  .row{gap:3px;margin-bottom:3px}.btn{padding:2px 1px 3px}
  .btn .face{min-height:46px;padding:5px 0 4px}
@@ -76,20 +87,26 @@ button{font-family:inherit;cursor:pointer}
  .coin{width:42px;height:42px}.bill,.ret{height:42px}
  .outs{grid-template-columns:1fr}
 }
+@media(max-width:340px){
+ .left{width:116px;max-width:116px;margin-right:8px}
+ .kenbaiki-icon{width:92px;height:92px}
+ .sig{font-size:9.5px}
+ .intro{font-size:11.5px}
+}
 </style>
 </head>
 <body>
 <div class="head">
 <div class="left">
 <img class="kenbaiki-icon" src="data:image/webp;base64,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" width="160" height="160" alt="仮想券売機のアイコン（ドット絵の地球と券売機）">
-<p class="sig">Noodle &amp; Webmaster: 仙台自家製麺キリンジ (Since 2006)<br>
-System Operator: okamoto<br>
-Payment Protocol: CASH ONLY（現金決済専用 / No Credit Card）<br>
-Last Update: December 04, 2026<br>
-Copyright (C) 2006-2027 仙台自家製麺キリンジ All Rights Reserved.</p>
+<p class="sig"><span class="nw">Noodle &amp; Webmaster:</span> <span class="nw">仙台自家製麺キリンジ</span> <span class="nw">(Since 2006)</span><br>
+<span class="nw">System Operator:</span> okamoto<br>
+<span class="nw">Payment Protocol:</span> <span class="nw">CASH ONLY</span><span class="nw">（現金決済専用</span> / <span class="nw">No Credit Card）</span><br>
+<span class="nw">Last Update:</span> <span class="nw">December 04, 2026</span><br>
+<span class="nw">Copyright (C) 2006-2027</span> <span class="nw">仙台自家製麺キリンジ</span> <span class="nw">All Rights Reserved.</span></p>
 </div>
 <div class="intro">
-<h1>自家製麺キリンジ 仮想券売機</h1>
+<h1><span class="nw">自家製麺キリンジ</span> <span class="nw">仮想券売機</span></h1>
 <ul>
 <li><a href="#machine">券売機</a> - 店の券売機を、そのままのボタン配置と価格でサイトにしました。500円・100円・50円・10円・千円札を入れると、買えるボタンだけ下のランプが光ります。ボタンを押すと券取出口に食券が出て、「返却」で残りがおつりとして出ます。</li>
 <li>安心してください。これは仮想の券売機です。実際のお金は動きませんし、注文も情報も送信されません。無限にお金を投入できますのでストレス解消にもなります笑。</li>
