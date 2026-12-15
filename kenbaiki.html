@@ -138,6 +138,15 @@ table.sys .od{background:#111;color:#9fd8c8;letter-spacing:3px;font-size:13px}
  .statusbar{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.strip span,.blink{animation:none}.strip span{padding-left:6px}}
+.ret{background:#000080;color:#fff;border:2px outset #9a9aff;padding:0 14px;font-size:15px;letter-spacing:1px}
+button.hole{display:block;width:100%;box-sizing:border-box;text-align:left;font-family:inherit}
+button.hole:disabled{cursor:default}
+button.hole:not(:disabled){cursor:pointer;border-color:#ffe680}
+button.hole:not(:disabled):active{border-style:inset}
+.pick{display:block;color:#ffe680;font-family:"MS Gothic",monospace;font-size:13px;font-weight:bold;margin-top:4px}
+button.ticket{display:block;width:100%;box-sizing:border-box;text-align:left;cursor:pointer}
+button.ticket:active{border-style:inset}
+.ticket .take{color:#000080;font-weight:bold}
 </style>
 </head>
 <body>
@@ -180,7 +189,7 @@ table.sys .od{background:#111;color:#9fd8c8;letter-spacing:3px;font-size:13px}
 <button type="button" class="coin" data-in="50">50</button>
 <button type="button" class="coin" data-in="10">10</button>
 <button type="button" class="bill" data-in="1000">千円札</button>
-<button type="button" class="ret" id="ret">返却</button>
+<button type="button" class="ret" id="ret">返却・おつり</button>
 </div>
 </div>
 
@@ -195,7 +204,7 @@ table.sys .od{background:#111;color:#9fd8c8;letter-spacing:3px;font-size:13px}
 
 <div class="outs">
 <div class="out"><b>硬貨取出口</b>（おつり）
-<div class="hole"><span class="change" id="change"></span></div>
+<button type="button" class="hole" id="changeHole" disabled><span class="change" id="change"></span><span class="pick" id="pick"></span></button>
 <span class="egg">生卵　50円現金対応</span>
 </div>
 <div class="out"><b>券取出口</b>
@@ -217,7 +226,7 @@ var ROWS=[
 [6,[["全部",450,"black"],["味玉",150,"white"],["やさい",250,"white"],["チーズ",300,"white"],["のり",300,"white"],["ライス",100,"black"]]],
 [6,[["豚マシ",400,"white"],["カス増",400,"white"],["テイクアウト あぶらかす",600,"black"],["粒ニンニク",400,"white"],["麺特盛",350,"white"],["かす飯",350,"black"]]]
 ];
-var START=100000000,bal=START,total=0,btns=[];
+var START=100000000,bal=START,total=0,changeAmt=0,btns=[];
 var panel=document.getElementById('panel');
 ROWS.forEach(function(r){
 var d=document.createElement('div');d.className='row r'+r[0];
@@ -244,29 +253,40 @@ b.disabled=!ok;b.classList.toggle('on',ok);
 document.querySelectorAll('[data-in]').forEach(function(b){
 b.addEventListener('click',function(){
 var v=Number(b.dataset.in);
-bal+=v;document.getElementById('change').textContent='';
+bal+=v;
 say('ボタンを押して下さい');draw();
 });
 });
 function buy(name,price){
 if(bal<price)return;
 bal-=price;total+=price;
-var t=document.createElement('div');t.className='ticket';
-t.innerHTML='<small>食券</small>　<span></span>　'+yen(price)+'円<br><small style="color:#000">自家製麺キリンジ（仮想）</small>';
+var t=document.createElement('button');t.type='button';t.className='ticket';
+t.innerHTML='<small>食券</small>　<span></span>　'+yen(price)+'円<br><small style="color:#000">自家製麺キリンジ（仮想）</small>　<small class="take">▼ 押して受け取る</small>';
 t.querySelectorAll('span')[0].textContent=name;
+t.addEventListener('click',function(){t.remove();say('ありがとうございました');});
 document.getElementById('tickets').appendChild(t);
 say(name+' です');draw();
 }
+function drawChange(){
+var h=document.getElementById('changeHole');
+if(!changeAmt){document.getElementById('change').textContent='';document.getElementById('pick').textContent='';h.disabled=true;return;}
+var rest=changeAmt,parts=[];
+if(changeAmt<=10000){[500,100,50,10].forEach(function(c){var n=Math.floor(rest/c);if(n){parts.push(c+'円×'+n);rest-=c*n;}});}
+document.getElementById('change').textContent='おつり '+yen(changeAmt)+'円'+(parts.length?'（'+parts.join('　')+'）':'');
+document.getElementById('pick').textContent='▼ ここを押しておつりを受け取る';
+h.disabled=false;
+}
 document.getElementById('ret').addEventListener('click',function(){
-if(!bal){say('お金が 入っていません');return;}
-var rest=bal,parts=[];
-if(bal<=10000){[500,100,50,10].forEach(function(c){var n=Math.floor(rest/c);if(n){parts.push(c+'円×'+n);rest-=c*n;}});}
-document.getElementById('change').textContent='おつり '+yen(bal)+'円'+(parts.length?'（'+parts.join('　')+'）':'');
-bal=0;say('ありがとうございました');draw();
+if(!bal){say(changeAmt?'おつりをお取り下さい':'お金が 入っていません');return;}
+changeAmt+=bal;bal=0;drawChange();say('おつりをお取り下さい');draw();
+});
+document.getElementById('changeHole').addEventListener('click',function(){
+if(!changeAmt)return;
+changeAmt=0;drawChange();say('ありがとうございました');draw();
 });
 document.getElementById('reset').addEventListener('click',function(){
-bal=START;total=0;document.getElementById('tickets').innerHTML='';
-document.getElementById('change').textContent='';say('ボタンを押して下さい');draw();
+bal=START;total=0;changeAmt=0;document.getElementById('tickets').innerHTML='';
+drawChange();say('ボタンを押して下さい');draw();
 });
 draw();
 </script>
