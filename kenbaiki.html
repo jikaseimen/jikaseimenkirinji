@@ -30,7 +30,7 @@ hr{border:0;border-top:1px solid #9a9a9a;border-bottom:1px solid #e6e6e6;margin:
 .top{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
 .lcd{flex:1 1 200px;background:#1a1a1a;color:#9fd8c8;border:2px inset #8a8a8a;padding:6px 10px;font-family:"MS Gothic",monospace;min-height:52px}
 .lcd .msg{font-size:17px;letter-spacing:2px}
-.lcd .bal{font-size:22px;text-align:right;white-space:nowrap}
+.lcd .bal{font-size:19px;font-weight:bold;text-align:right;white-space:nowrap;margin-top:4px;letter-spacing:0}
 .slot{border:1px groove #e0e0e0;padding:6px}
 .slot p{margin:0 0 4px;font-size:13px}
 button{font-family:inherit;cursor:pointer}
@@ -170,8 +170,8 @@ table.sys .od{background:#111;color:#9fd8c8;letter-spacing:3px;font-size:13px}
 <div class="plate"><span>■ VIRTUAL TICKET MACHINE</span><span class="blink">NEW!</span><span>VT-S20</span></div>
 <div class="top">
 <div class="lcd" aria-live="polite">
-<div class="msg" id="msg">いらっしゃいませ</div>
-<div class="bal"><span id="bal">100,000,000</span> 円</div>
+<div class="msg" id="msg">ボタンを押して下さい</div>
+<div class="bal">CREDIT <span id="bal">100,000,000</span> 円</div>
 </div>
 <div class="slot">
 <p>硬貨・お札を入れて下さい</p>
@@ -245,7 +245,7 @@ document.querySelectorAll('[data-in]').forEach(function(b){
 b.addEventListener('click',function(){
 var v=Number(b.dataset.in);
 bal+=v;document.getElementById('change').textContent='';
-say('ボタンを おして下さい');draw();
+say('ボタンを押して下さい');draw();
 });
 });
 function buy(name,price){
@@ -266,7 +266,7 @@ bal=0;say('ありがとうございました');draw();
 });
 document.getElementById('reset').addEventListener('click',function(){
 bal=START;total=0;document.getElementById('tickets').innerHTML='';
-document.getElementById('change').textContent='';say('いらっしゃいませ');draw();
+document.getElementById('change').textContent='';say('ボタンを押して下さい');draw();
 });
 draw();
 </script>
