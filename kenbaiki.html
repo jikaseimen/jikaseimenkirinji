@@ -265,7 +265,8 @@ t.innerHTML='<small>食券</small>　<span></span>　'+yen(price)+'円<br><small
 t.querySelectorAll('span')[0].textContent=name;
 t.addEventListener('click',function(){t.remove();say('ありがとうございました');});
 document.getElementById('tickets').appendChild(t);
-say(name+' です');draw();
+changeAmt+=bal;bal=0;drawChange();
+say(changeAmt?'食券とおつりをお取り下さい':name+' です');draw();
 }
 function drawChange(){
 var h=document.getElementById('changeHole');
@@ -282,7 +283,7 @@ changeAmt+=bal;bal=0;drawChange();say('おつりをお取り下さい');draw();
 });
 document.getElementById('changeHole').addEventListener('click',function(){
 if(!changeAmt)return;
-changeAmt=0;drawChange();say('ありがとうございました');draw();
+changeAmt=0;drawChange();if(!bal)bal=START;say('ありがとうございました');draw();
 });
 document.getElementById('reset').addEventListener('click',function(){
 bal=START;total=0;changeAmt=0;document.getElementById('tickets').innerHTML='';
