@@ -147,6 +147,24 @@ button.hole:not(:disabled):active{border-style:inset}
 button.ticket{display:block;width:100%;box-sizing:border-box;text-align:left;cursor:pointer}
 button.ticket:active{border-style:inset}
 .ticket .take{color:#000080;font-weight:bold}
+
+/* ---- おつり演出（スマホでも動く例外） ---- */
+.ret.waiting{animation:retBlink 1s steps(1) infinite;outline:3px solid #ffe680;outline-offset:1px}
+@keyframes retBlink{0%,49%{background:#000080;color:#fff}50%,100%{background:#ffe680;color:#000}}
+#moneyShow{position:fixed;inset:0;z-index:9999;overflow:hidden;background:rgba(8,16,10,.90);cursor:pointer}
+#moneyShow[hidden]{display:none}
+.bundle{position:absolute;box-sizing:border-box;border:1px solid #55624c;background:repeating-linear-gradient(0deg,#eae6d4 0 2px,#b3ab93 2px 3px);box-shadow:3px 5px 0 rgba(0,0,0,.48);animation:bundleFall .72s cubic-bezier(.16,.72,.28,1.10) both}
+.bundle::before{content:"";position:absolute;left:4px;right:4px;top:3px;bottom:11px;border:1px solid #6f7f62;background:radial-gradient(ellipse at 50% 50%,#eef0dc 0 17%,rgba(238,240,220,0) 18%),radial-gradient(circle at 16% 50%,rgba(90,112,76,.55) 0 7%,transparent 8%),radial-gradient(circle at 84% 50%,rgba(90,112,76,.55) 0 7%,transparent 8%),repeating-linear-gradient(90deg,rgba(80,102,70,.20) 0 1px,transparent 1px 6px),linear-gradient(135deg,#aebf9b,#e2e6cf 46%,#9fb18e)}
+.bundle::after{content:"仮想";position:absolute;top:-1px;bottom:-1px;left:50%;width:30px;margin-left:-15px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#f0d878;border-left:1px solid #9a7d20;border-right:1px solid #9a7d20;color:#7a1010;font-family:"MS Gothic",monospace;font-size:11px;font-weight:bold;letter-spacing:1px}
+@keyframes bundleFall{from{transform:translateY(-115vh) rotate(calc(var(--r) - 26deg))}to{transform:translateY(0) rotate(var(--r))}}
+.moneyCard{position:absolute;left:50%;top:50%;z-index:2;width:min(92vw,560px);box-sizing:border-box;transform:translate(-50%,-50%);background:#c0c0c0;border:3px outset #f2f2f2;box-shadow:5px 5px 0 rgba(0,0,0,.65);padding:8px;text-align:center;font-family:"MS Gothic",monospace;animation:moneyPop .28s ease-out .45s both}
+.moneyCard .moneyTitle{background:#000080;color:#fff;font-size:18px;font-weight:bold;letter-spacing:4px;padding:5px 4px;border:1px solid #000040}
+.moneyCard .moneyAmt{background:#0d1512;color:#ffe680;border:3px inset #e0e0e0;font-size:clamp(27px,8vw,48px);font-weight:bold;white-space:nowrap;letter-spacing:0;padding:12px 4px;margin-top:8px;text-shadow:0 0 6px rgba(255,230,128,.65)}
+.moneyCard button{margin-top:10px;background:#c0c0c0;border:3px outset #f2f2f2;box-shadow:2px 2px 0 #666;font-family:inherit;font-size:17px;font-weight:bold;padding:9px 18px;cursor:pointer}
+.moneyCard button:active{border-style:inset}
+.moneyCard .moneyNote{font-size:12px;margin:7px 0 2px}
+@keyframes moneyPop{from{opacity:0;transform:translate(-50%,-42%) scale(.82)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ret.waiting{animation:none;background:#ffe680;color:#000}.bundle{animation:none;transform:rotate(var(--r))}.moneyCard{animation:none}}
 </style>
 </head>
 <body>
@@ -217,6 +235,9 @@ button.ticket:active{border-style:inset}
 <div class="sitelinks"><hr><a href="miso.html">限定みそラーメン（miso.html）</a>　｜　<a href="./">公式サイト</a>
 <div class="banners"><a class="banner miso-b" href="miso.html">限定みそ<small>miso.html</small></a><a class="banner" href="./">キリンジ<small>since 2006</small></a></div></div>
 <div class="statusbar"><span class="grow">ドキュメント：完了しました</span><span>256色</span><span>■</span></div>
+<div id="moneyShow" hidden role="dialog" aria-label="おつり">
+<div class="moneyCard"><div class="moneyTitle">■ おつりです ■</div><div class="moneyAmt" id="moneyAmt"></div><button type="button" id="moneyTake">おつりを受け取る</button><p class="moneyNote">画面のどこを押しても受け取れます（仮想）</p></div>
+</div>
 <script>
 var ROWS=[
 [4,[["こってり",950,"black"],["味玉こってり",1050,"black"],["野菜こってり",1150,"black"],["豚増こってり",1330,"black"]]],
@@ -226,7 +247,7 @@ var ROWS=[
 [6,[["全部",450,"black"],["味玉",150,"white"],["やさい",250,"white"],["チーズ",300,"white"],["のり",300,"white"],["ライス",100,"black"]]],
 [6,[["豚マシ",400,"white"],["カス増",400,"white"],["テイクアウト あぶらかす",600,"black"],["粒ニンニク",400,"white"],["麺特盛",350,"white"],["かす飯",350,"black"]]]
 ];
-var START=100000000,bal=START,total=0,changeAmt=0,btns=[];
+var START=100000000,bal=START,total=0,changeAmt=0,pending=false,btns=[];
 var panel=document.getElementById('panel');
 ROWS.forEach(function(r){
 var d=document.createElement('div');d.className='row r'+r[0];
@@ -249,12 +270,13 @@ btns.forEach(function(b){
 var ok=bal>=Number(b.dataset.price);
 b.disabled=!ok;b.classList.toggle('on',ok);
 });
+document.getElementById('ret').classList.toggle('waiting',pending&&bal>0);
 }
 document.querySelectorAll('[data-in]').forEach(function(b){
 b.addEventListener('click',function(){
 var v=Number(b.dataset.in);
 bal+=v;
-say('ボタンを押して下さい');draw();
+say(pending?'返却ボタンを押して下さい':'ボタンを押して下さい');draw();
 });
 });
 function buy(name,price){
@@ -263,10 +285,10 @@ bal-=price;total+=price;
 var t=document.createElement('button');t.type='button';t.className='ticket';
 t.innerHTML='<small>食券</small>　<span></span>　'+yen(price)+'円<br><small style="color:#000">自家製麺キリンジ（仮想）</small>　<small class="take">▼ 押して受け取る</small>';
 t.querySelectorAll('span')[0].textContent=name;
-t.addEventListener('click',function(){t.remove();say('ありがとうございました');});
+t.addEventListener('click',function(){t.remove();say(pending?'返却ボタンを押して下さい':'ありがとうございました');});
 document.getElementById('tickets').appendChild(t);
-changeAmt+=bal;bal=0;drawChange();
-say(changeAmt?'食券とおつりをお取り下さい':name+' です');draw();
+pending=bal>0;
+say(pending?'食券です。返却ボタンを押して下さい':name+' です');draw();
 }
 function drawChange(){
 var h=document.getElementById('changeHole');
@@ -277,16 +299,42 @@ document.getElementById('change').textContent='おつり '+yen(changeAmt)+'円'+
 document.getElementById('pick').textContent='▼ ここを押しておつりを受け取る';
 h.disabled=false;
 }
-document.getElementById('ret').addEventListener('click',function(){
-if(!bal){say(changeAmt?'おつりをお取り下さい':'お金が 入っていません');return;}
-changeAmt+=bal;bal=0;drawChange();say('おつりをお取り下さい');draw();
-});
-document.getElementById('changeHole').addEventListener('click',function(){
+function showMoney(amount){
+var show=document.getElementById('moneyShow');
+show.querySelectorAll('.bundle').forEach(function(e){e.remove();});
+document.getElementById('moneyAmt').textContent=yen(amount)+' 円';
+var vw=window.innerWidth,vh=window.innerHeight;
+var w=vw<600?150:194,h=vw<600?62:76;
+var cols=Math.ceil(vw/(w*.80))+1,rows=Math.ceil(vh/(h*.76))+1;
+for(var r=0;r<rows;r++){for(var c=0;c<cols;c++){
+var d=document.createElement('div');d.className='bundle';d.setAttribute('aria-hidden','true');
+var rot=((r*7+c*13)%17)-8;
+d.style.width=w+'px';d.style.height=h+'px';
+d.style.left=(c*w*.80-24+(r%2?w*.34:0)+((r*11+c*5)%13)-6)+'px';
+d.style.top=(r*h*.76-12+((c*7+r*3)%9)-4)+'px';
+d.style.setProperty('--r',rot+'deg');
+d.style.animationDelay=(((rows-1-r)*.055)+((c*7+r*3)%5)*.035)+'s';
+d.style.filter='brightness('+(0.92+((r+c)%4)*.045)+')';
+show.insertBefore(d,show.firstChild);
+}}
+show.hidden=false;document.body.style.overflow='hidden';
+document.getElementById('moneyTake').focus();
+}
+function receiveChange(){
+var show=document.getElementById('moneyShow');
+show.hidden=true;document.body.style.overflow='';
 if(!changeAmt)return;
-changeAmt=0;drawChange();if(!bal)bal=START;say('ありがとうございました');draw();
+changeAmt=0;pending=false;drawChange();if(!bal)bal=START;say('ありがとうございました');draw();
+}
+document.getElementById('ret').addEventListener('click',function(){
+if(!bal){if(changeAmt){showMoney(changeAmt);}else{say('お金が 入っていません');}return;}
+changeAmt+=bal;bal=0;pending=false;drawChange();say('おつりをお取り下さい');draw();showMoney(changeAmt);
 });
+document.getElementById('moneyShow').addEventListener('click',receiveChange);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('moneyShow').hidden)receiveChange();});
+document.getElementById('changeHole').addEventListener('click',receiveChange);
 document.getElementById('reset').addEventListener('click',function(){
-bal=START;total=0;changeAmt=0;document.getElementById('tickets').innerHTML='';
+bal=START;total=0;changeAmt=0;pending=false;document.getElementById('moneyShow').hidden=true;document.body.style.overflow='';document.getElementById('tickets').innerHTML='';
 drawChange();say('ボタンを押して下さい');draw();
 });
 draw();
