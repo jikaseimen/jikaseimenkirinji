@@ -95,6 +95,49 @@ button{font-family:inherit;cursor:pointer}
  .sig{font-size:9.5px}
  .intro{font-size:11.5px}
 }
+
+/* ---- 1995 style ---- */
+body{background:#c0c0c0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+.head{box-sizing:border-box;background:#c9c9c9;border:2px outset #f0f0f0;box-shadow:2px 2px 0 #7a7a7a;padding:8px}
+.intro h1{background:#000080;color:#fff;padding:4px 8px;letter-spacing:1px;border:1px solid #000040;font-family:"MS Gothic","Hiragino Kaku Gothic ProN",monospace}
+.kenbaiki-icon{border:2px inset #e8e8e8;background:#a8a8a8}
+.sig{border-top:1px solid #8a8a8a;border-bottom:1px solid #e6e6e6;padding:5px 0}
+.strip{max-width:704px;box-sizing:border-box;margin:0 auto 8px;background:#000;color:#c8e6c8;border:2px inset #e8e8e8;overflow:hidden;white-space:nowrap;font-family:"MS Gothic",monospace;font-size:12px;padding:3px 0}
+.strip span{display:inline-block;padding-left:100%;animation:marq 22s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.blink{color:#c00000;font-weight:bold;animation:blk 1.2s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+table.sys{max-width:704px;width:100%;margin:0 auto 8px;border-collapse:separate;border-spacing:2px;background:#b8b8b8;border:2px outset #f0f0f0;font-family:"MS Gothic",monospace;font-size:11px}
+table.sys td{border:1px inset #e2e2e2;background:#c9c9c9;padding:3px 6px;text-align:center}
+table.sys .od{background:#111;color:#9fd8c8;letter-spacing:3px;font-size:13px}
+.machine{border:3px outset #f2f2f2;box-shadow:3px 3px 0 #6f6f6f;background:#c4c4c4}
+.plate{background:#000080;color:#fff;font-family:"MS Gothic",monospace;font-size:12px;padding:3px 8px;margin:0 0 8px;border:1px solid #000040;display:flex;justify-content:space-between;gap:8px}
+.plate .blink{color:#ffe680}
+.lcd{border:3px inset #e0e0e0;background:#0d1512;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);text-shadow:0 0 4px rgba(120,255,200,.55)}
+.slot,.out{background:#bcbcbc;border:2px groove #eeeeee}
+.slot p{font-family:"MS Gothic",monospace}
+.coin,.bill,.ret{box-shadow:1px 1px 0 #666}
+.btn{box-shadow:1px 1px 0 #777}
+.hole{border:3px inset #dedede}
+.banners{margin-top:8px;line-height:1}
+.banner{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:88px;height:31px;box-sizing:border-box;margin:0 4px;vertical-align:middle;text-decoration:none;font-family:"MS Gothic",monospace;font-size:10px;font-weight:bold;line-height:1.15;border:2px outset #f0f0f0;background:#000080;color:#fff!important}
+.banner small{font-size:8px;font-weight:normal}
+.banner.miso-b{background:#202020;color:#ffe680!important}
+.banner:active{border-style:inset}
+.statusbar{max-width:704px;box-sizing:border-box;margin:10px auto 0;background:#c9c9c9;border:2px outset #f0f0f0;font-family:"MS Gothic",monospace;font-size:11px;padding:3px 6px;display:flex;gap:6px}
+.statusbar span{border:1px inset #e2e2e2;padding:1px 6px}
+.statusbar .grow{flex:1}
+@media(max-width:560px){
+ .head{padding:6px}
+ .strip span,.blink{animation:none}
+ .strip{white-space:normal}
+ .strip span{padding-left:6px}
+ table.sys{font-size:10px}
+ table.sys td{padding:3px 2px}
+ .plate{font-size:10px}
+ .statusbar{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.strip span,.blink{animation:none}.strip span{padding-left:6px}}
 </style>
 </head>
 <body>
@@ -120,8 +163,11 @@ button{font-family:inherit;cursor:pointer}
 </ul>
 </div>
 </div>
+<div class="strip" aria-hidden="true"><span>★★★ Welcome to JIKASEIMEN KIRINJI Home Page ★★★　仮想券売機 稼働中　／　製麺中でも券売機は止まりません　／　CASH ONLY　／　おつりの取り忘れにご注意下さい　★★★</span></div>
+<table class="sys"><tr><td>券売機番号</td><td class="od">000001</td><td>状態：ON LINE</td><td>推奨環境 800×600／256色</td><td>JavaScript ON</td></tr></table>
 <div class="center">
 <div class="machine" id="machine">
+<div class="plate"><span>■ VIRTUAL TICKET MACHINE</span><span class="blink">NEW!</span><span>VT-S20</span></div>
 <div class="top">
 <div class="lcd" aria-live="polite">
 <div class="msg" id="msg">いらっしゃいませ</div>
@@ -159,7 +205,9 @@ button{font-family:inherit;cursor:pointer}
 <p class="mono" style="font-size:12px;margin:8px 0 0">VT-S20 風 ／ 新500円対応 ／ 合計 <span id="total">0</span> 円分 買いました　<button type="button" id="reset">最初から</button></p>
 </div>
 </div>
-<div class="sitelinks"><hr><a href="miso.html">限定みそラーメン（miso.html）</a>　｜　<a href="./">公式サイト</a></div>
+<div class="sitelinks"><hr><a href="miso.html">限定みそラーメン（miso.html）</a>　｜　<a href="./">公式サイト</a>
+<div class="banners"><a class="banner miso-b" href="miso.html">限定みそ<small>miso.html</small></a><a class="banner" href="./">キリンジ<small>since 2006</small></a></div></div>
+<div class="statusbar"><span class="grow">ドキュメント：完了しました</span><span>256色</span><span>■</span></div>
 <script>
 var ROWS=[
 [4,[["こってり",950,"black"],["味玉こってり",1050,"black"],["野菜こってり",1150,"black"],["豚増こってり",1330,"black"]]],
