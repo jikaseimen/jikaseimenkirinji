@@ -94,6 +94,10 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
 .menu-item{display:flex;align-items:center;gap:10px;padding:10px 8px;border-bottom:1px dashed var(--line)}
 .menu-item-last{border-bottom:none}
 .mi-photo{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 64px;border:1px solid var(--line);display:block}
+.miso-media{padding:2px 8px 10px}
+.miso-media img,.miso-media video{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#000}
+.miso-media video{margin-top:8px}
+.miso-media-cap{margin:6px 2px 0;font-size:12px;color:var(--ink2)}
 .mi-name{font-weight:700;font-size:15.5px;line-height:1.35;flex:1}
 .mi-sub{display:block;font-weight:500;color:var(--ink2);font-size:12px;margin-top:1px}
 .mi-yen{font-weight:900;font-size:16px;white-space:nowrap}
@@ -306,6 +310,18 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
     </div>
 
     <div class="groups">
+
+      <div class="group">
+        <div class="group-head"><h3 class="group-title">限定みそ</h3><span class="group-row">期間限定</span></div>
+        <ul class="menu-list">
+          <li class="menu-item menu-item-last"><img class="mi-photo" src="https://jikaseimen.github.io/jikaseimenkirinji/miso-ramen.jpg" alt="限定みそラーメン" loading="lazy"><span class="mi-name">限定みそラーメン<span class="tag tag-red">2月まで限定</span><span class="mi-sub">新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす使用、辛味噌付き。麺大盛無料。</span></span><span class="mi-yen">1,150<span class="mi-unit">円</span></span><button class="mini-add" data-add="限定みそラーメン" data-price="1150" aria-label="限定みそラーメンを追加">+</button></li>
+        </ul>
+        <div class="miso-media">
+          <img src="https://jikaseimen.github.io/jikaseimenkirinji/miso-ramen.jpg" alt="限定みそラーメン（実物写真）" loading="lazy">
+          <video src="https://jikaseimen.github.io/jikaseimenkirinji/miso-video.mp4" poster="https://jikaseimen.github.io/jikaseimenkirinji/miso-poster.jpg" controls preload="none" playsinline aria-label="限定みそラーメンの動画（実物）"></video>
+          <p class="miso-media-cap">写真・動画は実物です。動画はタップで再生します（自動再生しません）。</p>
+        </div>
+      </div>
 
       <div class="group">
         <div class="group-head"><h3 class="group-title">こってり</h3><span class="group-row">1段目</span></div>
@@ -555,7 +571,7 @@ function recoFor(){
     if(n.indexOf('チャーシューライス') !== -1 || n === '辛味噌チャーシューライス'){ hasRice = true; }
     if(n === 'かす飯'){ hasKasu = true; }
     if(n.indexOf('汁無し') !== -1){ hasJiru = true; hasRamen = true; }
-    else if(n.indexOf('こってり') !== -1 || n.indexOf('あっさり') !== -1 || n.indexOf('油そば') !== -1){ hasRamen = true; }
+    else if(n.indexOf('こってり') !== -1 || n.indexOf('あっさり') !== -1 || n.indexOf('油そば') !== -1 || n.indexOf('みそ') !== -1){ hasRamen = true; }
   }
   if(hasRamen){
     push('カス増','名物あぶらかすの旨味をプラス');
