@@ -141,6 +141,10 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
 .sa-primary{background:var(--red);border-color:var(--red);color:#fff}
 .sa-wide{grid-column:1/-1}
 .total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding-top:12px}
+.oomori-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 10px;border-bottom:1px dashed var(--line)}
+.oomori-label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.oomori-label input{width:20px;height:20px;accent-color:#C1272D}
+.oomori-price{font-weight:900;color:#C1272D}
 .empty-cart{text-align:center;padding:28px 0;color:var(--ink2)}
 .copy-msg{text-align:center;font-weight:700;color:var(--red);min-height:20px;margin-top:10px}
 .mail-fallback{margin-top:14px;background:var(--surface);border:1.5px solid var(--gold);border-radius:14px;padding:14px}
@@ -314,7 +318,7 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
       <div class="group">
         <div class="group-head"><h3 class="group-title">限定みそ</h3><span class="group-row">期間限定</span></div>
         <ul class="menu-list">
-          <li class="menu-item menu-item-last"><img class="mi-photo" src="https://jikaseimen.github.io/jikaseimenkirinji/miso-ramen.jpg" alt="限定みそラーメン" loading="lazy"><span class="mi-name">限定みそラーメン<span class="tag tag-red">2月まで限定</span><span class="mi-sub">新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす使用、辛味噌付き。麺大盛無料。</span></span><span class="mi-yen">1,150<span class="mi-unit">円</span></span><button class="mini-add" data-add="限定みそラーメン" data-price="1150" aria-label="限定みそラーメンを追加">+</button></li>
+          <li class="menu-item menu-item-last"><img class="mi-photo" src="https://jikaseimen.github.io/jikaseimenkirinji/miso-ramen.jpg" alt="限定みそラーメン" loading="lazy"><span class="mi-name">限定みそラーメン<span class="tag tag-red">2月まで限定</span><span class="mi-sub">新鮮ヤサイ・ラード・味噌・辛味噌・あぶらかす使用、辛味噌付き。麺大盛無料（テイクアウトも無料です。注文メモで選べます）。</span></span><span class="mi-yen">1,150<span class="mi-unit">円</span></span><button class="mini-add" data-add="限定みそラーメン" data-price="1150" aria-label="限定みそラーメンを追加">+</button></li>
         </ul>
         <div class="miso-media">
           <img src="https://jikaseimen.github.io/jikaseimenkirinji/miso-ramen.jpg" alt="限定みそラーメン（実物写真）" loading="lazy">
@@ -489,6 +493,7 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
 
 <script>
 var cart = {};
+var misoOomori = false;
 function fmt(n){ return n.toLocaleString('ja-JP'); }
 // Date and time are checked separately on purpose: a date alone must
 // never count as a complete pickup time (an order once arrived with the
@@ -656,6 +661,9 @@ function buildOrderText(){
   for(var i = 0; i < names.length; i++){
     var n = names[i];
     lines.push('・' + n + ' ×' + cart[n].qty + ' — ' + fmt(cart[n].price * cart[n].qty) + '円');
+    if(n === '限定みそラーメン' && misoOomori){
+      lines.push('　→ 麺大盛（無料）希望');
+    }
   }
   var ci = customerInfo();
   lines.push('','合計：' + fmt(t.total) + '円');
@@ -701,6 +709,9 @@ function renderCart(){
     html += '<li class="cart-item"><span class="cname">' + n + '<br><span class="cprice">' + fmt(it.price) + '円</span></span>'
       + '<span class="qty"><button class="qty-btn" data-dec="' + n + '" aria-label="減らす">−</button><b class="qty-num">' + it.qty + '</b><button class="qty-btn" data-inc="' + n + '" aria-label="増やす">+</button></span>'
       + '<b class="cline-total">' + fmt(it.price * it.qty) + '円</b></li>';
+    if(n === '限定みそラーメン'){
+      html += '<li class="oomori-row"><label class="oomori-label"><input type="checkbox" id="misoOomori"' + (misoOomori ? ' checked' : '') + '> 限定みそラーメンを麺大盛（無料）にする</label><span class="oomori-price">0円</span></li>';
+    }
   }
   html += '</ul>';
   var t = cartTotals();
@@ -768,10 +779,16 @@ document.addEventListener('click',function(e){
     var k2 = el.getAttribute('data-dec');
     if(cart[k2]){
       cart[k2].qty--;
-      if(cart[k2].qty <= 0){ delete cart[k2]; }
+      if(cart[k2].qty <= 0){ delete cart[k2]; if(k2 === '限定みそラーメン'){ misoOomori = false; } }
       renderBar();
       renderCart();
     }
+  }
+});
+document.addEventListener('change',function(e){
+  if(e.target && e.target.id === 'misoOomori'){
+    misoOomori = !!e.target.checked;
+    renderBar();
   }
 });
 function on(id, ev, fn){
@@ -781,6 +798,7 @@ function on(id, ev, fn){
 function init(){
   on('clearBtn','click',function(){
     cart = {};
+    misoOomori = false;
     var dEl = document.getElementById('pickupDate');
     var tEl = document.getElementById('pickupTime');
     var nEl = document.getElementById('custName');
