@@ -25,6 +25,10 @@ button:active{border-style:inset}
 .post img{max-width:100%;height:auto;display:block;margin:10px auto}
 a{color:#00ff00}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}}
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+body.page-hidden{filter:blur(14px)}
+@media print{body{display:none!important}}
 </style></head><body><main>
 <p><a href="miso.html">← トップへ戻る</a>　<a href="bbs.html">掲示板</a></p>
 <h1>■ 店主からのお知らせ ■<br>【SNSでは言えない話】</h1>
@@ -90,5 +94,15 @@ var t=document.getElementById('t').value.trim(),b=document.getElementById('b').v
 if(!b){document.getElementById('msg').textContent='本文を書いて下さい。';return}
 location.href='mailto:takeout@muse.ai?subject='+encodeURIComponent(''+(t||'無題'))+'&body='+encodeURIComponent(b+'\n\n※写真がある場合は、このメールに添付して下さい。');
 };
+</script>
+<script>
+// コピー抑止パック（このページのみ）: 右クリック・長押しメニュー抑止、コピー抑止、離脱時のぼかし
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.addEventListener('copy',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')){return}e.preventDefault();});
+function hidePage(){document.body.classList.add('page-hidden');}
+function showPage(){document.body.classList.remove('page-hidden');}
+document.addEventListener('visibilitychange',function(){if(document.hidden){hidePage();}else{showPage();}});
+window.addEventListener('blur',hidePage);
+window.addEventListener('focus',showPage);
 </script>
 </body></html>
