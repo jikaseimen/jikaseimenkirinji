@@ -109,6 +109,35 @@ body{padding-bottom:24px}
 @media (prefers-reduced-motion: reduce){.statusbar span{padding-left:0}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}.marq{white-space:normal}.marq span{padding-left:0}}
 @media (max-width:640px){*,*::before,*::after{animation:none!important}.marq{white-space:normal}.marq span{padding-left:0}.counter .d{width:24px;height:36px;font-size:26px;line-height:36px}table.tb th{white-space:normal}}
+
+.n90frame{display:flex;border:6px ridge #c0c0c0;margin:12px 0;background:#000;text-align:left}
+.n90menu{flex:0 0 148px;background:#000080;border-right:6px ridge #c0c0c0;padding:8px 6px}
+.n90menu b{display:block;background:#c0c0c0;color:#000;text-align:center;padding:2px 0;margin-bottom:8px;font-family:"MS PGothic","Hiragino Sans",sans-serif;font-size:14px}
+.n90menu a{display:block;color:#ffffff;padding:5px 4px;font-size:14px;border-bottom:1px dotted #8080ff;font-family:"MS PGothic","Hiragino Sans",sans-serif}
+.n90menu a:visited{color:#ff80ff}
+.n90menu a:hover{background:#ffff00;color:#000}
+.n90main{flex:1;padding:10px 12px;color:#ffff00;font-size:15px}
+.n90main b{color:#ffffff}
+.n90cap{font-size:12px;color:#00ffff;text-align:center;margin:2px 0 0}
+table.n90ring{margin:14px auto;border-collapse:separate;border-spacing:2px;background:#c0c0c0;border:3px outset #ffffff;color:#000;font-family:"MS PGothic","Hiragino Sans",sans-serif;max-width:600px;width:100%}
+table.n90ring th{background:#000080;color:#ffffff;padding:5px;font-size:16px}
+table.n90ring td{background:#c0c0c0;text-align:center;padding:7px;font-size:15px}
+table.n90ring a{color:#0000ee;font-weight:700}
+table.n90ring td.mem{font-size:12px;line-height:1.9}
+.n90cgi{background:#c0c0c0;color:#000;border:3px outset #ffffff;padding:0 12px 10px;margin:10px 0;font-family:"MS PGothic","Hiragino Sans",sans-serif;text-align:left}
+.n90cgi .hd{background:#000080;color:#ffffff;margin:0 -12px 8px;padding:4px 10px;font-size:14px}
+.n90cgi label{display:block;margin:5px 0;font-size:15px}
+.n90cgi .go{display:inline-block;background:#c0c0c0;border:3px outset #ffffff;color:#000;font-weight:700;padding:6px 16px;text-decoration:none;font-size:15px}
+.n90cgi .go:active{border-style:inset}
+.n90cgi small{display:block;margin-top:7px;font-size:12px}
+.n90chat{background:#000;border:3px inset #808080;padding:9px 11px;margin:10px 0;font-family:"Courier New",monospace;font-size:14px;color:#00ff00;text-align:left}
+.n90chat .hd{color:#ffff00;font-family:"MS PGothic","Hiragino Sans",sans-serif;font-weight:700}
+.n90chat button{background:#c0c0c0;border:3px outset #ffffff;font:700 14px "MS PGothic","Hiragino Sans",sans-serif;padding:4px 14px;cursor:pointer;color:#000}
+.n90chat button:active{border-style:inset}
+.n90chat .log{display:none;margin-top:8px;border-top:1px dotted #00ff00;padding-top:7px;line-height:1.8}
+.n90kakushi{color:#141414;text-decoration:none;font-size:12px}
+.n90kakushi:hover{color:#ffff00}
+@media (max-width:640px){.n90frame{flex-direction:column}.n90menu{flex:none;border-right:0;border-bottom:6px ridge #c0c0c0}}
 </style>
 </head>
 <body id="top">
@@ -135,6 +164,23 @@ body{padding-bottom:24px}
 <div class="marq mq2" aria-hidden="true"><span><b>★あぶらかすのカスラーメン★</b><b>こってり・あっさり、どちらも自家製麺★</b><b>仙台市青葉区二日町★</b><b>北四番丁駅から徒歩約2分★</b><b><span class="blink">限定みそラーメンは2月まで！</span>★</b></span></div>
 <div class="rhr" aria-hidden="true"></div>
 <hr>
+<div class="n90frame">
+<nav class="n90menu"><b>◆ MENU ◆</b>
+<a href="miso.html">限定みそラーメン</a>
+<a href="takeout.html">テイクアウト注文</a>
+<a href="okamoto.html">店主の投稿</a>
+<a href="bbs.html">掲示板（伝言板）</a>
+<a href="nikki.html">店主の日記</a>
+<a href="kenbaiki.html">仮想券売機</a>
+<a href="3dmap.html">3Dマップ</a>
+<a href="kabe.html">壁紙配布</a>
+<a href="search.html">サイト内検索</a>
+</nav>
+<div class="n90main"><b>■ フレーム版メニュー</b><br>
+昔のホームページは、左がメニュー・右が本文の「フレーム」という作りでした。この枠は、その見た目の再現です。左のメニューは全部本物で、押せばそのまま各ページが開きます。<br>
+フレーム非対応のブラウザの方は、この下の本文をそのままご覧下さい。（今のブラウザでは、全部そのまま見られます）</div>
+</div>
+<p class="n90cap">▲ フレーム風メニュー（frame menu）／本文はこの下です</p>
 <div class="honbun">
 <a href="https://jikaseimen.github.io/jikaseimenkirinji/takeout.html"><img src="takeout-banner.jpg" alt="自家製麺キリンジ テイクアウトメニュー（かすめし）。ご来店頂いてからのご注文でもOKです。" width="100%" style="display:block;margin:0 auto 1em;"></a>
 
@@ -308,6 +354,26 @@ body{padding-bottom:24px}
 <tr><th>3Dマップ</th><td><a href="3dmap.html">3Dマップ（全画面）</a><br>北四番丁駅からお店までの道案内マップです。</td></tr>
 <tr><th>その他</th><td><a href="search.html">サイト内検索</a>／<a href="lite.html">軽量版</a>／<a href="imode.html">iモード版</a></td></tr>
 </table>
+<h2 class="bar">◆ アンケートCGI ◆</h2>
+<div class="n90cgi">
+<div class="hd">cgi-bin / vote.cgi ― 麺の好みアンケート</div>
+<p style="margin:4px 0">質問：あなたは、どっち派ですか？</p>
+<label><input type="radio" name="n90vote" checked> こってり派（カスラーメンこってり 950円）</label>
+<label><input type="radio" name="n90vote"> あっさり派（カスラーメンあっさり 900円）</label>
+<p style="margin:9px 0"><a class="go" href="miso.html">投票画面へすすむ</a></p>
+<small>※ 集計つきの本投票は、限定みそラーメンのページの「こってり派 vs あっさり派」で受け付けています（お一人様1回）。ここはCGI風の入口です。</small>
+</div>
+<h2 class="bar r">◆ 伝言板＆チャット ◆</h2>
+<div class="n90chat">
+<span class="hd">KIRINJI CHAT ― チャットルーム</span><br>
+ただいまの入室者：店主のみ（仕込み中）<br>
+<button type="button" id="n90chatbtn">入室する</button>　<a href="bbs.html" style="color:#00ffff">伝言は掲示板（BBS）へどうぞ</a>
+<div class="log" id="n90chatlog">
+管理人＞ ようこそ。チャットは仕込みの合間に開きます。<br>
+管理人＞ 伝言は掲示板に残していって下さい。必ず読みます。<br>
+管理人＞ 営業時間とメニューは、このページ上の営業情報バーをご覧下さい。
+</div>
+</div>
 <div class="marq mq4" aria-hidden="true"><span><b>★掲示板に足あとを残してね★</b><b>キリ番を踏んだらメールで報告★</b><b><span class="blink">踏み逃げ禁止！</span>★</b><b>相互リンク募集中★</b></span></div>
 <div class="twk" aria-hidden="true"><span style="color:#f0f">✦</span><span style="color:#ff0">★</span><span style="color:#0f0">✦</span><span style="color:#0ff">★</span><span style="color:#fff">✦</span><span style="color:#f00">★</span><span style="color:#ff0">✦</span><span style="color:#f0f">★</span><span style="color:#0ff">✦</span><span style="color:#0f0">★</span><span style="color:#fff">✦</span><span style="color:#ff0">★</span><span style="color:#f00">✦</span><span style="color:#f0f">★</span></div>
 <div class="rules">
@@ -317,11 +383,22 @@ body{padding-bottom:24px}
 <p>カウンターは上の数字です。自分で踏んだら「自爆」として、こっそり教えて下さい。</p>
 </div>
 <div class="rhr" aria-hidden="true"></div>
+<h2 class="bar g">◆ キリ番報告のしかた ◆</h2>
+<table class="tb">
+<tr><th>手順 1</th><td>このページの上にあるカウンターの数字を確認します。（カウンターは限定みそページと共通のものを表示しています）</td></tr>
+<tr><th>手順 2</th><td>000・1111・1234など、キリのいい数字だったら当たりです。カウンターの下に「キリ番おめでとうございます！」が出ます。</td></tr>
+<tr><th>手順 3</th><td>掲示板かメール（jikaseimen@gmail.com）で「キリ番を踏みました」とご報告下さい。お名前（ハンドルネーム可）と、踏んだ数字をお忘れなく。</td></tr>
+<tr><th>報告の記録</th><td>（まだ報告がありません。最初の報告は、あなたかもしれません）</td></tr>
+</table>
 <h2 class="bar r">◆ 製麺中につき工事中 ◆</h2>
 <button class="wip" type="button" disabled>■ 英語版ページ <b>製麺中</b>（住所だけ英語の予定です）</button>
 <button class="wip" type="button" disabled>■ キリ番ギャラリー <b>製麺中</b>（報告が集まったら開きます）</button>
 <button class="wip" type="button" disabled>■ ゲストブック <b>製麺中</b>（掲示板をご利用下さい）</button>
 <div class="consbar" aria-hidden="true"><b>▲ ただいま製麺中 ▲ <span class="blink">工事中</span> ▲ ご迷惑をおかけします ▲</b></div>
+<h2 class="bar">◆ 素材・壁紙配布 ◆</h2>
+<table class="tb">
+<tr><th>壁紙配布</th><td><a href="kabe.html">壁紙配布ページ（kabe.html）</a><br>パソコン・スマホ用の壁紙を配布しています。お持ち帰りは自由ですが、直リンクは禁止です。保存して、ご自分の端末でお使い下さい。</td></tr>
+</table>
 <h2 class="bar m">◆ 相互リンク募集 ◆</h2>
 <p>リンクはフリーです。ただしトップページ（このページ）へお願いします。相互リンクご希望の方は、メールでご連絡下さい。<br>
 バナーはお持ち帰り下さい。直リンクはサーバに負担がかかります。</p>
@@ -339,6 +416,16 @@ body{padding-bottom:24px}
 <tr><th>メール</th><td>✉ <a href="mailto:jikaseimen@gmail.com">jikaseimen@gmail.com</a>（返事は仕込みの合間になります。半角カナは使わないで下さい）</td></tr>
 </table>
 <div class="twk" aria-hidden="true"><span style="color:#ff0">★</span><span style="color:#0ff">✦</span><span style="color:#f0f">★</span><span style="color:#0f0">✦</span><span style="color:#f00">★</span><span style="color:#fff">✦</span><span style="color:#ff0">★</span><span style="color:#0ff">✦</span><span style="color:#f0f">★</span><span style="color:#0f0">✦</span><span style="color:#f00">★</span><span style="color:#fff">✦</span><span style="color:#ff0">★</span><span style="color:#0ff">✦</span></div>
+<h2 class="bar m">◆ このサイトについて ◆</h2>
+<table class="tb">
+<tr><th>リンク</th><td>このサイトはリンクフリーです。事前の連絡はいりません。リンクは必ずトップページ（このページ）へお願いします。</td></tr>
+<tr><th>転載</th><td>文章・画像の無断転載はお断りします。お店の写真を使いたい方は、メールでご相談下さい。</td></tr>
+<tr><th>掲示板</th><td>荒らし・宣伝の書き込みは削除します。半角カナと機種依存文字は文字化けしますので、使わないで下さい。</td></tr>
+<tr><th>作成環境</th><td>このページは、メモ帳などのテキストエディタで手作りしています。更新は店主が仕込みの合間に手作業で行うため、のんびりです。</td></tr>
+<tr><th>推奨環境</th><td>Netscape Navigator 4.0でも見られます（たぶん）。文字が小さい場合は、ブラウザの「表示」→「文字のサイズ」で大きくして下さい。</td></tr>
+<tr><th>リンク切れ</th><td>リンク切れ・表示の崩れを見つけたら、メールで教えていただけると助かります。</td></tr>
+<tr><th>検索の方</th><td>検索エンジンから直接このページへ来た方、そのままどうぞ。ここがトップページです。</td></tr>
+</table>
 <p class="blinkline"><span style="color:#0ff">✉</span> <span class="blink" style="color:#ff0;font-weight:900">相互リンク募集中！</span> <span style="color:#fff">メールお待ちしてます</span> <span class="blink" style="color:#f0f">✉</span></p>
 <div class="uranai">◆今日の麺占い◆<br><b id="uranai">占っています…</b><br><small>日替わりです。また明日どうぞ。</small></div>
 <div class="marq mq6" aria-hidden="true"><span><b>★今日の麺占いはいかがでしたか★</b><b>占いは日替わり、明日もどうぞ★</b><b><span class="blink">ご来店お待ちしております</span>★</b></span></div>
@@ -347,10 +434,17 @@ body{padding-bottom:24px}
 </div><small aria-live="polite"></small></div>
 <div class="rhr" aria-hidden="true"></div>
 <p class="blinkline"><span class="blink" style="color:#ff0">★</span> <span style="color:#fff">また来てね</span> <span class="blink" style="color:#0ff">★</span> <span style="color:#fff">ブックマークしてね</span> <span class="blink" style="color:#f0f">★</span></p>
+<table class="n90ring">
+<tr><th colspan="3">★ 仙台麺リング ★</th></tr>
+<tr><td><a href="imode.html">＜＜ 前のページ</a></td><td><a href="#" id="n90random">ランダム</a></td><td><a href="miso.html">次のページ ＞＞</a></td></tr>
+<tr><td colspan="3" class="mem">同じジャンルのサイトを数珠つなぎにする「ウェブリング」の仕組みを、当サイト内のページで再現したものです。<br>
+参加ページ：<a href="./">トップ</a>｜<a href="miso.html">限定みそ</a>｜<a href="takeout.html">テイクアウト</a>｜<a href="okamoto.html">店主の投稿</a>｜<a href="bbs.html">掲示板</a>｜<a href="nikki.html">日記</a>｜<a href="kenbaiki.html">仮想券売機</a>｜<a href="3dmap.html">3Dマップ</a>｜<a href="kabe.html">壁紙配布</a>｜<a href="search.html">検索</a>｜<a href="lite.html">軽量版</a>｜<a href="imode.html">iモード版</a></td></tr>
+</table>
 <p class="foot">Noodle &amp; Webmaster: 仙台自家製麺キリンジ (Since 2006)<br>
 System Operator: okamoto<br>
 Payment Protocol: CASH ONLY（現金決済専用 / No Credit Card）</p>
 <p class="copy">Copyright (c) 2006-2027. 自家製麺キリンジ</p>
+<p style="text-align:center;margin:0"><a class="n90kakushi" href="imode.html" title="見つけましたね。iモード版へどうぞ">★</a></p>
 </div>
 <div class="statusbar" aria-hidden="true"><span>自家製麺キリンジ ホームページへようこそ………… 限定みそラーメン 1,150円・2月まで ………… テイクアウト注文は24時間受付中 ………… キリ番踏み逃げ禁止 ………… 相互リンク募集中 ………… あぶらかすを、仙台から、広めたい …………</span></div>
 <a class="sticker" href="miso.html">2月まで<br>限定！</a>
@@ -392,6 +486,15 @@ Payment Protocol: CASH ONLY（現金決済専用 / No Credit Card）</p>
     document.body.appendChild(s2);
     setTimeout(function(){s2.remove();n--;},950);
   },{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var pages=['./','miso.html','takeout.html','okamoto.html','bbs.html','nikki.html','kenbaiki.html','3dmap.html','kabe.html','search.html','lite.html','imode.html'];
+  var r=document.getElementById('n90random');
+  if(r){r.addEventListener('click',function(e){e.preventDefault();location.href=pages[Math.floor(Math.random()*pages.length)];});}
+  var b=document.getElementById('n90chatbtn'),log=document.getElementById('n90chatlog');
+  if(b&&log){b.addEventListener('click',function(){var open=log.style.display==='block';log.style.display=open?'none':'block';b.textContent=open?'入室する':'退室する';});}
 })();
 </script>
 </body>
