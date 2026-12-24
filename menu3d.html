@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メニュー3D｜自家製麺キリンジ【公式】仙台・二日町 あぶらかすのカスラーメン</title>
+<meta name="description" content="自家製麺キリンジのカスラーメンを3Dで見て、分解できるページ。あぶらかす・自家製麺・チャーシュー・モヤシ・味玉・ネギの部品を一つずつ確認できます。カスラーメン こってり950円／あっさり900円、限定みそラーメン1,150円（2月まで）。">
+<meta property="og:title" content="メニュー3D｜自家製麺キリンジ">
+<meta property="og:description" content="メニューを3Dで見れて分解できるのはラーメン屋は日本でも自家製麺キリンジだけです。あぶらかすのカスラーメンを3Dで分解できます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jikaseimen.github.io/jikaseimenkirinji/menu3d.html">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    background: #17100c;
+    color: #fff7ea;
+  }
+  .infobar { background: #fff; color: #111; font-size: 13px; padding: 6px 10px; text-align: center; line-height: 1.7; }
+  .infobar b { font-size: 15px; }
+  .infobar .miso { display: inline-block; background: #c8102e; color: #fff; font-weight: 700; padding: 1px 8px; border-radius: 3px; margin: 0 6px; }
+  .infobar a { color: #0645ad; font-weight: 700; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 14px 12px 40px; }
+  h1.headline {
+    font-size: clamp(20px, 5.4vw, 34px);
+    line-height: 1.45;
+    font-weight: 900;
+    color: #ffd200;
+    text-shadow: 2px 2px 0 #c8102e, -1px -1px 0 #c8102e, 1px -1px 0 #c8102e, -1px 1px 0 #c8102e;
+    text-align: center;
+    margin: 14px 0 6px;
+  }
+  .sub { text-align: center; color: #f3e3c2; font-size: 14px; margin: 0 0 12px; line-height: 1.8; }
+  #stage {
+    position: relative;
+    width: 100%;
+    height: min(68vh, 560px);
+    min-height: 340px;
+    background: radial-gradient(ellipse at 50% 35%, #3a2417 0%, #211309 55%, #120a05 100%);
+    border: 3px solid #ffd200;
+    border-radius: 14px;
+    overflow: hidden;
+    touch-action: none;
+  }
+  #stage canvas { display: block; }
+  #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .lbl {
+    position: absolute;
+    transform: translate(-50%, -130%);
+    background: rgba(10, 6, 3, 0.88);
+    border: 2px solid #ffd200;
+    color: #fff7ea;
+    border-radius: 8px;
+    padding: 3px 9px 4px;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .lbl small { display: block; font-size: 10.5px; font-weight: 600; color: #ffd98a; white-space: normal; max-width: 180px; line-height: 1.5; }
+  .lbl::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -14px;
+    width: 2px; height: 14px;
+    background: #ffd200;
+    transform: translateX(-50%);
+  }
+  #fallback {
+    position: absolute; inset: 0;
+    display: none;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 20px; color: #f3e3c2; font-size: 14px; line-height: 2;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+    margin: 14px 0 4px;
+  }
+  #explodeBtn {
+    background: #c8102e; color: #fff; border: 3px outset #ff8f8f;
+    font-size: 18px; font-weight: 900; padding: 10px 26px; border-radius: 10px; cursor: pointer;
+  }
+  #explodeBtn:active { border-style: inset; }
+  .sliderbox { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #ffd200; font-size: 14px; }
+  input[type="range"] { width: min(46vw, 260px); accent-color: #c8102e; height: 30px; }
+  .hint { text-align: center; color: #cdbb96; font-size: 12.5px; margin: 2px 0 0; line-height: 1.8; }
+  h2.sec {
+    color: #ffd200; font-size: 20px; font-weight: 900;
+    border-left: 8px solid #c8102e; padding-left: 10px; margin: 30px 0 12px;
+  }
+  table.price { width: 100%; border-collapse: collapse; background: #241610; border: 2px solid #ffd200; }
+  table.price th, table.price td { border: 1px solid #6b4a26; padding: 9px 10px; font-size: 15px; text-align: left; }
+  table.price th { background: #33200f; color: #ffd98a; white-space: nowrap; width: 46%; }
+  table.price td { font-weight: 700; }
+  ul.parts { line-height: 2.0; font-size: 15px; padding-left: 1.2em; }
+  ul.parts b { color: #ffd98a; }
+  .note { color: #cdbb96; font-size: 12.5px; line-height: 1.9; }
+  .links { text-align: center; margin-top: 28px; line-height: 2.4; }
+  .links a {
+    display: inline-block; margin: 4px 6px; padding: 9px 20px; border-radius: 999px;
+    background: #ffd200; color: #1a1210; font-weight: 800; text-decoration: none; font-size: 15px;
+  }
+  .links a.sub2 { background: #fff; }
+</style>
+</head>
+<body>
+<div class="infobar">
+  <b>自家製麺キリンジ</b><span class="miso">限定みそラーメン 1,150円・2月まで・麺大盛無料</span><br>
+  11:00〜14:00／17:00〜20:00　木曜定休・現金のみ<br>
+  仙台市青葉区二日町15-15　北四番丁駅 南1出入口から徒歩約2分　
+  <a href="https://jikaseimen.github.io/jikaseimenkirinji/takeout.html">テイクアウト注文</a>
+</div>
+
+<div class="wrap">
+  <h1 class="headline">メニューを3Dで見れて分解できるのはラーメン屋は日本でも自家製麺キリンジだけです。</h1>
+  <p class="sub">看板メニュー「カスラーメン」を3Dモデルにしました。<br>
+  ドラッグで回して、「分解」ボタンで部品ごとに分かれます。あぶらかすの中身まで、どうぞ。</p>
+
+  <div id="stage" aria-label="カスラーメンの3Dモデル。ドラッグで回転、ピンチやホイールで拡大縮小できます。">
+    <div id="labels"></div>
+    <div id="fallback">3Dの読み込みに失敗しました。<br>通信環境のよい場所で、もう一度開いてみてください。<br><a href="./" style="color:#ffd200">トップページへ戻る</a></div>
+  </div>
+
+  <div class="controls">
+    <button id="explodeBtn" type="button">🔧 分解する</button>
+    <label class="sliderbox">分解
+      <input id="explodeRange" type="range" min="0" max="100" value="0" aria-label="分解の度合い">
+    </label>
+  </div>
+  <p class="hint">ドラッグ／スワイプ：回転　ピンチ／ホイール：拡大・縮小　分解すると部品の名前が出ます</p>
+
+  <h2 class="sec">部品の紹介</h2>
+  <ul class="parts">
+    <li><b>あぶらかす</b>：牛の小腸をじっくり揚げて水分と脂を飛ばし、旨味を凝縮した、当店の代名詞です。「仙台から、広めたい」。</li>
+    <li><b>自家製麺</b>：店で打つ自家製麺。あぶらかすの旨味を受け止めます。</li>
+    <li><b>チャーシュー</b>：スープに浸してどうぞ。</li>
+    <li><b>モヤシ</b>：シャキシャキの食感担当。</li>
+    <li><b>味玉</b>：黄身がとろりの半熟仕上げ。</li>
+    <li><b>ネギ</b>：香りの仕上げ。</li>
+    <li><b>スープ</b>：こってり／あっさりの2種類。</li>
+    <li><b>丼</b>：この一杯の土台です。</li>
+  </ul>
+
+  <h2 class="sec">メニューと価格</h2>
+  <table class="price">
+    <tr><th>カスラーメン こってり</th><td>950円</td></tr>
+    <tr><th>カスラーメン あっさり</th><td>900円</td></tr>
+    <tr><th>味玉こってり</th><td>1,050円</td></tr>
+    <tr><th>限定みそラーメン</th><td>1,150円（2月まで・麺大盛無料）</td></tr>
+    <tr><th>カス増し</th><td>+400円</td></tr>
+    <tr><th>かすめし</th><td>350円</td></tr>
+    <tr><th>あぶらかす お持ち帰り</th><td>600円</td></tr>
+  </table>
+  <p class="note">※3Dモデルはイメージです。実際の盛り付け・見た目とは異なる場合があります。価格は店頭の券売機が正式です。</p>
+
+  <div class="links">
+    <a href="takeout.html">テイクアウト注文はこちら</a>
+    <a class="sub2" href="./">トップページへ戻る</a>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage = document.getElementById('stage');
+const labelsBox = document.getElementById('labels');
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  document.getElementById('fallback').style.display = 'flex';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+stage.insertBefore(renderer.domElement, labelsBox);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+camera.position.set(5.4, 4.4, 6.6);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.5, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 3.5;
+controls.maxDistance = 14;
+controls.maxPolarAngle = Math.PI * 0.88;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.1;
+controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+scene.add(new THREE.HemisphereLight(0xfff3dd, 0x33200f, 0.95));
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(4, 8, 5);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffe0b0, 0.5);
+fill.position.set(-6, 3, -4);
+scene.add(fill);
+
+// 地面の影（柔らかい円）
+{
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+  grad.addColorStop(0, 'rgba(0,0,0,0.5)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(3.1, 40),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.92;
+  scene.add(shadow);
+}
+
+const root = new THREE.Group();
+scene.add(root);
+
+function mat(color, rough = 0.6, metal = 0.0) {
+  return new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+}
+
+// ---------- 部品グループ ----------
+const parts = [];
+function makePart(name, offset, anchor, desc) {
+  const group = new THREE.Group();
+  root.add(group);
+  const el = document.createElement('div');
+  el.className = 'lbl';
+  el.innerHTML = desc ? `${name}<small>${desc}</small>` : name;
+  labelsBox.appendChild(el);
+  const p = { group, offset: new THREE.Vector3(...offset), anchor: new THREE.Vector3(...anchor), el };
+  parts.push(p);
+  return group;
+}
+
+// 丼（ラテン体：高台つき）
+const bowl = makePart('丼', [0, -1.0, 0], [2.15, 0.9, 0]);
+{
+  const pts = [];
+  pts.push(new THREE.Vector2(0.0, 0.02));
+  pts.push(new THREE.Vector2(0.85, 0.02));
+  pts.push(new THREE.Vector2(0.95, 0.10));
+  pts.push(new THREE.Vector2(0.88, 0.22));
+  pts.push(new THREE.Vector2(1.05, 0.30));
+  pts.push(new THREE.Vector2(1.85, 1.25));
+  pts.push(new THREE.Vector2(2.05, 1.55));
+  pts.push(new THREE.Vector2(2.10, 1.62));
+  const geo = new THREE.LatheGeometry(pts, 56);
+  const white = new THREE.MeshStandardMaterial({ color: 0xf7f3ea, roughness: 0.32, side: THREE.DoubleSide });
+  bowl.add(new THREE.Mesh(geo, white));
+  // 青いライン（2本）
+  const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.06, 0.045, 10, 72), mat(0x1d4e9e, 0.4));
+  ring1.rotation.x = Math.PI / 2; ring1.position.y = 1.44; bowl.add(ring1);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.97, 0.03, 10, 72), mat(0x1d4e9e, 0.4));
+  ring2.rotation.x = Math.PI / 2; ring2.position.y = 1.28; bowl.add(ring2);
+}
+
+// スープ
+const soup = makePart('スープ', [0, 0.55, 0], [-2.0, 1.45, 0]);
+{
+  const s = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 1.92, 0.14, 56), mat(0x7c4214, 0.18));
+  s.position.y = 1.38;
+  soup.add(s);
+  // 油のつや
+  for (let i = 0; i < 9; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 1.45;
+    const d = new THREE.Mesh(new THREE.SphereGeometry(0.10 + Math.random() * 0.10, 12, 8), mat(0xc07f2e, 0.1));
+    d.scale.y = 0.25;
+    d.position.set(Math.cos(a) * r, 1.46, Math.sin(a) * r);
+    soup.add(d);
+  }
+}
+
+// 麺
+const noodles = makePart('自家製麺', [0, 1.5, 0], [-1.9, 1.75, 0.4]);
+{
+  const mound = new THREE.Mesh(new THREE.SphereGeometry(1.6, 32, 20), mat(0xeec95e, 0.55));
+  mound.scale.set(1, 0.34, 1);
+  mound.position.y = 1.44;
+  noodles.add(mound);
+  const noodleMat = mat(0xf4d878, 0.5);
+  for (let i = 0; i < 16; i++) {
+    const pts = [];
+    const cx = (Math.random() - 0.5) * 1.6, cz = (Math.random() - 0.5) * 1.6;
+    for (let j = 0; j <= 6; j++) {
+      const t = j / 6;
+      pts.push(new THREE.Vector3(
+        cx + Math.sin(t * Math.PI * 2 + i) * 0.45,
+        1.62 + Math.sin(t * Math.PI) * 0.16 + Math.random() * 0.04,
+        cz + Math.cos(t * Math.PI * 1.6 + i * 1.3) * 0.45
+      ));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    noodles.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.045, 6), noodleMat));
+  }
+}
+
+// チャーシュー
+const chashu = makePart('チャーシュー', [-1.1, 2.5, 0.3], [-1.35, 1.95, 0.5]);
+{
+  const sideM = mat(0x7c3f21, 0.55), topM = mat(0xdfa075, 0.5);
+  const pos = [[-0.85, 1.78, 0.35, 0.22], [-0.35, 1.86, 0.62, -0.15], [-0.95, 1.70, -0.25, 0.5]];
+  pos.forEach(([x, y, z, tilt]) => {
+    const slice = new THREE.Mesh(new THREE.CylinderGeometry(0.60, 0.60, 0.15, 28), [sideM, topM, topM]);
+    slice.position.set(x, y, z);
+    slice.rotation.set(tilt * 0.4, 0, tilt);
+    chashu.add(slice);
+    const fat = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.16, 20), mat(0xf3ddc0, 0.5));
+    fat.position.set(x, y, z);
+    fat.rotation.copy(slice.rotation);
+    chashu.add(fat);
+  });
+}
+
+// 味玉
+const egg = makePart('味玉', [1.3, 2.5, -0.2], [1.05, 1.85, -0.6]);
+{
+  const white = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 18), mat(0xfdf6ec, 0.35));
+  white.scale.set(1, 0.72, 1);
+  white.position.set(1.05, 1.72, -0.6);
+  egg.add(white);
+  const yolk = new THREE.Mesh(new THREE.SphereGeometry(0.27, 20, 14), mat(0xf08c00, 0.25));
+  yolk.scale.set(1, 0.5, 1);
+  yolk.position.set(1.05, 1.90, -0.6);
+  egg.add(yolk);
+}
+
+// モヤシ
+const moyashi = makePart('モヤシ', [0.7, 3.5, 0.5], [0.75, 2.1, 0.75]);
+{
+  const stemM = mat(0xf5f1e2, 0.45), tipM = mat(0xe8c84a, 0.5);
+  for (let i = 0; i < 42; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 0.55;
+    const x = 0.75 + Math.cos(a) * r, z = 0.75 + Math.sin(a) * r;
+    const h = 0.45 + Math.random() * 0.4;
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, h, 6), stemM);
+    stem.position.set(x, 1.72 + h / 2, z);
+    stem.rotation.set((Math.random() - 0.5) * 0.7, 0, (Math.random() - 0.5) * 0.7);
+    moyashi.add(stem);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), tipM);
+    tip.position.set(x + stem.rotation.z * -h * 0.5, 1.72 + h, z + stem.rotation.x * h * 0.5);
+    moyashi.add(tip);
+  }
+}
+
+// あぶらかす
+const kasu = makePart('あぶらかす', [0, 4.4, 0], [0.1, 2.15, -0.35], '牛の小腸をじっくり揚げて旨味を凝縮');
+{
+  const colors = [0xb06a1e, 0xc07f2a, 0x8a4d12, 0xcf9433];
+  for (let i = 0; i < 24; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 0.85;
+    const s = 0.13 + Math.random() * 0.11;
+    const chunk = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(s, 0),
+      new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.5, flatShading: true })
+    );
+    chunk.position.set(Math.cos(a) * r, 1.86 + Math.random() * 0.22, Math.sin(a) * r - 0.1);
+    chunk.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+    chunk.scale.y = 0.7;
+    kasu.add(chunk);
+  }
+}
+
+// ネギ
+const negi = makePart('ネギ', [0, 5.3, 0], [-0.5, 2.2, -0.9]);
+{
+  const negiM = mat(0x3da33d, 0.5);
+  for (let i = 0; i < 30; i++) {
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 1.35;
+    const n = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 8), negiM);
+    n.position.set(Math.cos(a) * r, 1.94 + Math.random() * 0.10, Math.sin(a) * r);
+    n.rotation.set(Math.random() * 0.8, 0, Math.random() * 0.8);
+    negi.add(n);
+  }
+}
+
+// ---------- 分解コントロール ----------
+const range = document.getElementById('explodeRange');
+const btn = document.getElementById('explodeBtn');
+let target = 0, current = 0;
+
+function setTarget(v) {
+  target = v;
+  range.value = Math.round(v * 100);
+  btn.textContent = v > 0.5 ? '🍜 もどす' : '🔧 分解する';
+}
+btn.addEventListener('click', () => setTarget(target > 0.5 ? 0 : 1));
+range.addEventListener('input', () => { target = range.value / 100; btn.textContent = target > 0.5 ? '🍜 もどす' : '🔧 分解する'; });
+
+function applyExplode(e) {
+  for (const p of parts) {
+    p.group.position.copy(p.offset).multiplyScalar(e);
+  }
+}
+
+// ---------- ラベル投影 ----------
+const v3 = new THREE.Vector3();
+function updateLabels(e) {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  for (const p of parts) {
+    v3.copy(p.anchor).add(p.group.position).project(camera);
+    const behind = v3.z > 1;
+    const x = (v3.x * 0.5 + 0.5) * w;
+    const y = (-v3.y * 0.5 + 0.5) * h;
+    p.el.style.left = x + 'px';
+    p.el.style.top = y + 'px';
+    p.el.style.opacity = (!behind && e > 0.3) ? String(Math.min(1, (e - 0.3) / 0.3)) : '0';
+  }
+}
+
+// ---------- ループ＆リサイズ ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+renderer.setAnimationLoop(() => {
+  current += (target - current) * 0.07;
+  if (Math.abs(target - current) < 0.001) current = target;
+  applyExplode(current);
+  controls.update();
+  updateLabels(current);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
