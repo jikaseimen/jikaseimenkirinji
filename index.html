@@ -237,6 +237,35 @@ table.n90ring td.mem{background:#ffff00;font-size:12px;line-height:1.9}
 .tkostrip:active .tgo{border-style:inset}
 @media (max-width:640px){.tkostrip .blink{animation-name:bl!important;animation-duration:1s!important;animation-timing-function:steps(2,start)!important;animation-iteration-count:infinite!important}}
 @media (max-width:640px) and (prefers-reduced-motion: reduce){.tkostrip .blink{animation:none!important}}
+/* ==== 2026-12-25 追加：90年代モーション増強（追加のみ・既存ルール無変更） ==== */
+@keyframes pulsebg{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+.mqtop{background:#000080;border-color:#ffff00;color:#ffffff}
+.mqtop span{animation-duration:22s;font-size:17px}
+.rainbow{animation:glow 2.4s ease-in-out infinite}
+.hitokoto .hkhd{animation:cblink 1.8s steps(1) infinite}
+.tkostrip .tgo{animation:bcol 1.6s steps(1) infinite}
+.bbsbanner .bbsgo{animation:pulsebg 1.2s ease-in-out infinite}
+a[href="3d.html"]>span:first-child{animation:bl 1s steps(2,start) infinite}
+a[href="3d.html"]>span:nth-child(3){animation:pulsebg 1.2s ease-in-out infinite}
+@media (max-width:640px){
+.welcome .blink{animation-name:bl!important;animation-duration:1s!important;animation-timing-function:steps(2,start)!important;animation-iteration-count:infinite!important}
+.upd{animation-name:cblink!important;animation-duration:2s!important;animation-timing-function:steps(1)!important;animation-iteration-count:infinite!important}
+.rainbow{animation-name:glow!important;animation-duration:2.4s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+.hitokoto .hkhd{animation-name:cblink!important;animation-duration:1.8s!important;animation-timing-function:steps(1)!important;animation-iteration-count:infinite!important}
+.tkostrip .tgo{animation-name:bcol!important;animation-duration:1.6s!important;animation-timing-function:steps(1)!important;animation-iteration-count:infinite!important}
+.mqtop>span{animation-duration:22s!important}
+.rhr{animation-name:rhr!important;animation-duration:4s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}
+.sticker{animation-name:wob!important;animation-duration:1s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+.bbsbanner .blink{animation-name:bl!important;animation-duration:1s!important;animation-timing-function:steps(2,start)!important;animation-iteration-count:infinite!important}
+.bbsbanner .bbsgo{animation-name:pulsebg!important;animation-duration:1.2s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+a[href="3d.html"]>span:first-child{animation-name:bl!important;animation-duration:1s!important;animation-timing-function:steps(2,start)!important;animation-iteration-count:infinite!important}
+a[href="3d.html"]>span:nth-child(3){animation-name:pulsebg!important;animation-duration:1.2s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+.bar{animation-name:bcol!important;animation-duration:1.6s!important;animation-timing-function:steps(1)!important;animation-iteration-count:infinite!important}
+.blinkline .blink{animation-name:bl!important;animation-duration:1s!important;animation-timing-function:steps(2,start)!important;animation-iteration-count:infinite!important}
+.twk span{animation-name:twk!important;animation-duration:1.6s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important}
+}
+@media (prefers-reduced-motion: reduce){.rainbow,.hitokoto .hkhd,.tkostrip .tgo,.bbsbanner .bbsgo,a[href="3d.html"]>span:first-child,a[href="3d.html"]>span:nth-child(3){animation:none!important}}
+@media (max-width:640px) and (prefers-reduced-motion: reduce){.welcome .blink,.upd,.rainbow,.hitokoto .hkhd,.tkostrip .tgo,.rhr,.sticker,.bbsbanner .blink,.bbsbanner .bbsgo,a[href="3d.html"]>span:first-child,a[href="3d.html"]>span:nth-child(3),.bar,.blinkline .blink,.twk span{animation:none!important}}
 </style>
 </head>
 <body id="top">
@@ -247,11 +276,13 @@ table.n90ring td.mem{background:#ffff00;font-size:12px;line-height:1.9}
 <a href="https://jikaseimen.github.io/jikaseimenkirinji/takeout.html">テイクアウト注文</a>
 </div></div>
 <div class="page">
+<div class="marq mqtop"><span>★ 限定みそラーメン 1,150円・2月まで・麺大盛無料！ ★ あぶらかすのお持ち帰り 600円 ★ 誰でも書ける掲示板あります ★ 仮想券売機では一億円使えます。 ★ テイクアウト注文は24時間受付中 ★ 仙台から、あぶらかすを広めたい ★</span></div>
 <a class="tkostrip" href="takeout.html" aria-label="テイクアウト注文ページへ">
 <span class="tt">テイクアウト注文</span>
 <span class="ts"><span class="blink" style="font-weight:900">24時間受付中</span>　あぶらかすのお持ち帰り 600円／かすめし 350円　受け取りは営業時間内・現金のみ</span>
 <span class="tgo">▶▶ 注文はこちら ▶▶</span>
 </a>
+<div class="rhr"></div>
 <div class="honbun">
 <h2>📍 店舗情報・アクセス</h2>
 <ul>
@@ -270,6 +301,7 @@ table.n90ring td.mem{background:#ffff00;font-size:12px;line-height:1.9}
 <h1 class="rainbow">ようこそ！自家製麺キリンジのホームページへ</h1>
 <p class="welcome"><span class="blink" style="color:#ff0000">★</span>仙台・二日町、あぶらかすのカスラーメンの店「自家製麺キリンジ」の公式ホームページです。<br>はじめての方は、下のお店のご案内からご覧下さい。<span class="blink" style="color:#00ffff">★</span></p>
 <p class="crumb">ソウルフード ＞ あぶらかす ＞ <b>自家製麺キリンジ</b></p>
+<div class="rhr"></div>
 <a class="kbbanner" href="kenbaiki.html" aria-label="仮想券売機へ">
 <span class="kbtop"><span class="blink kbbadge">★名物★</span>当店の仮想券売機は、ひと味違います</span>
 <span class="kbbig">一億円使えます。</span>
