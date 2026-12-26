@@ -411,7 +411,7 @@ h1{font-family:"Noto Serif JP",serif;font-size:42px;line-height:1.05;margin:8px 
     <div class="info-box">
       <h3 class="info-title">テイクアウト受付</h3>
       <p class="info-text">メールでのご相談：<br><a class="mail-link" href="mailto:takeout@muse.ai?subject=takeout" target="_blank" rel="noopener">takeout@muse.ai</a></p>
-      <p class="info-text" style="margin-top:8px">営業時間：11:00〜14:00 ／ 17:00〜20:00<br>定休日：木曜日<br>お支払い：現金のみ</p>
+      <p class="info-text" style="margin-top:8px">営業時間：11:00〜14:00 ／ 17:00〜20:00<br>定休日：木曜日<br>年末年始：12月31日〜1月4日は休み（1月5日11:00から通常営業）<br>お支払い：現金のみ</p>
       <p class="info-text" style="margin-top:8px">自家製麺キリンジ<br>仙台市青葉区二日町15-15 ・ 2006年12月オープン</p>
     </div>
   </div>
@@ -512,7 +512,8 @@ function pickupParts(){
   }
   var timeInRange = !t || (t >= '08:00' && t <= '20:00');
   var dow = d ? dt.getDay() : -1;
-  return {date:ds, time:t, hasDate:!!d, hasTime:!!t, timeInRange:timeInRange, isClosedDay:(dow === 4)};
+  var isYearEndClosed = (d >= '2026-12-31' && d <= '2027-01-04');
+  return {date:ds, time:t, hasDate:!!d, hasTime:!!t, timeInRange:timeInRange, isClosedDay:(dow === 4 || isYearEndClosed), isYearEndClosed:isYearEndClosed};
 }
 function pickupText(){
   var p = pickupParts();
@@ -546,7 +547,7 @@ function updatePickupUI(){
       check.classList.add('pickup-check-warn');
       check.classList.remove('pickup-check-ok');
     } else if(pp.hasDate && pp.isClosedDay){
-      check.textContent = '木曜日は定休日のため受け取りできません。別の日を選んでください。';
+      check.textContent = pp.isYearEndClosed ? '12月31日〜1月4日は年末年始休みのため受け取りできません。1月5日以降を選んでください。' : '木曜日は定休日のため受け取りできません。別の日を選んでください。';
       check.classList.add('pickup-check-warn');
       check.classList.remove('pickup-check-ok');
     } else if(missing.length){
@@ -839,7 +840,7 @@ function init(){
       return;
     }
     if(guardC.hasDate && guardC.isClosedDay){
-      msgEl.textContent = '木曜日は定休日のため受け取りできません。別の日を選んでください。';
+      msgEl.textContent = guardC.isYearEndClosed ? '12月31日〜1月4日は年末年始休みのため受け取りできません。1月5日以降を選んでください。' : '木曜日は定休日のため受け取りできません。別の日を選んでください。';
       updatePickupUI();
       return;
     }
@@ -862,7 +863,7 @@ function init(){
       return;
     }
     if(guardM.hasDate && guardM.isClosedDay){
-      msgEl.textContent = '木曜日は定休日のため受け取りできません。別の日を選んでください。';
+      msgEl.textContent = guardM.isYearEndClosed ? '12月31日〜1月4日は年末年始休みのため受け取りできません。1月5日以降を選んでください。' : '木曜日は定休日のため受け取りできません。別の日を選んでください。';
       updatePickupUI();
       return;
     }
