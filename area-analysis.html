@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>仙台ラーメン出店エリア分析 — 駅中心・半径1km圏で再集計</title>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f4f4f2; --ink:#1a1a18; --ink2:#5c5c58; --line:#e2e0da;
+  --red:#c1272d; --teal:#14665a;
+  --card:#ffffff; --chip:#f0efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141412; --bg2:#1d1d1b; --ink:#f0efe9; --ink2:#a8a69e; --line:#33322f; --red:#ff6b6f; --card:#1d1d1b; --chip:#262624; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--red);word-break:break-all}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{border-bottom:3px solid var(--ink);padding:36px 0 28px}
+.hero .date{font-size:13px;letter-spacing:.08em;color:var(--ink2);font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.15;margin:10px 0 12px;font-weight:900;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:clamp(15px,2.4vw,18px);color:var(--ink2);max-width:780px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.verdict{margin:28px 0;background:var(--ink);color:#fff;border-radius:16px;padding:26px 24px}
+@media (prefers-color-scheme: dark){.verdict{background:#f0efe9;color:#141412}}
+.verdict .k{font-size:12px;letter-spacing:.14em;font-weight:800;opacity:.7}
+.verdict h2{margin:6px 0 8px;font-size:clamp(21px,3.8vw,30px);line-height:1.35}
+.verdict p{margin:0;opacity:.92;font-size:15px}
+.verdict strong{color:#ffd166}
+@media (prefers-color-scheme: dark){.verdict strong{color:var(--red)}}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 8px}
+@media(max-width:700px){.stats3{grid-template-columns:1fr}}
+.stat{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+h2.sec{font-size:24px;margin:44px 0 6px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2.sec small{display:block;font-size:13px;color:var(--ink2);font-weight:400;margin-top:2px}
+h3{font-size:18px;margin:0 0 6px}
+.note{font-size:13px;color:var(--ink2);background:var(--bg2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.tablewrap{overflow:hidden;border:1px solid var(--line);border-radius:14px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--bg2);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-weight:800;white-space:nowrap}
+td.zero{color:var(--red);font-weight:800}
+tr.hl td{background:var(--bg2)}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:6px}
+@media(max-width:820px){
+  .tablewrap{border:none}
+  table.resp,table.resp thead,table.resp tbody,table.resp tr,table.resp th{display:block}
+  table.resp thead{display:none}
+  table.resp tr{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 4px;background:var(--card)}
+  table.resp td{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:10px 12px}
+  table.resp td:last-child{border-bottom:none}
+  table.resp td::before{content:attr(data-l);font-size:12px;color:var(--ink2);font-weight:700;flex:0 0 108px}
+  table.resp td.num{white-space:normal;text-align:right}
+  .genre-scroll table{font-size:12px}
+  .genre-scroll th,.genre-scroll td{padding:8px 6px;white-space:normal}
+  .genre-scroll td.num,.genre-scroll th.num{white-space:nowrap}
+}
+.chart{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);margin:16px 0}
+.chart h3{margin-bottom:4px}
+.chart p{margin:0 0 12px;font-size:13px;color:var(--ink2)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:760px){.areas{grid-template-columns:1fr}}
+.area{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.area .no{font-size:32px;font-weight:900;line-height:1;color:var(--red)}
+.area h3{font-size:20px;margin:4px 0 2px}
+.area .tag{font-size:13px;font-weight:700;color:var(--teal)}
+.area dl{margin:12px 0 0;font-size:14px}
+.area dt{font-weight:800;font-size:12px;letter-spacing:.06em;color:var(--ink2);margin-top:10px}
+.area dd{margin:2px 0 0}
+.src{font-size:12px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.box ul{margin:8px 0 0;padding-left:20px}
+.box li{margin:6px 0;font-size:14px}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:760px){.story{grid-template-columns:1fr}}
+.cut{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.cut b{color:var(--red)}
+.cut .time{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink2)}
+.cut p{font-size:14px;margin:6px 0 0}
+.sources{font-size:13px}
+.sources li{margin:10px 0;word-break:break-all}
+.warn{border:1px solid #e5c07b;background:#fff8e6;border-radius:14px;padding:16px 18px;margin:16px 0;font-size:14px}
+@media (prefers-color-scheme: dark){.warn{background:#2a2416;border-color:#5a4a22}}
+.closing{margin:36px 0 0;padding:28px 24px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);text-align:center}
+.closing p{margin:0;font-size:clamp(17px,2.6vw,22px);line-height:1.9;font-weight:700;letter-spacing:.02em}
+footer{margin:48px 0 32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.toc a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;background:var(--card)}
+.mapfig{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);margin:16px 0}
+.mapfig figcaption{font-size:13px;color:var(--ink2);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="date">確認日 2026年12月29日 ・ 駅中心・半径1km圏で全エリア再集計</div>
+  <h1>仙台でラーメン屋を<br>出すなら、<em>どこか。</em></h1>
+  <p class="lead">前版は800m圏・町丁・掲載件数など物差しがエリアごとに違いました。この版では、北四番丁の特設ページと同じ物差しに統一しています。全6エリアとも「駅を中心とした半径1km圏」で、人口・世帯数は2020年国勢調査ベースの加工値、店舗数はVOICE SENDAI掲載・専門店基準（ラーメン・つけ麺・油そば等を主力とする店。中華料理店・食堂・居酒屋は除く。未掲載店は含まない）で数え直しました。</p>
+  <div class="hero-meta">
+    <span class="chip">半径1km圏で統一</span><span class="chip">人口＝2020年国勢調査ベース加工値</span><span class="chip">店舗数＝確定＋境界保留の2本立て</span><span class="chip">店舗名は自家製麺キリンジのみ記載</span>
+  </div>
+  <nav class="toc" aria-label="目次">
+    <a href="#matome">まとめ表</a><a href="#map">位置関係</a><a href="#graph">グラフ</a><a href="#genre">ジャンル別</a><a href="#area">エリア別</a><a href="#chika">地価（参考）</a><a href="#video">動画台本</a><a href="#sources">出典</a>
+  </nav>
+</header>
+
+<section class="verdict">
+  <div class="k">再集計で見えたこと</div>
+  <h2>密度は中心部2エリアが北四番丁の約2倍。一番薄いのは北仙台です</h2>
+  <p>人口1万人あたりの専門店数は、勾当台公園 <strong>12.37店</strong>、仙台駅 <strong>11.76店</strong> に対し、北四番丁（自家製麺キリンジのある圏）は <strong>6.20店</strong>。逆に北仙台は人口36,399人に対して確定 <strong>3店（0.82店）</strong> と6エリアで最も薄く、長町は確定6店（1.78店）ですが、店が1kmラインのすぐ外に寄っているため保留の扱いで結論が動きます。ただし中心部2エリアは圏内で働く人が常住人口の3.8〜4.1倍おり、常住人口だけを分母にした密度は昼間・来街需要を過小評価します。</p>
+</section>
+
+<div class="stats3">
+  <div class="stat"><b>12.37店</b><span>勾当台公園駅・半径1km圏の人口1万人あたり専門店数（確定42店÷33,963人）。6エリア最高。</span></div>
+  <div class="stat"><b>0.82店</b><span>北仙台駅・半径1km圏の同数値（確定3店÷36,399人）。人口は仙台駅・勾当台公園より多いのに店は1/10以下。</span></div>
+  <div class="stat"><b>6.20店</b><span>北四番丁駅・半径1km圏の基準値（26店÷41,933人）。既集計のため境界保留の区分はありません。</span></div>
+</div>
+
+<div class="warn">
+<strong>先に読んでください（方法上の限界）。</strong>VOICE SENDAIの記事は「半径1km」ではなく町丁・エリア単位で編まれています。本集計は、各記事に載る店舗住所（町丁・番地）と駅座標から直線距離を概算して圏内／圏外を判定した再集計であり、GISによる厳密な距離測定ではありません。町丁が1kmラインをまたぐ店舗は一括して「境界保留」とし、確定数には入れていません。そのため店舗数は「確定」と「保留」の2本立てで読んでください。また記事の調査時点がエリアで異なります（中心部＝2026年8月、仙台駅東口・新寺・五橋＝9月、長町＝10月、泉中央＝10月）。北四番丁基準値（8月調査ベース）と完全には時点が揃いません。
+</div>
+
+<h2 class="sec" id="matome">6エリアまとめ表<small>すべて駅中心・半径1km圏。人口・世帯数は2020年国勢調査ベースの加工値（business-lifespan.vercel.app 各駅ページ、compete-checker.vercel.app でも同値を確認）</small></h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>エリア（半径1km）</th><th class="num">人口（2020）</th><th class="num">世帯数</th><th class="num">専門店・確定</th><th class="num">境界保留</th><th class="num">1万人あたり（確定）</th><th class="num">保留込み</th></tr></thead>
+<tbody>
+<tr class="hl"><td data-l="エリア"><strong>北四番丁</strong>（基準値・既集計）</td><td data-l="人口" class="num">41,933</td><td data-l="世帯数" class="num">25,431</td><td data-l="確定" class="num">26</td><td data-l="保留" class="num">―</td><td data-l="1万人あたり" class="num">6.20</td><td data-l="保留込み" class="num">―</td></tr>
+<tr><td data-l="エリア"><strong>仙台駅</strong></td><td data-l="人口" class="num">34,871</td><td data-l="世帯数" class="num">22,198</td><td data-l="確定" class="num">41</td><td data-l="保留" class="num">11</td><td data-l="1万人あたり" class="num">11.76</td><td data-l="保留込み" class="num">14.91</td></tr>
+<tr><td data-l="エリア"><strong>勾当台公園駅</strong>（国分町方面を含む）</td><td data-l="人口" class="num">33,963</td><td data-l="世帯数" class="num">22,217</td><td data-l="確定" class="num">42</td><td data-l="保留" class="num">6</td><td data-l="1万人あたり" class="num">12.37</td><td data-l="保留込み" class="num">14.13</td></tr>
+<tr><td data-l="エリア"><strong>長町駅</strong></td><td data-l="人口" class="num">33,712（JR集計）</td><td data-l="世帯数" class="num">16,511</td><td data-l="確定" class="num">6</td><td data-l="保留" class="num">5</td><td data-l="1万人あたり" class="num">1.78</td><td data-l="保留込み" class="num">3.26</td></tr>
+<tr><td data-l="エリア"><strong>泉中央駅</strong></td><td data-l="人口" class="num">18,695</td><td data-l="世帯数" class="num">10,330</td><td data-l="確定" class="num">7</td><td data-l="保留" class="num">1</td><td data-l="1万人あたり" class="num">3.74</td><td data-l="保留込み" class="num">4.28</td></tr>
+<tr><td data-l="エリア"><strong>北仙台駅</strong></td><td data-l="人口" class="num">36,399</td><td data-l="世帯数" class="num">20,654</td><td data-l="確定" class="num">3</td><td data-l="保留" class="num">4</td><td data-l="1万人あたり" class="num">0.82</td><td data-l="保留込み" class="num">1.92</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">1万人あたり＝店舗数÷人口×10,000（小数第2位まで表示、四捨五入）。長町の人口はJR長町駅中心の集計です。同サイトには地下鉄長町駅を中心とする別集計33,317人もあります（JR駅と地下鉄駅で中心が約150mずれるため）。差は395人（1.2%）です。北四番丁は既集計に保留区分がないため、保留込みの比較はできません。</p>
+<p class="note">手法差の注意（仙台駅のみ他手法の値が取れました）：同じ「2020年国勢調査・半径1km」でも、町丁目面積按分（freetance）では36,939人・23,165世帯、500mメッシュ中心が円内かで集計（大橋商事）では42,229人（人口のみ）と、主値34,871人から+6%〜+21%ずれます。6エリアの横比較は主値系列で統一しているので相対順位には使えますが、絶対値は手法依存として読んでください。</p>
+<p class="note">800m圏の参考値（別手法）：eki-shinsui.com（令和2年国勢調査「小地域集計」を加工、駅から800m以内）では、勾当台公園 23,152人・15,387世帯、泉中央 10,537人・6,353世帯、北仙台 19,849人・10,888世帯。主値（メッシュ系加工）とは集計単位が違うため単純比較はできません。仙台駅・長町駅の800m値は同サイトで取得できませんでした。</p>
+
+<h2 class="sec" id="map">6エリアの位置関係<small>各駅の座標（出典はエリア別詳細に記載）から描いた模式図です。実地図ではありません</small></h2>
+<figure class="mapfig">
+<svg viewBox="0 0 720 430" width="100%" role="img" aria-label="6駅の相対位置を示す模式図" style="display:block">
+<circle cx="470" cy="60" r="34" fill="none" stroke="#c1272d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="470" y="52" font-size="14" font-weight="800" fill="currentColor" text-anchor="middle">北仙台</text>
+<text x="470" y="70" font-size="12" fill="currentColor" text-anchor="middle">0.82店/万人</text>
+<circle cx="415" cy="140" r="34" fill="none" stroke="#14665a" stroke-width="2"/>
+<text x="415" y="132" font-size="14" font-weight="800" fill="currentColor" text-anchor="middle">北四番丁</text>
+<text x="415" y="150" font-size="12" fill="currentColor" text-anchor="middle">6.20店/万人</text>
+<circle cx="400" cy="215" r="34" fill="none" stroke="#c1272d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="400" y="207" font-size="13" font-weight="800" fill="currentColor" text-anchor="middle">勾当台公園</text>
+<text x="400" y="225" font-size="12" fill="currentColor" text-anchor="middle">12.37店/万人</text>
+<circle cx="520" cy="270" r="34" fill="none" stroke="#c1272d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="520" y="262" font-size="14" font-weight="800" fill="currentColor" text-anchor="middle">仙台駅</text>
+<text x="520" y="280" font-size="12" fill="currentColor" text-anchor="middle">11.76店/万人</text>
+<circle cx="500" cy="395" r="30" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="500" y="390" font-size="14" font-weight="800" fill="currentColor" text-anchor="middle">長町</text>
+<text x="500" y="408" font-size="12" fill="currentColor" text-anchor="middle">1.78店/万人</text>
+<circle cx="480" cy="18" r="0" fill="none"/>
+<text x="30" y="40" font-size="14" font-weight="800" fill="currentColor">泉中央は北へ約7km（この図の外）</text>
+<text x="30" y="62" font-size="13" fill="currentColor">泉中央 3.74店/万人 ・ 人口18,695人（6エリア最小）</text>
+<text x="30" y="400" font-size="12" fill="#888">北四番丁圏（南）と北仙台圏は大きく重なります。勾当台公園圏とは重なりません。</text>
+<text x="30" y="420" font-size="12" fill="#888">円は半径1km圏の重なり方の目安で、縮尺は概略です。</text>
+</svg>
+<figcaption>中心部の4圏（北仙台・北四番丁・勾当台公園・仙台駅）は南北に連なり、北四番丁と北仙台、勾当台公園と仙台駅はそれぞれ圏が重なります。長町は南へ約3.5km、泉中央は北へ約7km離れています。各圏の届く範囲の目安はエリア別詳細に町丁名で記載しています。</figcaption>
+</figure>
+
+<h2 class="sec" id="graph">グラフで見る差<small>店舗数÷人口×10,000。バーは実数比</small></h2>
+<div class="chart">
+<h3>人口1万人あたりの専門店数（確定ベース）</h3>
+<p>勾当台公園と仙台駅が北四番丁の約2倍。北仙台は1を切ります。保留を入れると仙台駅14.91、勾当台公園14.13、長町3.26、泉中央4.28、北仙台1.92になります。</p>
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="人口1万人あたり店舗数バーグラフ" style="display:block">
+<text x="0" y="18" font-size="13" font-weight="700" fill="currentColor">勾当台公園（42店）</text><rect x="0" y="24" width="660" height="22" rx="4" fill="#c1272d"/><text x="0" y="62" font-size="13" font-weight="800" fill="currentColor">12.37店</text>
+<text x="0" y="88" font-size="13" font-weight="700" fill="currentColor">仙台駅（41店）</text><rect x="0" y="94" width="628" height="22" rx="4" fill="#c1272d" opacity=".8"/><text x="636" y="110" font-size="13" font-weight="800" fill="currentColor">11.76</text>
+<text x="0" y="138" font-size="13" font-weight="700" fill="currentColor">北四番丁（26店・基準値）</text><rect x="0" y="144" width="331" height="22" rx="4" fill="#14665a"/><text x="339" y="160" font-size="13" font-weight="800" fill="currentColor">6.20</text>
+<text x="0" y="188" font-size="13" font-weight="700" fill="currentColor">泉中央（7店）</text><rect x="0" y="194" width="200" height="22" rx="4" fill="#1a1a18" opacity=".75"/><text x="208" y="210" font-size="13" font-weight="800" fill="currentColor">3.74</text>
+<text x="0" y="238" font-size="13" font-weight="700" fill="currentColor">長町（6店）</text><rect x="0" y="244" width="95" height="22" rx="4" fill="#1a1a18" opacity=".6"/><text x="103" y="260" font-size="13" font-weight="800" fill="currentColor">1.78</text>
+<text x="0" y="288" font-size="13" font-weight="700" fill="currentColor">北仙台（3店）</text><rect x="0" y="294" width="44" height="22" rx="4" fill="#1a1a18" opacity=".5"/><text x="52" y="310" font-size="13" font-weight="800" fill="currentColor">0.82</text>
+</svg>
+</div>
+
+<div class="chart">
+<h3>半径1km圏の人口（2020年国勢調査ベース加工値）</h3>
+<p>人口の絶対数では北四番丁が最大で、北仙台・仙台駅・勾当台公園・長町が3.3〜3.6万人台に並びます。泉中央だけが18,695人と小さく、1店の増減で0.53店/万人動きます。</p>
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="人口バーグラフ" style="display:block">
+<text x="0" y="18" font-size="13" font-weight="700" fill="currentColor">北四番丁</text><rect x="0" y="24" width="660" height="22" rx="4" fill="#14665a"/><text x="0" y="62" font-size="13" font-weight="800" fill="currentColor">41,933人 ・ 25,431世帯</text>
+<text x="0" y="88" font-size="13" font-weight="700" fill="currentColor">北仙台</text><rect x="0" y="94" width="573" height="22" rx="4" fill="#1a1a18" opacity=".8"/><text x="581" y="110" font-size="13" font-weight="800" fill="currentColor">36,399人</text>
+<text x="0" y="138" font-size="13" font-weight="700" fill="currentColor">仙台駅</text><rect x="0" y="144" width="549" height="22" rx="4" fill="#1a1a18" opacity=".7"/><text x="557" y="160" font-size="13" font-weight="800" fill="currentColor">34,871人</text>
+<text x="0" y="188" font-size="13" font-weight="700" fill="currentColor">勾当台公園</text><rect x="0" y="194" width="534" height="22" rx="4" fill="#1a1a18" opacity=".6"/><text x="542" y="210" font-size="13" font-weight="800" fill="currentColor">33,963人</text>
+<text x="0" y="238" font-size="13" font-weight="700" fill="currentColor">長町（JR集計）</text><rect x="0" y="244" width="530" height="22" rx="4" fill="#1a1a18" opacity=".55"/><text x="538" y="260" font-size="13" font-weight="800" fill="currentColor">33,712人</text>
+<text x="0" y="288" font-size="13" font-weight="700" fill="currentColor">泉中央</text><rect x="0" y="294" width="294" height="22" rx="4" fill="#1a1a18" opacity=".45"/><text x="302" y="310" font-size="13" font-weight="800" fill="currentColor">18,695人</text>
+</svg>
+</div>
+<p class="note">圏内で働く人（2021年6月1日、経済センサス系。同サイトの注記による）：仙台駅142,346人、勾当台公園130,205人、泉中央15,835人、長町15,481人、北仙台14,198人。仙台駅は常住人口の約4.1倍、勾当台公園は約3.8倍が圏内で働いています。中心部の密度（1万人あたり）を読むときは、この昼間・来街需要が分母に入っていない点に注意してください。</p>
+
+<h2 class="sec" id="genre">ジャンル別に見る — 何が余って、何が足りないか<small>主力ジャンル1分類・確定数ベース。0は「VOICE掲載・専門店基準では確認できなかった」という意味で、実在しないことの証明ではありません</small></h2>
+<div class="tablewrap genre-scroll">
+<table>
+<thead><tr><th>ジャンル</th><th class="num">北四番丁(26)</th><th class="num">仙台(41)</th><th class="num">勾当台(42)</th><th class="num">長町(6)</th><th class="num">泉中央(7)</th><th class="num">北仙台(3)</th></tr></thead>
+<tbody>
+<tr><td>醤油・塩系／中華そば系</td><td class="num">11</td><td class="num">9</td><td class="num">16</td><td class="num">3</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>味噌</td><td class="num">4</td><td class="num">6</td><td class="num">4</td><td class="num">1</td><td class="zero">0</td><td class="num">1</td></tr>
+<tr><td>豚骨</td><td class="num">1</td><td class="num">6</td><td class="num">1</td><td class="num">1</td><td class="zero">0</td><td class="num">1</td></tr>
+<tr><td>豚骨醤油</td><td class="num">1</td><td class="num">3</td><td class="num">2</td><td class="zero">0</td><td class="num">1</td><td class="zero">0</td></tr>
+<tr><td>家系</td><td class="num">1</td><td class="num">3</td><td class="num">4</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>鶏白湯</td><td class="num">1</td><td class="zero">0</td><td class="num">3</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>二郎系・ボリューム系</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>煮干し系</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>つけ麺</td><td class="num">1</td><td class="num">6</td><td class="num">2</td><td class="zero">0</td><td class="num">1</td><td class="zero">0</td></tr>
+<tr><td>汁なし・油そば</td><td class="num">1</td><td class="num">2</td><td class="num">6</td><td class="zero">0</td><td class="num">1</td><td class="zero">0</td></tr>
+<tr><td>担々麺</td><td class="num">1</td><td class="zero">0</td><td class="num">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+<tr><td>その他</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="zero">0</td></tr>
+<tr><td>分類不能</td><td class="num">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid2">
+<div class="box"><h3>余っている（数字の根拠あり）</h3><ul>
+<li><strong>勾当台公園の醤油・塩系／中華そば系 16店</strong>：圏内42店の38%。1万人あたり4.71店で、北四番丁の同ジャンル2.62店/万人の1.8倍。</li>
+<li><strong>勾当台公園の汁なし・油そば 6店</strong>、家系4店も厚い。</li>
+<li><strong>仙台駅のつけ麺6店・味噌6店・豚骨6店</strong>：主力どころがそろって厚く、中心部2エリアでは定番ジャンル同士の正面競合になります。</li>
+</ul></div>
+<div class="box"><h3>足りない（数字の根拠あり）</h3><ul>
+<li><strong>鶏白湯</strong>：北四番丁1店・勾当台公園3店に対し、仙台駅・長町・泉中央・北仙台は0店。</li>
+<li><strong>担々麺</strong>：勾当台公園1店・北四番丁1店のみで、他4エリアは0店。</li>
+<li><strong>煮干し系</strong>：中心部3エリアに各1店あるが、長町・泉中央・北仙台は0店。</li>
+<li><strong>二郎系</strong>：長町・泉中央・北仙台で確定0店（長町は保留に二郎系1店あり）。</li>
+</ul></div>
+</div>
+<p class="note">標本の限界：長町（n=6）、泉中央（n=7）、北仙台（n=3）は1店の開閉でジャンル構成比が14〜33ポイント動きます。上表の「0」は「VOICE掲載・専門店基準では確認できなかった」という意味で、実在しないことの証明ではありません（未掲載店は定義上除外しているため）。</p>
+
+<h2 class="sec" id="area">エリア別 詳細<small>圏の届く範囲・数え方・時点の注意まで</small></h2>
+<div class="areas">
+<article class="area"><div class="no">基</div><h3>北四番丁（基準値）</h3><div class="tag">自家製麺キリンジのある圏 ／ 既集計</div>
+<dl>
+<dt>人口・世帯</dt><dd>41,933人・25,431世帯（2020年国勢調査ベース加工値）。6エリアで人口最大。人口・世帯の主値サイトと compete-checker の両方で41,933人と一致。</dd>
+<dt>店舗数</dt><dd>専門店26店（2026年8月調査ベース、VOICE SENDAI掲載・専門店基準）。1万人あたり6.20店。既集計のため境界保留の内訳はありません。</dd>
+<dt>ジャンルの内訳</dt><dd>醤油・塩系／中華そば系11店が全体の42%を占め、味噌4店。つけ麺・汁なし等の専門業態、鶏白湯・煮干し系・二郎系・担々麺は各1店。</dd>
+<dt>読み方</dt><dd>中心部2エリア（仙台駅・勾当台公園）の半分程度の密度で、人口の絶対数は最大。比較の物差しとして全エリアの基準にしています。</dd>
+</dl></article>
+
+<article class="area"><div class="no">01</div><h3>仙台駅</h3><div class="tag">確定41店＋保留11店 ／ 11.76店/万人</div>
+<dl>
+<dt>中心座標</dt><dd>JR仙台駅 38.26028, 140.88222（Wikipedia「仙台駅」）。地下鉄仙台駅は約220m西で、主値サイトの中心は複数駅の平均系とみられ、判定はJR座標を中心に概算しました。</dd>
+<dt>圏の届く範囲の目安</dt><dd>西は一番町1丁目・中央4丁目・南町通付近、北は本町1丁目・花京院付近、東は榴岡4丁目・二十人町手前、南は新寺2丁目・五橋（清水小路）付近までがおおむね1kmライン。一番町2丁目以西・荒町・連坊・本町2丁目の北半は圏外。</dd>
+<dt>人口・世帯</dt><dd>34,871人・22,198世帯。圏内で働く人は142,346人（2021年6月1日、経済センサス系）で常住人口の約4.1倍。</dd>
+<dt>数え方</dt><dd>西口記事（2026-08-19時点、24店）は全店が中央1〜4丁目で圏内と判定。東口記事（2026-09-08時点、19店）のうち榴岡1〜2丁目・名掛丁・元寺小路の13店と榴岡4丁目の駅寄り2店を確定。新寺記事（2026-09-18、3店）のうち新寺1丁目の1店、本町記事の広瀬通沿い1店を確定。西口記事は「主な店舗を掲載」「全店舗網羅ではない」と明記しており、未掲載店は定義上含みません。</dd>
+<dt>保留11店の内訳</dt><dd>駅ビル内の味噌1店（西口記事の本文・味別一覧に登場するが一覧表・店舗別セクションに無いため保留）、榴岡4丁目の遠い3店、二十人町1店、新寺2店、一番町1丁目の3店、五橋1店。</dd>
+<dt>ジャンル</dt><dd>醤油系9、味噌6、豚骨6、つけ麺6と主力どころが厚い。<strong>鶏白湯0・担々麺0</strong>（保留にも鶏白湯はなく、担々麺は保留に1店のみ）。北四番丁（鶏白湯1・担々麺1）と比べてもこの2ジャンルは駅圏では空白です。</dd>
+</dl></article>
+
+<article class="area"><div class="no">02</div><h3>勾当台公園駅</h3><div class="tag">確定42店＋保留6店 ／ 12.37店/万人（6エリア最高）</div>
+<dl>
+<dt>中心座標</dt><dd>38.266557, 140.871267（MapFan「勾当台公園駅（南北線）」、検索結果で確認）。NAVITIME掲載は38.26689, 140.871154でほぼ一致。</dd>
+<dt>圏の届く範囲</dt><dd>南は一番町2丁目・中央2丁目の北半、東は本町2丁目・錦町1丁目、西は一番町4丁目・大町手前、北は上杉1丁目南部まで。国分町1〜3丁目は全域が圏内。</dd>
+<dt>人口・世帯</dt><dd>33,963人・22,217世帯。圏内で働く人は130,205人で常住人口の約3.8倍。</dd>
+<dt>数え方</dt><dd>国分町・定禅寺通記事（2026-08-24時点、18店、全店が国分町1〜3丁目で圏内）＋一番町記事（2026年8月、21店）のうち一番町2〜4丁目の18店（1丁目の3店は約1.1kmで圏外）＋本町・広瀬通記事（2026-08-25、7店）のうち町中華要素の強い1店を除く6店（本町1〜2丁目・錦町1丁目、いずれも駅から概算0.4〜0.8km）。</dd>
+<dt>保留6店の内訳</dt><dd>町中華要素が強く専門店基準がグレーの1店（同記事は掲載対象としている）、上杉1丁目の2店（概算0.85〜0.95km）、中央2丁目の3店（仙台駅側の記事に掲載、概算0.9〜1.0km）。</dd>
+<dt>時点の注意</dt><dd>国分町記事の担々麺1店は2026-09-15閉店予定と同記事が明記しています。主集計は記事調査時点（8月）ベースで含めましたが、2026-12-29時点では確定数は41店になっている可能性が高いです。</dd>
+<dt>ジャンル</dt><dd>醤油系16（全体の38%）と汁なし6・家系4が多い。<strong>豚骨は純粋系1店のみ</strong>（豚骨醤油・家系と分けた場合）。二郎系・煮干し系・担々麺も各1店のみ。北四番丁と比べ味噌は同数（4店）ですが、人口が少ない分密度は高いです。</dd>
+</dl></article>
+
+<article class="area"><div class="no">03</div><h3>長町駅</h3><div class="tag">確定6店＋保留5店 ／ 1.78店/万人（保留込み3.26）</div>
+<dl>
+<dt>中心座標</dt><dd>地下鉄長町駅 38.228306, 140.884861／JR長町駅 38.227028, 140.885500（Wikipedia「長町駅」）。両駅は約150m離れており、本集計は両駅の中間付近を中心として概算しました。</dd>
+<dt>圏の届く範囲</dt><dd>北は長町1丁目・広瀬橋南詰、東は八本松1丁目西部、南は長町7丁目・ザ・モール仙台長町／ララガーデン長町付近、西は長町5丁目・あすと長町。主要な店の集積（長町南の商業施設、八本松、長町一丁目）がちょうど1kmライン前後に並ぶのがこのエリアの特徴です。</dd>
+<dt>人口・世帯</dt><dd>33,712人・16,511世帯（JR集計）。世帯あたり人口が2.04人と6エリアで最も家族世帯寄りで、常住の絶対数は北四番丁に次ぐ規模があるのに店が薄い構造です。圏内で働く人は15,481人。</dd>
+<dt>数え方</dt><dd>長町駅・長町一丁目・八本松記事（2026-10-06時点、8店）のうち長町3丁目の3店（いずれも地下鉄長町駅徒歩約1分）、長町5丁目の2店、長町7丁目の1店（徒歩約5分）を確定。太白区大全（2026-10-05、60店）も同じ8店区分で一致。長崎ちゃんぽん専門の1店はラーメン主力ではないため定義により除外しました（太白区大全は対象に含めている点に注意）。</dd>
+<dt>保留5店の内訳</dt><dd>長町1丁目1店（長町一丁目駅徒歩1分だが長町駅からは概算1.0km）、八本松の二郎系1店（徒歩約14分、概算1.0km超の可能性）、長町南の商業施設3店（うち1店はマーボー焼そば主力で専門店基準グレー）。</dd>
+<dt>時点の注意</dt><dd>確定6店のうち豚骨1店は2026-10-31閉店告知（同記事・太白区大全）。主集計は調査時点ベースで含めましたが、12月時点では確定5店の可能性が高いです。</dd>
+<dt>ジャンル</dt><dd>n=6のため「多い」は醤油系3店（半数）と言うに留まります。<strong>無いジャンルが最も多いエリア</strong>で、家系・鶏白湯・つけ麺・汁なし・二郎系・煮干し・担々麺がすべて確定0（保留では二郎系と味噌系が各1店補えるのみ）。出店余地の数字上の根拠は最も強いですが、保留の扱いと長町南集積との競合距離を現地で要確認です。</dd>
+</dl></article>
+
+<article class="area"><div class="no">04</div><h3>泉中央駅</h3><div class="tag">確定7店＋保留1店 ／ 3.74店/万人</div>
+<dl>
+<dt>中心座標</dt><dd>駅そのものの座標は今回の検索では直接取得できず、警察庁の交差点資料にある「泉中央駅前交差点」38.322393, 140.880509（仙台市泉区泉中央一丁目13番4号先）を駅位置の代理として使いました（駅前ロータリー付近、誤差は100m以内とみられますが未検証）。</dd>
+<dt>圏の届く範囲</dt><dd>泉中央1〜4丁目と泉中央南の北半、七北田・市名坂の入口付近まで。八乙女駅は南へ約1.3kmで圏外です。</dd>
+<dt>人口・世帯</dt><dd>18,695人・10,330世帯と6エリア最小。圏内で働く人は15,835人。1店の増減で0.53店/万人動きます。</dd>
+<dt>数え方</dt><dd>泉中央記事（2026-10-28時点、8店）のうち泉中央1〜4丁目の7店を確定（いずれも駅から概算0.7km以内）。泉区大全も「泉中央・泉中央南8店」で一致。保留1店は泉中央南の1店（泉中央駅から徒歩約13分と同記事が明記、概算1.0km超の可能性）。</dd>
+<dt>時点の不整合（重要）</dt><dd>確定7店には2026-10-07開店の汁なし・油そば1店が含まれます。北四番丁基準値の8月時点に厳密に揃えると泉中央は6店（3.21店/万人）になります。本表は「VOICEの最新エリア記事ベース」を優先し、その旨を明記します。</dd>
+<dt>ジャンル</dt><dd>「その他」2店（テールラーメン、ウーシャン麺）という個性派比率の高さが特徴で、定番系は薄い構成です。<strong>味噌の単独主力店0・煮干し0・二郎系0・家系0</strong>（味噌は2店がメニュー内に含みます）。ただしn=7のため、1店の出店で構成が大きく変わる水準です。</dd>
+</dl></article>
+
+<article class="area"><div class="no">05</div><h3>北仙台駅</h3><div class="tag">確定3店＋保留4店 ／ 0.82店/万人（6エリア最低）</div>
+<dl>
+<dt>中心座標</dt><dd>地下鉄北仙台駅 38.282278, 140.868528／JR北仙台駅 38.281694, 140.869194（Wikipedia「北仙台」）。両駅は約100m。</dd>
+<dt>圏の届く範囲</dt><dd>北は台原1丁目・堤町3丁目付近、東は宮町3丁目・小松島の入口付近、西は荒巻神明町・葉山町、南は上杉2丁目・堤通雨宮町まで。北四番丁圏（南）と大きく重なり、勾当台公園圏とは重なりません。</dd>
+<dt>人口・世帯</dt><dd>36,399人・20,654世帯。人口は仙台駅・勾当台公園より多いのに店は1/10以下という対比がこのエリアの核心です。圏内で働く人は14,198人。</dd>
+<dt>数え方</dt><dd>北仙台・宮町・東照宮・台原・旭ヶ丘記事（2026年8月時点、8店）のうち北仙台駅・昭和町・通町の3店（徒歩1〜5分）を確定。同記事の残り5店（宮町・中江・小松島・旭ケ丘）は概算1.2km以上で圏外と判定しました（うち宮町3丁目の1店のみ保留に近接するため保留に含めています）。</dd>
+<dt>保留4店の内訳</dt><dd>北四番丁側の記事から南側の3店（上杉2丁目・概算0.95km、堤通雨宮町・概算0.85km、堤通雨宮町の商業施設内・概算0.95km）と、宮町3丁目の1店（概算1.0km）。保留込み7店では味噌2・醤油2・豚骨2・家系1となります。</dd>
+<dt>ジャンル</dt><dd>n=3では「多いジャンル」は言えません（醤油系・味噌・豚骨が各1店）。言えるのは<strong>絶対数の薄さ</strong>のみで、つけ麺・汁なし・担々麺・二郎系・鶏白湯・家系（確定ベース）はすべて0、保留を入れてもつけ麺・汁なし・担々麺・二郎系・鶏白湯は0のままです。北四番丁圏と重なる南側（上杉・堤通雨宮町）に店が寄っており、駅北側（台原・堤町方向）はVOICE掲載の専門店が確認できませんでした。</dd>
+</dl></article>
+</div>
+
+<h2 class="sec" id="chika">地価（参考）<small>出典・基準日がサイトごとに異なるため横比較は目安です。取得できた範囲のみ</small></h2>
+<div class="tablewrap">
+<table class="resp">
+<thead><tr><th>エリア</th><th>地価</th><th>条件</th></tr></thead>
+<tbody>
+<tr><td data-l="エリア"><strong>仙台駅</strong></td><td data-l="地価" class="num">1,581,607円/㎡</td><td data-l="条件">半径1km内の商業地平均（2026年・28地点平均、地価公示＝なければ県地価調査）。出典：freetance</td></tr>
+<tr><td data-l="エリア"><strong>勾当台公園</strong></td><td data-l="地価" class="num">商業地平均 134.5万円/㎡</td><td data-l="条件">31地点。住宅地平均は約53.5万円/㎡（1地点）。いずれも2026-01-01地価公示。出典：eki-shinsui</td></tr>
+<tr><td data-l="エリア"><strong>泉中央</strong></td><td data-l="地価" class="num">商業地 45.4万円/㎡</td><td data-l="条件">1地点。住宅地平均は約26.6万円/㎡（4地点）。いずれも2026-01-01地価公示。出典：eki-shinsui</td></tr>
+<tr><td data-l="エリア"><strong>北仙台</strong></td><td data-l="地価" class="num">商業地平均 60.2万円/㎡</td><td data-l="条件">5地点。年次は同サイトの地価公示2026-01-01ベース。住宅地平均は全文を確認できなかったため不採用。出典：eki-shinsui</td></tr>
+<tr><td data-l="エリア"><strong>長町</strong></td><td data-l="地価" class="num">商業地 345,000円/㎡</td><td data-l="条件">都道府県地価調査 太白5-2（長町・地下鉄長町駅240m、基準日2026-07-01）。住宅地は地価公示 仙台太白-2（地下鉄長町駅410m）269,000円/㎡（2026-01-01）。出典：CRESTIA</td></tr>
+<tr><td data-l="エリア"><strong>北四番丁</strong></td><td data-l="地価" class="num">取得なし</td><td data-l="条件">今回の調査では無理のない範囲で取得できなかったため、掲載しません。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="sec" id="video">動画台本 — 縦60秒・数字検証の型<small>この資料をそのまま動画化するための構成。数字はすべて出典付きで画面に出す想定</small></h2>
+<div class="story">
+<div class="cut"><div class="time">0–8秒 ・ カット1</div><p><b>冒頭の数字で止める。</b>「仙台の6つの駅、半径1kmで数え直しました。」テロップ特大。出典小字：2020年国勢調査ベース加工値／VOICE SENDAI掲載・専門店基準。</p></div>
+<div class="cut"><div class="time">8–18秒 ・ カット2</div><p><b>一番薄い場所。</b>「北仙台は人口36,399人で、ラーメン専門店は確定3店。1万人あたり0.82店です。」</p></div>
+<div class="cut"><div class="time">18–28秒 ・ カット3</div><p><b>一番濃い場所。</b>「勾当台公園は42店で12.37店。北四番丁の6.20店の、約2倍です。」</p></div>
+<div class="cut"><div class="time">28–40秒 ・ カット4</div><p><b>ジャンルの空白。</b>「鶏白湯は、仙台駅・長町・泉中央・北仙台で0店。担々麺があるのは、勾当台公園と北四番丁だけです。」</p></div>
+<div class="cut"><div class="time">40–52秒 ・ カット5</div><p><b>注意を正直に。</b>「ただし店舗数は掲載ベースの再集計で、境界の店は保留として分けています。長町は保留を入れると1.78店が3.26店に動きます。」</p></div>
+<div class="cut"><div class="time">52–60秒 ・ カット6</div><p><b>事実で閉じる。</b>「同じ物差しで並べると、場所ごとに余っているものと足りないものが見えました。」出典画面で終了。</p></div>
+</div>
+<p class="note">動画本体はこの台本で別途制作します。このページは台本と数字の出典を固定した資料版です。</p>
+
+<h2 class="sec">確認できなかったこと<small>分からないことは、分からないと書く</small></h2>
+<div class="warn">
+<ul style="margin:0;padding-left:20px">
+<li><strong>仙台駅・長町駅の800m圏人口：</strong>eki-shinsui.comの該当駅ページを検索で特定できず、未取得。主値サイトは1km圏のみで800m値はありません。</li>
+<li><strong>店舗距離の厳密判定：</strong>本集計の圏内／保留判定は町丁・番地と駅座標からの概算であり、GIS実測ではありません。特に仙台駅の榴岡4丁目・新寺・一番町1丁目、長町の長町南施設群・八本松、北仙台の上杉2丁目・堤通雨宮町は、実測すると確定と保留が入れ替わり得ます。</li>
+<li><strong>泉中央駅そのものの座標：</strong>駅前交差点の座標で代替しています。人口主値サイトが使う駅中心とは一致しない可能性があります。</li>
+<li><strong>長町（地下鉄中心集計）の世帯数：</strong>検索結果に世帯数の記載がなく未取得（JR集計16,511世帯のみ使用）。</li>
+<li><strong>仙台駅の他手法との整合：</strong>freetance（36,939人）・大橋商事（42,229人）と主値（34,871人）の差の内訳（中心座標の違いか按分方法か）は、各サイトの説明範囲では切り分けられませんでした。横比較は主値系列で統一してあります。</li>
+<li><strong>2026年12月時点の店舗数：</strong>VOICE記事の最新調査時点はエリアにより8〜10月です。閉店予定・閉店告知の2店のほか、12月開店予定店まで含めた12月末時点の再集計はしていません。主集計は「各エリア記事の調査時点ベース」で統一しました。</li>
+<li><strong>北四番丁基準値の保留区分：</strong>既集計に境界保留の内訳がないため、6エリアで保留込みの比較はできません（北四番丁は確定26店のみで比較）。</li>
+</ul>
+</div>
+
+<div class="grid2">
+<div class="box"><h3>人口・世帯の出典について</h3><ul>
+<li>主値は business-lifespan.vercel.app（各駅ページ）の「この圏内の規模」で、同一駅について compete-checker.vercel.app も同値を掲載しており相互確認できます（北四番丁でも両サイトが41,933人で一致）。</li>
+<li>同サイトの注記：常住人口は2020年10月1日（2020年国勢調査）、世帯数も同ベース、圏内で働く人は2021年6月1日（経済センサス系）。同サイトは「公的メッシュ統計から言えるのはそこまで」と明記する加工値サイトです。</li>
+</ul></div>
+<div class="box"><h3>この資料の作り方</h3><ul>
+<li>6エリアすべてを「駅中心・半径1km圏」に統一し、北四番丁の既集計を基準値として横並びにしました</li>
+<li>店舗数はVOICE SENDAIのエリア記事に載る店舗住所と駅座標から直線距離を概算し、確定と境界保留に分けました</li>
+<li>ジャンルは主力1分類で数え、分類に迷った店は寄せた先をエリア別詳細に明記する方針です（仙台駅：複合店は先頭表記の味噌に、濃厚魚介豚骨は豚骨に寄せた／勾当台公園：鶏中華・鶏白湯は鶏白湯に、濃厚しょうゆ系は醤油系に、油そば・つけ麺は汁なしに寄せた）</li>
+<li>店舗名は自家製麺キリンジのみ記載し、他の店舗名は出しません</li>
+</ul></div>
+</div>
+
+<h2 class="sec" id="sources">出典一覧<small>すべて2026年12月29日に確認。リンクは出典ページそのもの</small></h2>
+<h3>人口・世帯（主値、2020年国勢調査ベース加工）</h3>
+<ol class="sources">
+<li>仙台駅: <a href="https://business-lifespan.vercel.app/eki/%E4%BB%99%E5%8F%B0/">https://business-lifespan.vercel.app/eki/%E4%BB%99%E5%8F%B0/</a></li>
+<li>勾当台公園: <a href="https://business-lifespan.vercel.app/eki/%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92/">https://business-lifespan.vercel.app/eki/%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92/</a></li>
+<li>長町: <a href="https://business-lifespan.vercel.app/eki/%E9%95%B7%E7%94%BA/">https://business-lifespan.vercel.app/eki/%E9%95%B7%E7%94%BA/</a></li>
+<li>泉中央: <a href="https://business-lifespan.vercel.app/eki/%E6%B3%89%E4%B8%AD%E5%A4%AE/">https://business-lifespan.vercel.app/eki/%E6%B3%89%E4%B8%AD%E5%A4%AE/</a></li>
+<li>北仙台: <a href="https://business-lifespan.vercel.app/eki/%E5%8C%97%E4%BB%99%E5%8F%B0/">https://business-lifespan.vercel.app/eki/%E5%8C%97%E4%BB%99%E5%8F%B0/</a></li>
+<li>北四番丁（基準値の相互確認）: <a href="https://business-lifespan.vercel.app/eki/%E5%8C%97%E5%9B%9B%E7%95%AA%E4%B8%81/">https://business-lifespan.vercel.app/eki/%E5%8C%97%E5%9B%9B%E7%95%AA%E4%B8%81/</a></li>
+<li>相互確認（同値）compete-checker 勾当台公園: <a href="https://compete-checker.vercel.app/eki/%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92/">https://compete-checker.vercel.app/eki/%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92/</a> ／ 長町: <a href="https://compete-checker.vercel.app/eki/%E9%95%B7%E7%94%BA/">https://compete-checker.vercel.app/eki/%E9%95%B7%E7%94%BA/</a> ／ 泉中央: <a href="https://compete-checker.vercel.app/eki/%E6%B3%89%E4%B8%AD%E5%A4%AE/">https://compete-checker.vercel.app/eki/%E6%B3%89%E4%B8%AD%E5%A4%AE/</a> ／ 北仙台: <a href="https://compete-checker.vercel.app/eki/%E5%8C%97%E4%BB%99%E5%8F%B0/">https://compete-checker.vercel.app/eki/%E5%8C%97%E4%BB%99%E5%8F%B0/</a></li>
+<li>別手法の参考 freetance 仙台駅（町丁目面積按分）: <a href="https://freetance.com/station-data/station/001177">https://freetance.com/station-data/station/001177</a> ／ 大橋商事（500mメッシュ中心法）: <a href="https://oohashi.web.app/shoken-jinko.html">https://oohashi.web.app/shoken-jinko.html</a></li>
+<li>800m圏参考（小地域集計加工）eki-shinsui 勾当台公園: <a href="https://eki-shinsui.com/eki/001169/">https://eki-shinsui.com/eki/001169/</a> ／ 泉中央: <a href="https://eki-shinsui.com/eki/001124/">https://eki-shinsui.com/eki/001124/</a> ／ 北仙台: <a href="https://eki-shinsui.com/eki/001151/">https://eki-shinsui.com/eki/001151/</a></li>
+</ol>
+<h3>店舗（VOICE SENDAI）</h3>
+<ol class="sources">
+<li>仙台駅西口（2026-08-19）: <a href="https://voice-sendai.com/food/10535/">https://voice-sendai.com/food/10535/</a> ／ 仙台駅東口・榴岡（2026-09-08）: <a href="https://voice-sendai.com/food/10789/">https://voice-sendai.com/food/10789/</a> ／ 新寺（2026-09-18）: <a href="https://voice-sendai.com/food/11067/">https://voice-sendai.com/food/11067/</a></li>
+<li>一番町・大町（2026年8月）: <a href="https://voice-sendai.com/food/10554/">https://voice-sendai.com/food/10554/</a> ／ 広瀬通・本町（2026-08-25）: <a href="https://voice-sendai.com/food/10601/">https://voice-sendai.com/food/10601/</a> ／ 五橋・荒町・連坊（保留判定用）: <a href="https://voice-sendai.com/food/11073/">https://voice-sendai.com/food/11073/</a></li>
+<li>国分町・定禅寺通（2026-08-24）: <a href="https://voice-sendai.com/food/10576/">https://voice-sendai.com/food/10576/</a></li>
+<li>長町駅・長町一丁目・八本松（2026-10-06）: <a href="https://voice-sendai.com/food/11308/">https://voice-sendai.com/food/11308/</a> ／ 太白区大全（2026-10-05）: <a href="https://voice-sendai.com/food/11282/">https://voice-sendai.com/food/11282/</a></li>
+<li>泉中央（2026-10-28）: <a href="https://voice-sendai.com/food/11768/">https://voice-sendai.com/food/11768/</a> ／ 泉区大全: <a href="https://voice-sendai.com/food/11763/">https://voice-sendai.com/food/11763/</a></li>
+<li>北仙台・宮町・東照宮・台原・旭ヶ丘（2026年8月）: <a href="https://voice-sendai.com/food/10620/">https://voice-sendai.com/food/10620/</a> ／ 北四番丁・上杉（2026年8月、重複圏の判定用）: <a href="https://voice-sendai.com/food/10613/">https://voice-sendai.com/food/10613/</a></li>
+</ol>
+<h3>座標・地価</h3>
+<ol class="sources">
+<li>仙台駅: <a href="https://ja.wikipedia.org/wiki/%E4%BB%99%E5%8F%B0%E9%A7%85">https://ja.wikipedia.org/wiki/%E4%BB%99%E5%8F%B0%E9%A7%85</a> ／ 長町駅: <a href="https://ja.wikipedia.org/wiki/%E9%95%B7%E7%94%BA%E9%A7%85">https://ja.wikipedia.org/wiki/%E9%95%B7%E7%94%BA%E9%A7%85</a> ／ 北仙台: <a href="https://ja.wikipedia.org/wiki/%E5%8C%97%E4%BB%99%E5%8F%B0">https://ja.wikipedia.org/wiki/%E5%8C%97%E4%BB%99%E5%8F%B0</a></li>
+<li>勾当台公園駅 MapFan（検索結果で確認）: <a href="https://mapfan.com/spots/SCH,J,KST">https://mapfan.com/spots/SCH,J,KST</a> ／ 泉中央駅前交差点 警察庁資料: <a href="https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/utms/pics/04-250501-miyagi-135.pdf">https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/utms/pics/04-250501-miyagi-135.pdf</a></li>
+<li>地価：freetance仙台駅、eki-shinsui各駅（上記URL）、CRESTIA長町: <a href="https://crestia.jp/area/miyagi/sendai-shi-taihaku-ku/nagamachi">https://crestia.jp/area/miyagi/sendai-shi-taihaku-ku/nagamachi</a></li>
+</ol>
+
+<section class="closing" aria-label="締め">
+  <p>ただし、ラーメンのジャンルと個性が多様化、細分化され一括りするには無理がある。そこがラーメンの魅力でもある。</p>
+</section>
+
+<footer>
+確認日：2026年12月29日。人口・世帯数は2020年国勢調査ベースの加工値サイトの値で、公的メッシュ統計の加工値です。店舗数はVOICE SENDAIのエリア記事（調査時点はエリアにより2026年8〜10月）に載る店舗住所と駅座標から直線距離を概算した再集計で、GIS実測ではありません。このページの数字を使うときは、出典と調査年を一緒に引用してください。
+</footer>
+</div>
+</body>
+</html>
