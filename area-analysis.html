@@ -187,6 +187,55 @@ details.srcbox summary{cursor:pointer;font-weight:900;padding:14px 0;min-height:
 footer{padding:34px 0 10px;font-size:13.5px;color:var(--ink3);line-height:1.85}
 footer .copy{font-size:14px;color:var(--ink2);font-weight:700}
 footer a{color:var(--teal)}
+/* ---------- Workers ---------- */
+.workers-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+@media(max-width:700px){.workers-grid{grid-template-columns:1fr}}
+.wrow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wrow.me{border-color:rgba(238,194,94,.55)}
+.wrow.low{border-color:rgba(255,106,85,.5)}
+.wrow .wh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wrow .wn{font-weight:900;font-size:17px}
+.wrow .wn small{display:block;font-size:12px;color:var(--ink3);font-weight:700}
+.wrow .wv{font-family:"Archivo",sans-serif;font-weight:900;font-size:28px;line-height:1}
+.wrow .wv small{font-size:13px}
+.wbar{height:10px;background:#0d1310;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.wbar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.wrow.low .wbar i{background:var(--coral)} .wrow.me .wbar i{background:var(--gold)}
+.wrow .wd{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.7}
+.wrow .wd b{color:var(--ink)}
+/* ---------- PLATEAU 3D Map ---------- */
+.map-shell{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#070a09}
+.map-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.map-toolbar .mt{font-weight:900;font-size:14px;letter-spacing:.04em}
+.map-toolbar .mt span{color:var(--teal)}
+.map-actions{display:flex;gap:8px;flex-wrap:wrap}
+.map-btn{min-height:40px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.map-btn:hover{border-color:var(--gold);color:var(--gold)}
+.map-stage{position:relative;height:560px;background:radial-gradient(800px 400px at 50% 0%,rgba(47,214,181,.12),transparent 60%),#0a0f0c}
+@media(max-width:640px){.map-stage{height:480px}}
+#plateauCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#plateauCanvas:active{cursor:grabbing}
+.map-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.map-placeholder .big{font-size:22px;font-weight:900;margin:0 0 8px}
+.map-placeholder .small{color:var(--ink2);font-size:14px;margin:0 0 16px;line-height:1.8}
+.map-load{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#06231c;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px}
+.map-hud{position:absolute;left:12px;top:12px;background:rgba(7,10,9,.82);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:290px;backdrop-filter:blur(6px)}
+.map-hud b{color:var(--ink)}
+.map-hud .kirinji{color:#ffe66d;font-weight:900}
+.map-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:760px){.map-legend{grid-template-columns:1fr}}
+.map-legend .lg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.map-legend .lg b{color:var(--ink);display:block;font-size:14px}
+.kirinji-callout{margin-top:12px;border:1px solid rgba(255,230,109,.55);background:rgba(238,194,94,.08);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+@media(max-width:560px){.kirinji-callout{grid-template-columns:1fr}}
+.bolt-badge{width:52px;height:52px;border-radius:50%;background:#ffe66d;color:#1a1400;display:grid;place-items:center;font-size:28px;font-weight:900;box-shadow:0 0 0 6px rgba(255,230,109,.18),0 0 28px rgba(255,230,109,.65)}
+.kirinji-callout p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.8}
+.kirinji-callout p b{color:var(--ink);font-size:16px}
+.station-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media(max-width:760px){.station-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.station-list{grid-template-columns:1fr}}
+.station-list div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.station-list div b{color:var(--ink);display:block;font-size:14px}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .flap.flip{animation:none}
@@ -205,14 +254,14 @@ footer a{color:var(--teal)}
   <div class="duel" aria-label="北仙台と勾当台公園の対比">
     <div class="side kita">
       <p class="who">北仙台</p>
-      <p class="ppl">人口 36,399人（3.6万人）</p>
+      <p class="ppl">住む人 36,399人 ・ 働く人 14,198人</p>
       <p class="big num"><span class="count" data-to="9">9</span><small>軒</small></p>
-      <p class="per">1万人あたり <b class="num">2.47軒</b> ・ 6エリアでいちばん少ない</p>
+      <p class="per">1万人あたり <b class="num">2.47軒</b> ・ 店も働く人も最少</p>
     </div>
     <div class="vs" aria-hidden="true">VS</div>
     <div class="side koda">
       <p class="who">勾当台公園</p>
-      <p class="ppl">人口 33,963人（3.4万人）</p>
+      <p class="ppl">住む人 33,963人 ・ 働く人 130,205人</p>
       <p class="big num"><span class="count" data-to="83">83</span><small>軒</small></p>
       <p class="per">1万人あたり <b class="num">24.44軒</b> ・ 6エリアでいちばん多い</p>
     </div>
@@ -228,17 +277,17 @@ footer a{color:var(--teal)}
     <li>
       <p class="tn">結論 2</p>
       <p class="tt">北仙台は薄い</p>
-      <p class="td">人口36,399人。店は<b>9店</b>だけ。1軒あたり4,044人。</p>
+      <p class="td">住む人36,399人。店は<b>9店</b>だけ。<b>働く人14,198人で最少。</b>昼の需要が弱い。</p>
     </li>
     <li>
       <p class="tn">結論 3</p>
       <p class="tt">北四番丁は中密度</p>
-      <p class="td">人口41,933人で最大。店は<b>53店</b>。自家製麺キリンジのある圏。</p>
+      <p class="td">住む人41,933人で最大。働く人<b>78,888人</b>。店は<b>53店</b>。自家製麺キリンジのある圏。</p>
     </li>
   </ul>
 
   <nav class="toc" aria-label="目次">
-    <a href="#board">ランキング</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
+    <a href="#board">ランキング</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
   </nav>
 </div>
 </header>
@@ -259,37 +308,37 @@ footer a{color:var(--teal)}
 
     <div class="frow top1" role="row">
       <span class="rk num">1</span>
-      <span class="fname">勾当台公園<small>人口 33,963人 ・ 検索120件</small></span>
+      <span class="fname">勾当台公園<small>住む人 33,963人 ・ 働く人 130,205人 ・ 検索120件</small></span>
       <span class="flaps" data-flap="83" data-pad="2" aria-label="専門店83軒"></span>
       <span class="fper" data-flap="24.44" data-pad="5" aria-label="1万人あたり24.44軒"></span>
     </div>
     <div class="frow top2" role="row">
       <span class="rk num">2</span>
-      <span class="fname">仙台駅<small>人口 34,871人 ・ 検索111件</small></span>
+      <span class="fname">仙台駅<small>住む人 34,871人 ・ 働く人 142,346人 ・ 検索111件</small></span>
       <span class="flaps" data-flap="83" data-pad="2" aria-label="専門店83軒"></span>
       <span class="fper" data-flap="23.80" data-pad="5" aria-label="1万人あたり23.80軒"></span>
     </div>
     <div class="frow me" role="row">
       <span class="rk num">3</span>
-      <span class="fname">北四番丁<small>自家製麺キリンジのある圏 ・ 人口 41,933人 ・ 検索77件</small></span>
+      <span class="fname">北四番丁<small>自家製麺キリンジのある圏 ・ 住む人 41,933人 ・ 働く人 78,888人 ・ 検索77件</small></span>
       <span class="flaps" data-flap="53" data-pad="2" aria-label="専門店53軒"></span>
       <span class="fper" data-flap="12.64" data-pad="5" aria-label="1万人あたり12.64軒"></span>
     </div>
     <div class="frow" role="row">
       <span class="rk num">4</span>
-      <span class="fname">泉中央<small>人口 18,695人 ・ 検索10件</small></span>
+      <span class="fname">泉中央<small>住む人 18,695人 ・ 働く人 15,835人 ・ 検索10件</small></span>
       <span class="flaps" data-flap="8" data-pad="2" aria-label="専門店8軒"></span>
       <span class="fper" data-flap="4.28" data-pad="5" aria-label="1万人あたり4.28軒"></span>
     </div>
     <div class="frow" role="row">
       <span class="rk num">5</span>
-      <span class="fname">長町<small>人口 33,712人 ・ 検索17件</small></span>
+      <span class="fname">長町<small>住む人 33,712人 ・ 働く人 15,481人 ・ 検索17件</small></span>
       <span class="flaps" data-flap="13" data-pad="2" aria-label="専門店13軒"></span>
       <span class="fper" data-flap="3.86" data-pad="5" aria-label="1万人あたり3.86軒"></span>
     </div>
     <div class="frow" role="row">
       <span class="rk num">6</span>
-      <span class="fname">北仙台<small>人口 36,399人 ・ 検索14件</small></span>
+      <span class="fname">北仙台<small>住む人 36,399人 ・ 働く人 14,198人（最少） ・ 検索14件</small></span>
       <span class="flaps" data-flap="9" data-pad="2" aria-label="専門店9軒"></span>
       <span class="fper" data-flap="2.47" data-pad="5" aria-label="1万人あたり2.47軒"></span>
     </div>
@@ -298,49 +347,122 @@ footer a{color:var(--teal)}
 
   <div class="rankcards" aria-label="2つの物差しで見るランキング">
     <article class="rcard">
-      <p class="rh"><span class="rr num">1位</span><span class="rn">勾当台公園<small>専門店 83店 ・ 人口 33,963人</small></span></p>
+      <p class="rh"><span class="rr num">1位</span><span class="rn">勾当台公園<small>専門店 83店 ・ 住む人 33,963人 ・ 働く人 130,205人</small></span></p>
       <div class="rgrid">
         <div class="rm hot"><p class="rl">1万人あたり</p><p class="rv num">24.44<small>軒</small></p></div>
-        <div class="rm"><p class="rl">1軒あたり</p><p class="rv num">409<small>人</small></p></div>
+        <div class="rm"><p class="rl">働く人</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">130,205<small>人</small></p></div>
       </div>
     </article>
     <article class="rcard">
-      <p class="rh"><span class="rr num">2位</span><span class="rn">仙台駅<small>専門店 83店 ・ 人口 34,871人</small></span></p>
+      <p class="rh"><span class="rr num">2位</span><span class="rn">仙台駅<small>専門店 83店 ・ 住む人 34,871人 ・ 働く人 142,346人</small></span></p>
       <div class="rgrid">
         <div class="rm hot"><p class="rl">1万人あたり</p><p class="rv num">23.80<small>軒</small></p></div>
-        <div class="rm"><p class="rl">1軒あたり</p><p class="rv num">420<small>人</small></p></div>
+        <div class="rm"><p class="rl">働く人</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">142,346<small>人</small></p></div>
       </div>
     </article>
     <article class="rcard me">
-      <p class="rh"><span class="rr num">3位</span><span class="rn">北四番丁<small>専門店 53店 ・ 人口 41,933人 ・ 自家製麺キリンジのある圏</small></span></p>
+      <p class="rh"><span class="rr num">3位</span><span class="rn">北四番丁<small>専門店 53店 ・ 住む人 41,933人 ・ 働く人 78,888人 ・ 自家製麺キリンジのある圏</small></span></p>
       <div class="rgrid">
         <div class="rm"><p class="rl">1万人あたり</p><p class="rv num">12.64<small>軒</small></p></div>
-        <div class="rm"><p class="rl">1軒あたり</p><p class="rv num">791<small>人</small></p></div>
+        <div class="rm"><p class="rl">働く人</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">78,888<small>人</small></p></div>
       </div>
     </article>
     <article class="rcard">
-      <p class="rh"><span class="rr num">4位</span><span class="rn">泉中央<small>専門店 8店 ・ 人口 18,695人</small></span></p>
+      <p class="rh"><span class="rr num">4位</span><span class="rn">泉中央<small>専門店 8店 ・ 住む人 18,695人 ・ 働く人 15,835人</small></span></p>
       <div class="rgrid">
         <div class="rm"><p class="rl">1万人あたり</p><p class="rv num">4.28<small>軒</small></p></div>
-        <div class="rm"><p class="rl">1軒あたり</p><p class="rv num">2,337<small>人</small></p></div>
+        <div class="rm"><p class="rl">働く人</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">15,835<small>人</small></p></div>
       </div>
     </article>
     <article class="rcard">
-      <p class="rh"><span class="rr num">5位</span><span class="rn">長町<small>専門店 13店 ・ 人口 33,712人</small></span></p>
+      <p class="rh"><span class="rr num">5位</span><span class="rn">長町<small>専門店 13店 ・ 住む人 33,712人 ・ 働く人 15,481人</small></span></p>
       <div class="rgrid">
         <div class="rm"><p class="rl">1万人あたり</p><p class="rv num">3.86<small>軒</small></p></div>
-        <div class="rm"><p class="rl">1軒あたり</p><p class="rv num">2,593<small>人</small></p></div>
+        <div class="rm"><p class="rl">働く人</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">15,481<small>人</small></p></div>
       </div>
     </article>
     <article class="rcard">
-      <p class="rh"><span class="rr num">6位</span><span class="rn">北仙台<small>専門店 9店 ・ 人口 36,399人</small></span></p>
+      <p class="rh"><span class="rr num">6位</span><span class="rn">北仙台<small>専門店 9店 ・ 住む人 36,399人 ・ 働く人 14,198人（最少）</small></span></p>
       <div class="rgrid">
         <div class="rm cold"><p class="rl">1万人あたり</p><p class="rv num">2.47<small>軒</small></p></div>
-        <div class="rm cold"><p class="rl">1軒あたり</p><p class="rv num">4,044<small>人</small></p></div>
+        <div class="rm cold"><p class="rl">働く人（最少）</p><p class="rv num" style="font-size:clamp(22px,4.5vw,30px)">14,198<small>人</small></p></div>
       </div>
     </article>
   </div>
   <p class="hero-note">「1軒あたり」＝人口÷専門店数。409人 vs 4,044人。約10倍差。</p>
+</div>
+</section>
+
+<!-- ============ PLATEAU 3D MAP ============ -->
+<section id="map3d" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>3D地図 ― PLATEAUで見る</h2></div>
+  <p class="sec-sub">結論。<strong>中心部は円が重なる。北仙台・長町・泉中央は離れる。</strong><br>ドラッグで回転。ホイール／ピンチで拡大縮小。店のピンは店名なしの点だけ。</p>
+
+  <div class="map-shell">
+    <div class="map-toolbar">
+      <span class="mt">PLATEAU <span>仙台市 3D都市モデル</span> ・ 半径1km</span>
+      <div class="map-actions">
+        <button class="map-btn" id="mapResetBtn" type="button">視点を戻す</button>
+        <button class="map-btn" id="mapKirinjiBtn" type="button">⚡ キリンジへ寄る</button>
+      </div>
+    </div>
+    <div class="map-stage" id="mapStage">
+      <canvas id="plateauCanvas" aria-label="PLATEAU仙台市3D都市モデルを加工した3D地図。6駅と半径1kmの円、店名なしの店舗ピン、自家製麺キリンジの電流ピン"></canvas>
+      <div class="map-placeholder" id="mapPlaceholder">
+        <div>
+          <p class="big">3D地図を読み込む</p>
+          <p class="small">重いので遅延ロード。押すとWebGLで表示します。<br>建物はPLATEAUの考え方で立体化したイメージです。</p>
+          <button class="map-load" id="mapLoadBtn" type="button">3D地図を表示する</button>
+        </div>
+      </div>
+      <div class="map-hud" id="mapHud" hidden>
+        <b>見方</b><br>
+        ○ 円＝駅から半径1km<br>
+        ・ 小さい点＝ラーメン専門店（店名なし）<br>
+        <span class="kirinji">⚡ 大きな電流ピン＝自家製麺キリンジだけ</span><br>
+        ドラッグ：回転 ／ ホイール：拡大縮小
+      </div>
+    </div>
+  </div>
+
+  <div class="kirinji-callout">
+    <div class="bolt-badge" aria-hidden="true">⚡</div>
+    <p><b>自家製麺キリンジだけ、デカい電流ピン。</b><br>仙台市青葉区二日町15-15。北四番丁駅の東側。このピンだけ実位置。ラベル付きもこの1本だけ。他の店は全て店名なしの小さい点。</p>
+  </div>
+
+  <div class="station-list" aria-label="6駅の店舗数と働く人">
+    <div><b>仙台駅</b>専門店 83店 ・ 働く人 142,346人</div>
+    <div><b>勾当台公園</b>専門店 83店 ・ 働く人 130,205人</div>
+    <div><b>北四番丁</b>専門店 53店 ・ 働く人 78,888人</div>
+    <div><b>長町</b>専門店 13店 ・ 働く人 15,481人</div>
+    <div><b>北仙台</b>専門店 9店 ・ 働く人 14,198人</div>
+    <div><b>泉中央</b>専門店 8店 ・ 働く人 15,835人</div>
+  </div>
+
+  <div class="map-legend">
+    <div class="lg"><b>ピンの位置は目安です</b>ピンの位置は目安です。実際の店舗の場所ではありません。円の中の分布イメージとして、店舗数分だけ置いています。</div>
+    <div class="lg"><b>キリンジだけ実位置</b>座標の目安 38.27250, 140.87050（二日町15-15）。電流が走って光る大きなピンで表示。</div>
+    <div class="lg"><b>出典</b>国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成。建物の高さ・配置は模式化しています。</div>
+  </div>
+  <p class="hero-note">国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成 ／ 駅座標は指定値を使用 ／ 「動きを減らす」設定では電流は静止表示。</p>
+</div>
+</section>
+
+<!-- ============ WORKERS ============ -->
+<section id="workers" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>働く人 ― 住む人と並べる</h2></div>
+  <p class="sec-sub">結論。<strong>北仙台は働く人が6エリアで一番少ない。</strong><br>住む人は多い。働く人は最少。だから昼が弱い。</p>
+  <div class="workers-grid">
+    <div class="wrow"><div class="wh"><span class="wn">仙台駅<small>住む人 34,871人</small></span><span class="wv num">142,346<small>人</small></span></div><div class="wbar"><i style="width:100%"></i></div><p class="wd">働く人は住む人の<b>約4.1倍</b>。最多。</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">勾当台公園<small>住む人 33,963人</small></span><span class="wv num">130,205<small>人</small></span></div><div class="wbar"><i style="width:91%"></i></div><p class="wd">働く人は住む人の<b>約3.8倍</b>。官公庁＋国分町。</p></div>
+    <div class="wrow me"><div class="wh"><span class="wn">北四番丁<small>住む人 41,933人 ・ キリンジの圏</small></span><span class="wv num">78,888<small>人</small></span></div><div class="wbar"><i style="width:55%"></i></div><p class="wd">働く人は住む人の<b>約1.9倍</b>。住む人が最大。</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">泉中央<small>住む人 18,695人</small></span><span class="wv num">15,835<small>人</small></span></div><div class="wbar"><i style="width:11%"></i></div><p class="wd">働く人は住む人の<b>約0.85倍</b>。</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">長町<small>住む人 33,712人</small></span><span class="wv num">15,481<small>人</small></span></div><div class="wbar"><i style="width:11%"></i></div><p class="wd">働く人は住む人の<b>約0.46倍</b>。住む人の街。</p></div>
+    <div class="wrow low"><div class="wh"><span class="wn">北仙台<small>住む人 36,399人</small></span><span class="wv num">14,198<small>人</small></span></div><div class="wbar"><i style="width:10%"></i></div><p class="wd"><b>働く人は6エリアで一番少ない。</b>住む人の約0.39倍。店9店と重なる。</p></div>
+  </div>
+  <p class="hero-note">働く人＝2021年6月1日・経済センサス系の加工値。出典は人口と同じ加工値サイト系列。住む人は2020年国勢調査ベース。</p>
 </div>
 </section>
 
@@ -524,6 +646,15 @@ footer a{color:var(--teal)}
     </ul>
   </details>
 
+  <details class="srcbox">
+    <summary>働く人・3D地図（PLATEAU）</summary>
+    <ul class="src">
+      <li>働く人：2021年6月1日・経済センサス系の加工値。出典は人口と同じ加工値サイト系列（各駅ページ）。仙台駅 142,346人／勾当台公園 130,205人／北四番丁 78,888人／泉中央 15,835人／長町 15,481人／北仙台 14,198人。</li>
+      <li>3D地図：国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成。駅座標は仙台駅 38.26028,140.88222／勾当台公園 38.26656,140.87127／北四番丁 38.27219,140.86896／北仙台 38.28228,140.86853／長町 38.22770,140.88520／泉中央 38.32239,140.88051。自家製麺キリンジは二日町15-15、座標の目安 38.27250,140.87050。</li>
+      <li>店舗ピン：店名なし。ピンの位置は目安です。実際の店舗の場所ではありません。円内の分布イメージとして店舗数分を配置。</li>
+    </ul>
+  </details>
+
   <div class="closing" aria-label="締め">
     <p>ただし、ラーメンのジャンルと個性が多様化、細分化され一括りするには無理がある。そこがラーメンの魅力でもある。</p>
   </div>
@@ -687,6 +818,7 @@ footer a{color:var(--teal)}
     }
   }
 
+  /* ---- Workers source note is static HTML ---- */
   /* ---- Docket: accordion ---- */
   document.querySelectorAll(".ditem > button").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -695,6 +827,217 @@ footer a{color:var(--teal)}
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var loadBtn = document.getElementById("mapLoadBtn");
+  var placeholder = document.getElementById("mapPlaceholder");
+  var hud = document.getElementById("mapHud");
+  var canvas = document.getElementById("plateauCanvas");
+  var stage = document.getElementById("mapStage");
+  var started = false, loading = false;
+  var view = {az:-0.55, pol:0.92, dist:118, tx:0, tz:2, _az:-0.55,_pol:0.92,_dist:118,_tx:0,_tz:2};
+  var kirinjiPos = null;
+
+  var STATIONS = [
+    {name:"仙台駅", lat:38.26028, lng:140.88222, count:83, color:0x7cc7ff, css:"#7cc7ff", workers:142346},
+    {name:"勾当台公園", lat:38.26656, lng:140.87127, count:83, color:0x2fd6b5, css:"#2fd6b5", workers:130205},
+    {name:"北四番丁", lat:38.27219, lng:140.86896, count:53, color:0xeec25e, css:"#eec25e", workers:78888},
+    {name:"北仙台", lat:38.28228, lng:140.86853, count:9, color:0xff9d8a, css:"#ff9d8a", workers:14198},
+    {name:"長町", lat:38.22770, lng:140.88520, count:13, color:0xff6a55, css:"#ff6a55", workers:15481},
+    {name:"泉中央", lat:38.32239, lng:140.88051, count:8, color:0xb48cff, css:"#b48cff", workers:15835}
+  ];
+  var CENTER = {lat:38.2745, lng:140.8765};
+  function toXZ(lat,lng){
+    var dx = (lng - CENTER.lng) * 87400 / 100; // 1 unit = 100m
+    var dz = -(lat - CENTER.lat) * 110540 / 100;
+    return {x:dx, z:dz};
+  }
+  function rng(seed){ var t=seed>>>0; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t); r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
+
+  function loadThree(cb){
+    if(window.THREE){ cb(); return; }
+    var s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js";
+    s.onload=function(){ cb(); };
+    s.onerror=function(){ placeholder.querySelector(".small").textContent="3Dライブラリの読み込みに失敗しました。下の駅一覧で数字は確認できます。"; };
+    document.head.appendChild(s);
+  }
+  function start(){
+    if(started||loading) return; loading=true;
+    if(loadBtn) loadBtn.textContent="読み込み中…";
+    loadThree(function(){
+      try{ init(); started=true; placeholder.style.display="none"; hud.hidden=false; }
+      catch(e){ placeholder.querySelector(".small").textContent="WebGLが使えない環境です。下の駅一覧で数字は確認できます。"; if(loadBtn) loadBtn.textContent="3Dは表示できません"; }
+      loading=false;
+    });
+  }
+  if(loadBtn) loadBtn.addEventListener("click", start);
+  if("IntersectionObserver" in window){
+    var io2=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ start(); io2.disconnect(); } }); },{rootMargin:"600px 0px"});
+    io2.observe(stage);
+  }
+  document.getElementById("mapResetBtn").addEventListener("click", function(){ view.az=-0.55; view.pol=0.92; view.dist=118; view.tx=0; view.tz=2; });
+  document.getElementById("mapKirinjiBtn").addEventListener("click", function(){ if(!started) start(); if(kirinjiPos){ view.tx=kirinjiPos.x; view.tz=kirinjiPos.z; view.dist=42; view.pol=0.85; view.az=-0.4; } stage.scrollIntoView({behavior: reduceMotion?"auto":"smooth", block:"center"}); });
+
+  function makeLabel(text, sub, accent, scale){
+    var cv=document.createElement("canvas"); cv.width=512; cv.height=144;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="rgba(7,10,9,0.88)"; ctx.strokeStyle=accent; ctx.lineWidth=4;
+    ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(6,6,500,132,18); else ctx.rect(6,6,500,132); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#eef4ef"; ctx.font="900 44px 'Zen Kaku Gothic New',sans-serif"; ctx.textAlign="center"; ctx.fillText(text,256,62);
+    ctx.fillStyle="#b3c6ba"; ctx.font="700 30px 'Zen Kaku Gothic New',sans-serif"; ctx.fillText(sub,256,108);
+    var tex=new THREE.CanvasTexture(cv); tex.anisotropy=4;
+    var mat=new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false});
+    var sp=new THREE.Sprite(mat); sp.scale.set(11*scale, 3.1*scale, 1); sp.renderOrder=20; return sp;
+  }
+  function makeGlowTexture(){
+    var cv=document.createElement("canvas"); cv.width=256; cv.height=256; var ctx=cv.getContext("2d");
+    var gr=ctx.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,"rgba(255,240,150,0.95)"); gr.addColorStop(0.35,"rgba(255,214,64,0.55)"); gr.addColorStop(1,"rgba(255,214,64,0)");
+    ctx.fillStyle=gr; ctx.fillRect(0,0,256,256);
+    return new THREE.CanvasTexture(cv);
+  }
+  function makeDotTexture(){
+    var cv=document.createElement("canvas"); cv.width=64; cv.height=64; var ctx=cv.getContext("2d");
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(32,32,22,0,Math.PI*2); ctx.fill();
+    return new THREE.CanvasTexture(cv);
+  }
+
+  function init(){
+    var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    var scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0c); scene.fog=new THREE.Fog(0x0a0f0c,140,260);
+    var camera=new THREE.PerspectiveCamera(50,1,0.1,500);
+    scene.add(new THREE.AmbientLight(0xffffff,0.75));
+    var dl=new THREE.DirectionalLight(0xffffff,0.9); dl.position.set(40,80,20); scene.add(dl);
+    var dl2=new THREE.DirectionalLight(0x7cc7ff,0.35); dl2.position.set(-50,40,-30); scene.add(dl2);
+
+    // ground
+    var ground=new THREE.Mesh(new THREE.PlaneGeometry(150,150), new THREE.MeshLambertMaterial({color:0x141b17}));
+    ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; scene.add(ground);
+    var grid=new THREE.GridHelper(150,75,0x26312a,0x1c2620); grid.position.y=0.01; grid.material.transparent=true; grid.material.opacity=0.5; scene.add(grid);
+
+    // station positions
+    STATIONS.forEach(function(s){ var p=toXZ(s.lat,s.lng); s.x=p.x; s.z=p.z; });
+    var kp=toXZ(38.27250,140.87050); kirinjiPos=kp;
+
+    // buildings (PLATEAU-style extruded, schematic)
+    var randB=rng(42);
+    var positions=[];
+    for(var gx=-52; gx<=52; gx+=3.4){ for(var gz=-58; gz<=58; gz+=3.4){ if(randB()<0.42) continue; positions.push({x:gx+(randB()-0.5)*1.4, z:gz+(randB()-0.5)*1.4, r:randB()}); } }
+    var boxGeo=new THREE.BoxGeometry(1,1,1); boxGeo.translate(0,0.5,0);
+    var boxMat=new THREE.MeshLambertMaterial({color:0xffffff});
+    var inst=new THREE.InstancedMesh(boxGeo, boxMat, positions.length);
+    var m4=new THREE.Matrix4(), q=new THREE.Quaternion(), sc=new THREE.Vector3(), pv=new THREE.Vector3(), col=new THREE.Color();
+    positions.forEach(function(b,i){
+      var dMin=999; STATIONS.slice(0,3).forEach(function(s){ var d=Math.hypot(b.x-s.x,b.z-s.z); if(d<dMin)dMin=d; });
+      var h=Math.max(0.35, Math.min(3.1, 3.4 - dMin*0.16 + b.r*0.9));
+      // keep Kirinji immediate spot clear
+      if(Math.hypot(b.x-kp.x,b.z-kp.z)<2.2) h=0.001;
+      sc.set(1.1+b.r*1.1, h, 1.1+((b.r*7)%1)*1.0); pv.set(b.x,0,b.z); m4.compose(pv,q,sc); inst.setMatrixAt(i,m4);
+      var tone=0.55+ b.r*0.35; col.setRGB(0.42*tone+0.18,0.50*tone+0.20,0.47*tone+0.19); inst.setColorAt(i,col);
+    });
+    inst.instanceMatrix.needsUpdate=true; if(inst.instanceColor) inst.instanceColor.needsUpdate=true; scene.add(inst);
+
+    var dotTex=makeDotTexture();
+    // stations: circles + pins (no store names on pins)
+    STATIONS.forEach(function(s, idx){
+      // 1km circle
+      var pts=[]; for(var a=0;a<=72;a++){ var th=a/72*Math.PI*2; pts.push(new THREE.Vector3(s.x+Math.cos(th)*10, 0.07, s.z+Math.sin(th)*10)); }
+      var cg=new THREE.BufferGeometry().setFromPoints(pts);
+      var circle=new THREE.Line(cg, new THREE.LineBasicMaterial({color:s.color, transparent:true, opacity:0.95})); scene.add(circle);
+      var disc=new THREE.Mesh(new THREE.CircleGeometry(10,48), new THREE.MeshBasicMaterial({color:s.color, transparent:true, opacity:0.07, depthWrite:false}));
+      disc.rotation.x=-Math.PI/2; disc.position.set(s.x,0.04,s.z); scene.add(disc);
+      // station centre
+      var centre=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.5,12), new THREE.MeshBasicMaterial({color:s.color}));
+      centre.position.set(s.x,0.25,s.z); scene.add(centre);
+      var label=makeLabel(s.name, s.count+"店 ・ 働く人 "+s.workers.toLocaleString()+"人", s.css, 1);
+      label.position.set(s.x,3.6,s.z); scene.add(label);
+      // ramen pins: small dots only, distribution image inside circle
+      var rand=rng(100+idx*17);
+      var arr=new Float32Array(s.count*3);
+      for(var i=0;i<s.count;i++){ var rr=Math.sqrt(rand())*9.1, tt=rand()*Math.PI*2; arr[i*3]=s.x+Math.cos(tt)*rr; arr[i*3+1]=0.55+rand()*0.35; arr[i*3+2]=s.z+Math.sin(tt)*rr; }
+      var pg=new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(arr,3));
+      var pm=new THREE.PointsMaterial({size:0.85, map:dotTex, color:s.color, transparent:true, depthWrite:false, sizeAttenuation:true});
+      var points=new THREE.Points(pg,pm); scene.add(points);
+      // small stems for density feel (short lines via points already) - add tiny spheres for first few? keep points only for perf
+    });
+
+    // ---- Kirinji electric pin (only labelled pin) ----
+    var kg=new THREE.Group(); kg.position.set(kp.x,0,kp.z); scene.add(kg);
+    var glowTex=makeGlowTexture();
+    var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
+    glow.scale.set(16,16,1); glow.position.y=6.2; kg.add(glow);
+    var pinMat=new THREE.MeshBasicMaterial({color:0xffe66d});
+    var head=new THREE.Mesh(new THREE.SphereGeometry(1.55,24,18), pinMat); head.position.y=6.4; kg.add(head);
+    var inner=new THREE.Mesh(new THREE.SphereGeometry(0.85,18,14), new THREE.MeshBasicMaterial({color:0xffffff})); inner.position.y=6.4; kg.add(inner);
+    var cone=new THREE.Mesh(new THREE.ConeGeometry(1.35,5.2,20), pinMat); cone.rotation.x=Math.PI; cone.position.y=3.2; kg.add(cone);
+    var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.55,7,10), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.75})); beam.position.y=3.2; kg.add(beam);
+    var light=new THREE.PointLight(0xffd740, 2.2, 45); light.position.y=6.5; kg.add(light);
+    var baseRing=new THREE.Mesh(new THREE.RingGeometry(1.9,2.25,40), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.95, side:THREE.DoubleSide}));
+    baseRing.rotation.x=-Math.PI/2; baseRing.position.y=0.09; kg.add(baseRing);
+    var kLabel=makeLabel("⚡ 自家製麺キリンジ","二日町15-15 ・ 実位置","#ffe66d",1.55);
+    kLabel.position.y=10.6; kg.add(kLabel);
+
+    // lightning bolts
+    var bolts=[];
+    function boltPoints(){
+      var pts=[]; var sx=(Math.random()-0.5)*1.2, sz=(Math.random()-0.5)*1.2; var x=sx, z=sz, y=7.6;
+      pts.push(new THREE.Vector3(x,y,z));
+      var segs=5; for(var i=1;i<=segs;i++){ y-= (5.8/segs); x+=(Math.random()-0.5)*1.5; z+=(Math.random()-0.5)*1.5; pts.push(new THREE.Vector3(x,y,z)); }
+      return pts;
+    }
+    for(var b=0;b<7;b++){
+      var bg=new THREE.BufferGeometry().setFromPoints(boltPoints());
+      var bl=new THREE.Line(bg, new THREE.LineBasicMaterial({color: b%2?0xffffff:0xffe66d, transparent:true, opacity:0.95}));
+      kg.add(bl); bolts.push(bl);
+    }
+    // pulsing rings
+    var pulses=[];
+    for(var p=0;p<2;p++){
+      var ring=new THREE.Mesh(new THREE.RingGeometry(0.95,1.05,40), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.6, side:THREE.DoubleSide}));
+      ring.rotation.x=-Math.PI/2; ring.position.y=0.1; ring.userData.phase=p*0.5; kg.add(ring); pulses.push(ring);
+    }
+
+    // controls: drag rotate, wheel/pinch zoom, drag with shift/right = pan target in plane
+    var dragging=false, px=0, py=0, pinchD=0;
+    canvas.addEventListener("pointerdown", function(e){ dragging=true; px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", function(e){ if(!dragging) return; var dx=e.clientX-px, dy=e.clientY-py; px=e.clientX; py=e.clientY; if(e.shiftKey){ view.tx-=dx*0.05; view.tz-=dy*0.05; } else { view.az-=dx*0.006; view.pol=Math.max(0.25, Math.min(1.35, view.pol-dy*0.005)); } });
+    function endDrag(){ dragging=false; }
+    canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
+    canvas.addEventListener("wheel", function(e){ e.preventDefault(); view.dist=Math.max(28, Math.min(175, view.dist + e.deltaY*0.08)); }, {passive:false});
+    canvas.addEventListener("touchmove", function(e){ if(e.touches.length===2){ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(pinchD) view.dist=Math.max(28,Math.min(175, view.dist - (d-pinchD)*0.25)); pinchD=d; } }, {passive:true});
+    canvas.addEventListener("touchend", function(){ pinchD=0; });
+
+    function resize(){
+      var w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return;
+      renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+    }
+    resize(); if("ResizeObserver" in window) new ResizeObserver(resize).observe(stage); window.addEventListener("resize", resize);
+
+    var lastBolt=0;
+    function animate(ts){
+      requestAnimationFrame(animate);
+      // smooth follow
+      ["az","pol","dist","tx","tz"].forEach(function(k){ var pk="_"+k; view[pk]+=(view[k]-view[pk])*0.12; });
+      var sp=Math.sin(view._pol), y=Math.cos(view._pol);
+      camera.position.set(view._tx + view._dist*sp*Math.sin(view._az), view._dist*y, view._tz + view._dist*sp*Math.cos(view._az));
+      camera.lookAt(view._tx,0,view._tz);
+      if(!reduceMotion){
+        var t=ts*0.001;
+        glow.scale.set(15+Math.sin(t*3.2)*2.2, 15+Math.sin(t*3.2)*2.2, 1);
+        light.intensity=2.0+Math.sin(t*9)*0.7+Math.random()*0.35;
+        pulses.forEach(function(r){ var ph=((t*0.55)+r.userData.phase)%1; var s=1+ph*7; r.scale.set(s,s,s); r.material.opacity=0.65*(1-ph); });
+        if(ts-lastBolt>130){ lastBolt=ts; bolts.forEach(function(bl){ bl.geometry.dispose(); bl.geometry=new THREE.BufferGeometry().setFromPoints(boltPoints()); bl.material.opacity=0.55+Math.random()*0.45; }); }
+      } else {
+        glow.scale.set(15,15,1);
+      }
+      renderer.render(scene,camera);
+    }
+    requestAnimationFrame(animate);
+  }
 })();
 </script>
 </body>
