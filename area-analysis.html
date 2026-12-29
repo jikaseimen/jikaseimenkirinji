@@ -214,8 +214,10 @@ footer a{color:var(--teal)}
 .map-btn:hover{border-color:var(--gold);color:var(--gold)}
 .map-stage{position:relative;height:560px;background:radial-gradient(800px 400px at 50% 0%,rgba(47,214,181,.12),transparent 60%),#0a0f0c}
 @media(max-width:640px){.map-stage{height:480px}}
-#plateauCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#plateauCanvas:active{cursor:grabbing}
+#cesiumContainer{position:absolute;inset:0;background:#0a0f0c}
+#cesiumContainer canvas{touch-action:none}
+#cesiumContainer .cesium-viewer-bottom{font-size:10px;opacity:.9}
+#cesiumContainer .cesium-widget-credits{font-size:10px}
 .map-placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 .map-placeholder .big{font-size:22px;font-weight:900;margin:0 0 8px}
 .map-placeholder .small{color:var(--ink2);font-size:14px;margin:0 0 16px;line-height:1.8}
@@ -586,28 +588,31 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 <!-- ============ PLATEAU 3D MAP ============ -->
 <section id="map3d" style="padding-top:8px">
 <div class="wrap">
-  <div class="sec-head"><h2>3D地図 ― PLATEAUで見る</h2></div>
-  <p class="sec-sub">結論。<strong>中心部は円が重なる。北仙台・長町・泉中央は離れる。</strong><br>ドラッグで回転。ホイール／ピンチで拡大縮小。店のピンは店名なしの点だけ。</p>
+  <div class="sec-head"><h2>3D地図 ― 航空写真×PLATEAU</h2></div>
+  <p class="sec-sub">結論。<strong>中心部は円が重なる。北仙台・長町・泉中央は離れる。</strong><br>地理院タイルの空中写真を斜め上空から見る航空写真風。建物はPLATEAUの実データを重ねた。ドラッグで回転。ホイール／ピンチで拡大縮小。店のピンは店名なしの点だけ。</p>
 
   <div class="map-shell">
     <div class="map-toolbar">
-      <span class="mt">PLATEAU <span>仙台市 3D都市モデル</span> ・ 半径1km</span>
+      <span class="mt">地理院タイル <span>空中写真</span> × PLATEAU <span>仙台市 3D都市モデル</span> ・ 半径1km</span>
       <div class="map-actions">
         <button class="map-btn" id="mapResetBtn" type="button">視点を戻す</button>
+        <button class="map-btn" id="mapBldgBtn" type="button">建物：表示中</button>
         <button class="map-btn" id="mapKirinjiBtn" type="button">⚡ キリンジへ寄る</button>
       </div>
     </div>
     <div class="map-stage" id="mapStage">
-      <canvas id="plateauCanvas" aria-label="PLATEAU仙台市3D都市モデルを加工した3D地図。6駅と半径1kmの円、店名なしの店舗ピン、自家製麺キリンジの電流ピン"></canvas>
+      <div id="cesiumContainer" role="img" aria-label="地理院タイルの空中写真にPLATEAU仙台市3D都市モデルの実建物を重ねた3D地図。6駅と半径1kmの円、店名なしの店舗ピン、自家製麺キリンジの電流ピン"></div>
       <div class="map-placeholder" id="mapPlaceholder">
         <div>
           <p class="big">3D地図を読み込む</p>
-          <p class="small">重いので遅延ロード。押すとWebGLで表示します。<br>建物はPLATEAUの考え方で立体化したイメージです。</p>
+          <p class="small">重いので遅延ロード。押すとWebGLで表示します。<br>地面は地理院タイルの空中写真。建物はPLATEAUの実データです。</p>
           <button class="map-load" id="mapLoadBtn" type="button">3D地図を表示する</button>
         </div>
       </div>
       <div class="map-hud" id="mapHud" hidden>
         <b>見方</b><br>
+        地面＝地理院タイルの空中写真<br>
+        建物＝PLATEAU実データ（実際の形と高さ）<br>
         ○ 円＝駅から半径1km<br>
         ・ 小さい点＝ラーメン専門店（店名なし）<br>
         <span class="kirinji">⚡ 大きな電流ピン＝自家製麺キリンジだけ</span><br>
@@ -633,9 +638,9 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   <div class="map-legend">
     <div class="lg"><b>ピンの位置は目安です</b>ピンの位置は目安です。実際の店舗の場所ではありません。円の中の分布イメージとして、店舗数分だけ置いています。</div>
     <div class="lg"><b>キリンジだけ実位置</b>座標の目安 38.27250, 140.87050（二日町15-15）。電流が走って光る大きなピンで表示。</div>
-    <div class="lg"><b>出典</b>国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成。建物の高さ・配置は模式化しています。</div>
+    <div class="lg"><b>出典</b>建物は国土交通省 PLATEAU（仙台市 3D都市モデル）の実データ。実際の建物の形と高さです。地面は国土地理院の地理院タイル（シームレス空中写真）。</div>
   </div>
-  <p class="hero-note">国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成 ／ 駅座標は指定値を使用 ／ 「動きを減らす」設定では電流は静止表示。</p>
+  <p class="hero-note">地図・写真：国土地理院（地理院タイルを加工して作成）／ 建物：国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成 ／ 駅座標は指定値を使用 ／ 「動きを減らす」設定では自動回転と電流は静止表示。</p>
 </div>
 </section>
 
@@ -840,7 +845,7 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
     <summary>働く人・3D地図（PLATEAU）</summary>
     <ul class="src">
       <li>働く人：2021年6月1日・経済センサス系の加工値。出典は人口と同じ加工値サイト系列（各駅ページ）。仙台駅 142,346人／勾当台公園 130,205人／北四番丁 78,888人／泉中央 15,835人／長町 15,481人／北仙台 14,198人。</li>
-      <li>3D地図：国土交通省 PLATEAU（仙台市 3D都市モデル）を加工して作成。駅座標は仙台駅 38.26028,140.88222／勾当台公園 38.26656,140.87127／北四番丁 38.27219,140.86896／北仙台 38.28228,140.86853／長町 38.22770,140.88520／泉中央 38.32239,140.88051。自家製麺キリンジは二日町15-15、座標の目安 38.27250,140.87050。</li>
+      <li>3D地図：建物は国土交通省 PLATEAU（仙台市 3D都市モデル、PLATEAU配信サービスの3D Tiles実データ）を加工して作成。地面は国土地理院 地理院タイル（シームレス空中写真）を加工して作成。駅座標は仙台駅 38.26028,140.88222／勾当台公園 38.26656,140.87127／北四番丁 38.27219,140.86896／北仙台 38.28228,140.86853／長町 38.22770,140.88520／泉中央 38.32239,140.88051。自家製麺キリンジは二日町15-15、座標の目安 38.27250,140.87050。</li>
       <li>店舗ピン：店名なし。ピンの位置は目安です。実際の店舗の場所ではありません。円内の分布イメージとして店舗数分を配置。</li>
     </ul>
   </details>
@@ -1377,55 +1382,97 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 <script>
 (function(){
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lite = document.documentElement.classList.contains("motion-lite");
   var loadBtn = document.getElementById("mapLoadBtn");
   var placeholder = document.getElementById("mapPlaceholder");
   var hud = document.getElementById("mapHud");
-  var canvas = document.getElementById("plateauCanvas");
   var stage = document.getElementById("mapStage");
   var started = false, loading = false;
-  var view = {az:-0.55, pol:0.92, dist:118, tx:0, tz:2, _az:-0.55,_pol:0.92,_dist:118,_tx:0,_tz:2};
-  var kirinjiPos = null;
+  var viewer = null, tileset = null;
+  var orbitTarget = null, lastInteract = 0, userInteracting = false, flying = false, lastTick = 0;
 
   var STATIONS = [
-    {name:"仙台駅", lat:38.26028, lng:140.88222, count:83, color:0x7cc7ff, css:"#7cc7ff", workers:142346},
-    {name:"勾当台公園", lat:38.26656, lng:140.87127, count:83, color:0x2fd6b5, css:"#2fd6b5", workers:130205},
-    {name:"北四番丁", lat:38.27219, lng:140.86896, count:53, color:0xeec25e, css:"#eec25e", workers:78888},
-    {name:"北仙台", lat:38.28228, lng:140.86853, count:9, color:0xff9d8a, css:"#ff9d8a", workers:14198},
-    {name:"長町", lat:38.22770, lng:140.88520, count:13, color:0xff6a55, css:"#ff6a55", workers:15481},
-    {name:"泉中央", lat:38.32239, lng:140.88051, count:8, color:0xb48cff, css:"#b48cff", workers:15835}
+    {name:"仙台駅", lat:38.26028, lng:140.88222, count:83, css:"#7cc7ff", workers:142346},
+    {name:"勾当台公園", lat:38.26656, lng:140.87127, count:83, css:"#2fd6b5", workers:130205},
+    {name:"北四番丁", lat:38.27219, lng:140.86896, count:53, css:"#eec25e", workers:78888},
+    {name:"北仙台", lat:38.28228, lng:140.86853, count:9, css:"#ff9d8a", workers:14198},
+    {name:"長町", lat:38.22770, lng:140.88520, count:13, css:"#ff6a55", workers:15481},
+    {name:"泉中央", lat:38.32239, lng:140.88051, count:8, css:"#b48cff", workers:15835}
   ];
-  var CENTER = {lat:38.2745, lng:140.8765};
-  function toXZ(lat,lng){
-    var dx = (lng - CENTER.lng) * 87400 / 100; // 1 unit = 100m
-    var dz = -(lat - CENTER.lat) * 110540 / 100;
-    return {x:dx, z:dz};
-  }
+  var KIRINJI = {lat:38.27250, lng:140.87050};
+  var CENTER = {lat:38.27000, lng:140.87700};
+  var PLATEAU_URL = "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/04-bldg-maxlod2-2024/tileset.json";
+  var CESIUM_BASE = "https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";
+
   function rng(seed){ var t=seed>>>0; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t); r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
 
-  function loadThree(cb){
-    if(window.THREE){ cb(); return; }
-    var s=document.createElement("script");
-    s.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js";
-    s.onload=function(){ cb(); };
-    s.onerror=function(){ placeholder.querySelector(".small").textContent="3Dライブラリの読み込みに失敗しました。下の駅一覧で数字は確認できます。"; };
+  function loadCesium(cb){
+    if(window.Cesium){ cb(); return; }
+    window.CESIUM_BASE_URL = CESIUM_BASE;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = CESIUM_BASE + "Widgets/widgets.css";
+    document.head.appendChild(link);
+    var s = document.createElement("script");
+    s.src = CESIUM_BASE + "Cesium.js";
+    s.onload = function(){ cb(); };
+    s.onerror = function(){ failMsg(); };
     document.head.appendChild(s);
   }
+  function failMsg(){
+    var small = placeholder.querySelector(".small");
+    if(small) small.textContent = "3Dライブラリの読み込みに失敗しました。下の駅一覧で数字は確認できます。";
+    if(loadBtn) loadBtn.textContent = "読み込み失敗";
+  }
   function start(){
-    if(started||loading) return; loading=true;
-    if(loadBtn) loadBtn.textContent="読み込み中…";
-    loadThree(function(){
-      try{ init(); started=true; placeholder.style.display="none"; hud.hidden=false; }
-      catch(e){ placeholder.querySelector(".small").textContent="WebGLが使えない環境です。下の駅一覧で数字は確認できます。"; if(loadBtn) loadBtn.textContent="3Dは表示できません"; }
-      loading=false;
+    if(started || loading) return; loading = true;
+    if(loadBtn) loadBtn.textContent = "読み込み中…";
+    loadCesium(function(){
+      try{ init(); started = true; placeholder.style.display = "none"; hud.hidden = false; }
+      catch(e){ failMsg(); if(loadBtn) loadBtn.textContent = "3Dは表示できません"; }
+      loading = false;
     });
   }
   if(loadBtn) loadBtn.addEventListener("click", start);
   if("IntersectionObserver" in window){
-    var io2=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ start(); io2.disconnect(); } }); },{rootMargin:"600px 0px"});
+    var io2 = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ start(); io2.disconnect(); } }); }, {rootMargin:"600px 0px"});
     io2.observe(stage);
   }
-  document.getElementById("mapResetBtn").addEventListener("click", function(){ view.az=-0.55; view.pol=0.92; view.dist=118; view.tx=0; view.tz=2; });
-  document.getElementById("mapKirinjiBtn").addEventListener("click", function(){ if(!started) start(); if(kirinjiPos){ view.tx=kirinjiPos.x; view.tz=kirinjiPos.z; view.dist=42; view.pol=0.85; view.az=-0.4; } stage.scrollIntoView({behavior: reduceMotion?"auto":"smooth", block:"center"}); });
+
+  /* ---------- camera helpers ---------- */
+  function enuOffset(lng, lat, east, north, up){
+    var target = Cesium.Cartesian3.fromDegrees(lng, lat, 0);
+    var enu = Cesium.Transforms.eastNorthUpToFixedFrame(target);
+    return Cesium.Matrix4.multiplyByPoint(enu, new Cesium.Cartesian3(east, north, up), new Cesium.Cartesian3());
+  }
+  function flyToView(lng, lat, east, north, up, headingDeg, pitchDeg){
+    if(!viewer) return;
+    orbitTarget = Cesium.Cartesian3.fromDegrees(lng, lat, 0);
+    flying = true;
+    viewer.camera.flyTo({
+      destination: enuOffset(lng, lat, east, north, up),
+      orientation: { heading: Cesium.Math.toRadians(headingDeg), pitch: Cesium.Math.toRadians(pitchDeg), roll: 0 },
+      duration: reduceMotion ? 0 : 1.7,
+      complete: function(){ flying = false; lastInteract = performance.now(); },
+      cancel: function(){ flying = false; lastInteract = performance.now(); }
+    });
+  }
+  document.getElementById("mapResetBtn").addEventListener("click", function(){
+    if(!started) start();
+    if(viewer) flyToView(CENTER.lng, CENTER.lat, 1500, -7400, 7800, -18, -52);
+    stage.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "center"});
+  });
+  document.getElementById("mapKirinjiBtn").addEventListener("click", function(){
+    if(!started) start();
+    if(viewer) flyToView(KIRINJI.lng, KIRINJI.lat, 0, -1350, 1050, 0, -50);
+    stage.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "center"});
+  });
+  var bldgBtn = document.getElementById("mapBldgBtn");
+  if(bldgBtn) bldgBtn.addEventListener("click", function(){
+    if(!started){ start(); return; }
+    if(!tileset){ bldgBtn.textContent = "建物：読込中"; return; }
+    tileset.show = !tileset.show;
+    bldgBtn.textContent = tileset.show ? "建物：表示中" : "建物：非表示";
+  });
 
   /* station list items fly the camera to that station */
   var stationEls = document.querySelectorAll(".station-list div");
@@ -1443,186 +1490,281 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
       stationEls.forEach(function(e){ e.classList.remove("active"); });
       el.classList.add("active");
       if(!started) start();
-      var p = toXZ(st.lat, st.lng);
-      view.tx = p.x; view.tz = p.z; view.dist = 46; view.pol = 0.88; view.az = -0.5;
+      if(viewer) flyToView(st.lng, st.lat, 0, -2500, 1950, 0, -52);
       stage.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "center"});
     }
     el.addEventListener("click", go);
     el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
   });
 
-  function makeLabel(text, sub, accent, scale){
-    var cv=document.createElement("canvas"); cv.width=512; cv.height=144;
-    var ctx=cv.getContext("2d");
-    ctx.fillStyle="rgba(7,10,9,0.88)"; ctx.strokeStyle=accent; ctx.lineWidth=4;
-    ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(6,6,500,132,18); else ctx.rect(6,6,500,132); ctx.fill(); ctx.stroke();
-    ctx.fillStyle="#eef4ef"; ctx.font="900 44px 'Zen Kaku Gothic New',sans-serif"; ctx.textAlign="center"; ctx.fillText(text,256,62);
-    ctx.fillStyle="#b3c6ba"; ctx.font="700 30px 'Zen Kaku Gothic New',sans-serif"; ctx.fillText(sub,256,108);
-    var tex=new THREE.CanvasTexture(cv); tex.anisotropy=4;
-    var mat=new THREE.SpriteMaterial({map:tex, transparent:true, depthTest:false});
-    var sp=new THREE.Sprite(mat); sp.scale.set(11*scale, 3.1*scale, 1); sp.renderOrder=20; return sp;
+  /* ---------- pin images (canvas) ---------- */
+  function stationPin(colorCss){
+    var cv = document.createElement("canvas"); cv.width = 72; cv.height = 88;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "rgba(0,0,0,0.30)";
+    ctx.beginPath(); ctx.ellipse(36, 83, 15, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = colorCss; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(17, 44); ctx.lineTo(55, 44); ctx.lineTo(36, 82); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(36, 32, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(36, 32, 10.5, 0, Math.PI * 2); ctx.fill();
+    return cv;
   }
-  function makeGlowTexture(){
-    var cv=document.createElement("canvas"); cv.width=256; cv.height=256; var ctx=cv.getContext("2d");
-    var gr=ctx.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,"rgba(255,240,150,0.95)"); gr.addColorStop(0.35,"rgba(255,214,64,0.55)"); gr.addColorStop(1,"rgba(255,214,64,0)");
-    ctx.fillStyle=gr; ctx.fillRect(0,0,256,256);
-    return new THREE.CanvasTexture(cv);
+  function boltPath(ctx, cx, cy, s){
+    ctx.beginPath();
+    ctx.moveTo(cx + 0.16 * s, cy - 0.52 * s);
+    ctx.lineTo(cx - 0.28 * s, cy + 0.10 * s);
+    ctx.lineTo(cx - 0.02 * s, cy + 0.10 * s);
+    ctx.lineTo(cx - 0.14 * s, cy + 0.54 * s);
+    ctx.lineTo(cx + 0.34 * s, cy - 0.08 * s);
+    ctx.lineTo(cx + 0.10 * s, cy - 0.08 * s);
+    ctx.closePath();
   }
-  function makeDotTexture(){
-    var cv=document.createElement("canvas"); cv.width=64; cv.height=64; var ctx=cv.getContext("2d");
-    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(32,32,22,0,Math.PI*2); ctx.fill();
-    return new THREE.CanvasTexture(cv);
-  }
-
-  function init(){
-    var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    var scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a0f0c); scene.fog=new THREE.Fog(0x0a0f0c,140,260);
-    var camera=new THREE.PerspectiveCamera(50,1,0.1,500);
-    scene.add(new THREE.AmbientLight(0xffffff,0.75));
-    var dl=new THREE.DirectionalLight(0xffffff,0.9); dl.position.set(40,80,20); scene.add(dl);
-    var dl2=new THREE.DirectionalLight(0x7cc7ff,0.35); dl2.position.set(-50,40,-30); scene.add(dl2);
-
-    // ground
-    var ground=new THREE.Mesh(new THREE.PlaneGeometry(150,150), new THREE.MeshLambertMaterial({color:0x141b17}));
-    ground.rotation.x=-Math.PI/2; ground.position.y=-0.02; scene.add(ground);
-    var grid=new THREE.GridHelper(150,75,0x26312a,0x1c2620); grid.position.y=0.01; grid.material.transparent=true; grid.material.opacity=0.5; scene.add(grid);
-
-    // station positions
-    STATIONS.forEach(function(s){ var p=toXZ(s.lat,s.lng); s.x=p.x; s.z=p.z; });
-    var kp=toXZ(38.27250,140.87050); kirinjiPos=kp;
-
-    // buildings (PLATEAU-style extruded, schematic)
-    var randB=rng(42);
-    var positions=[];
-    for(var gx=-52; gx<=52; gx+=3.4){ for(var gz=-58; gz<=58; gz+=3.4){ if(randB()<0.42) continue; positions.push({x:gx+(randB()-0.5)*1.4, z:gz+(randB()-0.5)*1.4, r:randB()}); } }
-    var boxGeo=new THREE.BoxGeometry(1,1,1); boxGeo.translate(0,0.5,0);
-    var boxMat=new THREE.MeshLambertMaterial({color:0xffffff});
-    var inst=new THREE.InstancedMesh(boxGeo, boxMat, positions.length);
-    var m4=new THREE.Matrix4(), q=new THREE.Quaternion(), sc=new THREE.Vector3(), pv=new THREE.Vector3(), col=new THREE.Color();
-    positions.forEach(function(b,i){
-      var dMin=999; STATIONS.slice(0,3).forEach(function(s){ var d=Math.hypot(b.x-s.x,b.z-s.z); if(d<dMin)dMin=d; });
-      var h=Math.max(0.35, Math.min(3.1, 3.4 - dMin*0.16 + b.r*0.9));
-      // keep Kirinji immediate spot clear
-      if(Math.hypot(b.x-kp.x,b.z-kp.z)<2.2) h=0.001;
-      sc.set(1.1+b.r*1.1, h, 1.1+((b.r*7)%1)*1.0); pv.set(b.x,0,b.z); m4.compose(pv,q,sc); inst.setMatrixAt(i,m4);
-      var tone=0.55+ b.r*0.35; col.setRGB(0.42*tone+0.18,0.50*tone+0.20,0.47*tone+0.19); inst.setColorAt(i,col);
-    });
-    inst.instanceMatrix.needsUpdate=true; if(inst.instanceColor) inst.instanceColor.needsUpdate=true; scene.add(inst);
-
-    var dotTex=makeDotTexture();
-    // stations: circles + pins (no store names on pins)
-    STATIONS.forEach(function(s, idx){
-      // 1km circle
-      var pts=[]; for(var a=0;a<=72;a++){ var th=a/72*Math.PI*2; pts.push(new THREE.Vector3(s.x+Math.cos(th)*10, 0.07, s.z+Math.sin(th)*10)); }
-      var cg=new THREE.BufferGeometry().setFromPoints(pts);
-      var circle=new THREE.Line(cg, new THREE.LineBasicMaterial({color:s.color, transparent:true, opacity:0.95})); scene.add(circle);
-      var disc=new THREE.Mesh(new THREE.CircleGeometry(10,48), new THREE.MeshBasicMaterial({color:s.color, transparent:true, opacity:0.07, depthWrite:false}));
-      disc.rotation.x=-Math.PI/2; disc.position.set(s.x,0.04,s.z); scene.add(disc);
-      // station centre
-      var centre=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.32,0.5,12), new THREE.MeshBasicMaterial({color:s.color}));
-      centre.position.set(s.x,0.25,s.z); scene.add(centre);
-      var label=makeLabel(s.name, s.count+"店 ・ 働く人 "+s.workers.toLocaleString()+"人", s.css, 1);
-      label.position.set(s.x,3.6,s.z); scene.add(label);
-      // ramen pins: small dots only, distribution image inside circle
-      var rand=rng(100+idx*17);
-      var arr=new Float32Array(s.count*3);
-      for(var i=0;i<s.count;i++){ var rr=Math.sqrt(rand())*9.1, tt=rand()*Math.PI*2; arr[i*3]=s.x+Math.cos(tt)*rr; arr[i*3+1]=0.55+rand()*0.35; arr[i*3+2]=s.z+Math.sin(tt)*rr; }
-      var pg=new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(arr,3));
-      var pm=new THREE.PointsMaterial({size:0.85, map:dotTex, color:s.color, transparent:true, depthWrite:false, sizeAttenuation:true});
-      var points=new THREE.Points(pg,pm); scene.add(points);
-      // small stems for density feel (short lines via points already) - add tiny spheres for first few? keep points only for perf
-    });
-
-    // ---- Kirinji electric pin (only labelled pin) ----
-    var kg=new THREE.Group(); kg.position.set(kp.x,0,kp.z); scene.add(kg);
-    var glowTex=makeGlowTexture();
-    var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending}));
-    glow.scale.set(16,16,1); glow.position.y=6.2; kg.add(glow);
-    var pinMat=new THREE.MeshBasicMaterial({color:0xffe66d});
-    var head=new THREE.Mesh(new THREE.SphereGeometry(1.55,24,18), pinMat); head.position.y=6.4; kg.add(head);
-    var inner=new THREE.Mesh(new THREE.SphereGeometry(0.85,18,14), new THREE.MeshBasicMaterial({color:0xffffff})); inner.position.y=6.4; kg.add(inner);
-    var cone=new THREE.Mesh(new THREE.ConeGeometry(1.35,5.2,20), pinMat); cone.rotation.x=Math.PI; cone.position.y=3.2; kg.add(cone);
-    var beam=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.55,7,10), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.75})); beam.position.y=3.2; kg.add(beam);
-    var light=new THREE.PointLight(0xffd740, 2.2, 45); light.position.y=6.5; kg.add(light);
-    var baseRing=new THREE.Mesh(new THREE.RingGeometry(1.9,2.25,40), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.95, side:THREE.DoubleSide}));
-    baseRing.rotation.x=-Math.PI/2; baseRing.position.y=0.09; kg.add(baseRing);
-    var kLabel=makeLabel("⚡ 自家製麺キリンジ","二日町15-15 ・ 実位置","#ffe66d",1.55);
-    kLabel.position.y=10.6; kg.add(kLabel);
-
-    // lightning bolts
-    var bolts=[];
-    function boltPoints(){
-      var pts=[]; var sx=(Math.random()-0.5)*1.2, sz=(Math.random()-0.5)*1.2; var x=sx, z=sz, y=7.6;
-      pts.push(new THREE.Vector3(x,y,z));
-      var segs=5; for(var i=1;i<=segs;i++){ y-= (5.8/segs); x+=(Math.random()-0.5)*1.5; z+=(Math.random()-0.5)*1.5; pts.push(new THREE.Vector3(x,y,z)); }
-      return pts;
-    }
-    for(var b=0;b<11;b++){
-      var bg=new THREE.BufferGeometry().setFromPoints(boltPoints());
-      var bl=new THREE.Line(bg, new THREE.LineBasicMaterial({color: b%2?0xffffff:0xffe66d, transparent:true, opacity:0.95}));
-      kg.add(bl); bolts.push(bl);
-    }
-    // pulsing rings
-    var pulses=[];
-    for(var p=0;p<2;p++){
-      var ring=new THREE.Mesh(new THREE.RingGeometry(0.95,1.05,40), new THREE.MeshBasicMaterial({color:0xffe66d, transparent:true, opacity:0.6, side:THREE.DoubleSide}));
-      ring.rotation.x=-Math.PI/2; ring.position.y=0.1; ring.userData.phase=p*0.5; kg.add(ring); pulses.push(ring);
-    }
-
-    // controls: drag rotate, wheel/pinch zoom, drag with shift/right = pan target in plane
-    var dragging=false, px=0, py=0, pinchD=0;
-    canvas.addEventListener("pointerdown", function(e){ dragging=true; lastInteract=performance.now(); px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener("pointermove", function(e){ if(!dragging) return; lastInteract=performance.now(); var dx=e.clientX-px, dy=e.clientY-py; px=e.clientX; py=e.clientY; if(e.shiftKey){ view.tx-=dx*0.05; view.tz-=dy*0.05; } else { view.az-=dx*0.006; view.pol=Math.max(0.25, Math.min(1.35, view.pol-dy*0.005)); } });
-    function endDrag(){ dragging=false; }
-    canvas.addEventListener("pointerup", endDrag); canvas.addEventListener("pointercancel", endDrag);
-    canvas.addEventListener("wheel", function(e){ e.preventDefault(); lastInteract=performance.now(); view.dist=Math.max(28, Math.min(175, view.dist + e.deltaY*0.08)); }, {passive:false});
-    canvas.addEventListener("touchmove", function(e){ if(e.touches.length===2){ var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(pinchD) view.dist=Math.max(28,Math.min(175, view.dist - (d-pinchD)*0.25)); pinchD=d; } }, {passive:true});
-    canvas.addEventListener("touchend", function(){ pinchD=0; });
-
-    function resize(){
-      var w=stage.clientWidth, h=stage.clientHeight; if(!w||!h) return;
-      renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
-    }
-    resize(); if("ResizeObserver" in window) new ResizeObserver(resize).observe(stage); window.addEventListener("resize", resize);
-
-    var lastBolt=0; var lastInteract=0; var lastBurst=0; var boltGap=document.documentElement.classList.contains("motion-lite")?180:85;
-    function animate(ts){
-      requestAnimationFrame(animate);
-      // auto-rotate slowly when idle (stops while dragging, resumes after 3s)
-      if(!reduceMotion && !dragging && ts-lastInteract>3000){ view.az += document.documentElement.classList.contains("motion-lite") ? 0.0018 : 0.0034; }
-      // smooth follow
-      ["az","pol","dist","tx","tz"].forEach(function(k){ var pk="_"+k; view[pk]+=(view[k]-view[pk])*0.12; });
-      var sp=Math.sin(view._pol), y=Math.cos(view._pol);
-      camera.position.set(view._tx + view._dist*sp*Math.sin(view._az), view._dist*y, view._tz + view._dist*sp*Math.cos(view._az));
-      camera.lookAt(view._tx,0,view._tz);
-      if(!reduceMotion){
-        var t=ts*0.001;
-        var flick=15+Math.sin(t*3.4)*3.4+Math.random()*1.6;
-        glow.scale.set(flick+2, flick+2, 1);
-        light.intensity=2.9+Math.sin(t*9)*1.0+Math.random()*0.85;
-        head.scale.setScalar(1+Math.sin(t*5.5)*0.10+Math.random()*0.05);
-        beam.material.opacity=0.5+Math.random()*0.5;
-        pulses.forEach(function(r){ var ph=((t*0.7)+r.userData.phase)%1; var s=1+ph*8.5; r.scale.set(s,s,s); r.material.opacity=0.75*(1-ph); });
-        /* periodic lightning burst from the Kirinji pin (every ~4.2s) */
-        if(ts-lastBurst>4200) lastBurst=ts;
-        var bp=ts-lastBurst;
-        if(bp<380){
-          var bk=1-bp/380;
-          light.intensity+=3.4*bk;
-          glow.scale.multiplyScalar(1+0.3*bk);
-          head.scale.multiplyScalar(1+0.16*bk);
-        }
-        var gapNow = bp<380 ? 34 : boltGap;
-        if(ts-lastBolt>gapNow){ lastBolt=ts; bolts.forEach(function(bl){ bl.geometry.dispose(); bl.geometry=new THREE.BufferGeometry().setFromPoints(boltPoints()); bl.material.opacity= bp<380 ? 1 : 0.6+Math.random()*0.4; }); }
-      } else {
-        glow.scale.set(15,15,1);
+  function kirinjiFrame(withSparks, seed){
+    var cv = document.createElement("canvas"); cv.width = 220; cv.height = 264;
+    var ctx = cv.getContext("2d");
+    var rand = rng(seed);
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    ctx.beginPath(); ctx.ellipse(110, 254, 46, 9, 0, 0, Math.PI * 2); ctx.fill();
+    if(withSparks){
+      for(var i = 0; i < 9; i++){
+        var ang = rand() * Math.PI * 2, r0 = 88 + rand() * 14, r1 = r0 + 14 + rand() * 22;
+        var cx = 110, cy = 102;
+        ctx.strokeStyle = i % 2 ? "#ffffff" : "#ffe66d"; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+        ctx.lineTo(cx + Math.cos(ang + 0.25) * (r0 + r1) / 2, cy + Math.sin(ang + 0.25) * (r0 + r1) / 2);
+        ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+        ctx.stroke();
       }
-      renderer.render(scene,camera);
     }
-    requestAnimationFrame(animate);
+    ctx.fillStyle = "#ffe66d"; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(60, 138); ctx.lineTo(160, 138); ctx.lineTo(110, 250); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(110, 102, 74, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(110, 102, 47, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#1a1400";
+    boltPath(ctx, 110, 102, 96); ctx.fill();
+    return cv;
+  }
+  function glowImage(){
+    var cv = document.createElement("canvas"); cv.width = 256; cv.height = 256;
+    var ctx = cv.getContext("2d");
+    var gr = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, "rgba(255,240,150,0.95)");
+    gr.addColorStop(0.35, "rgba(255,214,64,0.55)");
+    gr.addColorStop(1, "rgba(255,214,64,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, 256, 256);
+    return cv;
+  }
+  function circlePositions(lng, lat, radiusM, width){
+    var pts = [];
+    var cosLat = Math.cos(lat * Math.PI / 180);
+    for(var i = 0; i <= 96; i++){
+      var th = i / 96 * Math.PI * 2;
+      var dx = Math.cos(th) * radiusM, dy = Math.sin(th) * radiusM;
+      pts.push(Cesium.Cartesian3.fromDegrees(lng + dx / (111320 * cosLat), lat + dy / 110540, width));
+    }
+    return pts;
+  }
+
+  /* ---------- main ---------- */
+  function init(){
+    viewer = new Cesium.Viewer("cesiumContainer", {
+      animation: false, timeline: false, baseLayerPicker: false, geocoder: false,
+      homeButton: false, sceneModePicker: false, navigationHelpButton: false,
+      fullscreenButton: false, selectionIndicator: false, infoBox: false,
+      imageryProvider: false,
+      terrainProvider: new Cesium.EllipsoidTerrainProvider()
+    });
+    viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2);
+    viewer.scene.backgroundColor = Cesium.Color.fromCssColorString("#9fb4c6");
+    if(viewer.scene.skyBox) viewer.scene.skyBox.show = false;
+    if(viewer.scene.skyAtmosphere) viewer.scene.skyAtmosphere.show = false;
+    viewer.scene.fog.enabled = false;
+    viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString("#232b26");
+    var ctl = viewer.scene.screenSpaceCameraController;
+    ctl.minimumZoomDistance = 320;
+    ctl.maximumZoomDistance = 28000;
+
+    /* 地面：地理院タイル シームレス空中写真 */
+    var gsi = new Cesium.UrlTemplateImageryProvider({
+      url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+      maximumLevel: 18,
+      credit: new Cesium.Credit("国土地理院")
+    });
+    viewer.imageryLayers.addImageryProvider(gsi);
+
+    /* 建物：PLATEAU 仙台市 実データ（3D Tiles） */
+    Cesium.Cesium3DTileset.fromUrl(PLATEAU_URL, { maximumScreenSpaceError: lite ? 32 : 16 }).then(function(ts){
+      tileset = ts;
+      try{ ts.style = new Cesium.Cesium3DTileStyle({ color: "rgba(255,255,255,0.88)" }); }catch(e){}
+      viewer.scene.primitives.add(ts);
+    }).catch(function(){
+      if(bldgBtn) bldgBtn.textContent = "建物：読込失敗";
+    });
+
+    /* ---- overlays ---- */
+    var points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
+    STATIONS.forEach(function(st, idx){
+      var col = Cesium.Color.fromCssColorString(st.css);
+      /* 半径1kmの円 */
+      viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(st.lng, st.lat, 0),
+        ellipse: {
+          semiMajorAxis: 1000, semiMinorAxis: 1000, height: 2,
+          material: col.withAlpha(0.10), outline: false
+        }
+      });
+      viewer.entities.add({
+        polyline: {
+          positions: circlePositions(st.lng, st.lat, 1000, 6),
+          width: 3,
+          material: new Cesium.PolylineGlowMaterialProperty({ glowPower: 0.25, color: col.withAlpha(0.95) })
+        }
+      });
+      /* 店名なしの店舗ピン（位置は目安・分布イメージ） */
+      var rand = rng(100 + idx * 17);
+      var cosLat = Math.cos(st.lat * Math.PI / 180);
+      for(var i = 0; i < st.count; i++){
+        var rr = Math.sqrt(rand()) * 905, tt = rand() * Math.PI * 2;
+        var dx = Math.cos(tt) * rr, dy = Math.sin(tt) * rr;
+        points.add({
+          position: Cesium.Cartesian3.fromDegrees(st.lng + dx / (111320 * cosLat), st.lat + dy / 110540, 18),
+          color: col, pixelSize: lite ? 5 : 6,
+          outlineColor: Cesium.Color.WHITE.withAlpha(0.4), outlineWidth: 1
+        });
+      }
+      /* 駅ピン＋ラベル */
+      viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(st.lng, st.lat, 0),
+        billboard: {
+          image: stationPin(st.css), verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          heightReference: Cesium.HeightReference.NONE, disableDepthTestDistance: 30000
+        },
+        label: {
+          text: st.name + "\n" + st.count + "店 ・ 働く人 " + st.workers.toLocaleString() + "人",
+          font: "700 15px 'Zen Kaku Gothic New', sans-serif",
+          fillColor: Cesium.Color.WHITE, outlineColor: Cesium.Color.BLACK, outlineWidth: 3,
+          style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+          verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+          pixelOffset: new Cesium.Cartesian2(0, -94),
+          disableDepthTestDistance: 30000
+        }
+      });
+    });
+
+    /* ---- 自家製麺キリンジ：電流が光る特大ピン（実位置） ---- */
+    var kPos = Cesium.Cartesian3.fromDegrees(KIRINJI.lng, KIRINJI.lat, 0);
+    orbitTarget = Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, 0);
+    var frames = [];
+    for(var f = 0; f < 6; f++) frames.push(kirinjiFrame(true, 700 + f * 31));
+    var stillFrame = kirinjiFrame(false, 7);
+    /* glow */
+    viewer.entities.add({
+      position: Cesium.Cartesian3.fromDegrees(KIRINJI.lng, KIRINJI.lat, 170),
+      billboard: {
+        image: glowImage(), color: Cesium.Color.fromCssColorString("#ffd740"),
+        scale: new Cesium.CallbackProperty(function(){
+          if(reduceMotion) return 3.4;
+          var t = Date.now() * 0.001;
+          return 3.4 + Math.sin(t * 3.4) * 0.45 + Math.random() * 0.12;
+        }, false),
+        disableDepthTestDistance: 30000
+      }
+    });
+    /* pin body */
+    viewer.entities.add({
+      position: kPos,
+      billboard: {
+        image: new Cesium.CallbackProperty(function(){
+          if(reduceMotion) return stillFrame;
+          return frames[Math.floor(Date.now() / 130) % frames.length];
+        }, false),
+        scale: new Cesium.CallbackProperty(function(){
+          if(reduceMotion) return 1;
+          var t = Date.now() * 0.001;
+          return 1 + Math.sin(t * 5.5) * 0.06;
+        }, false),
+        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        disableDepthTestDistance: 30000
+      },
+      label: {
+        text: "⚡ 自家製麺キリンジ",
+        font: "900 20px 'Zen Kaku Gothic New', sans-serif",
+        fillColor: Cesium.Color.fromCssColorString("#ffe66d"),
+        outlineColor: Cesium.Color.BLACK, outlineWidth: 4,
+        style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+        verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+        pixelOffset: new Cesium.Cartesian2(0, -282),
+        disableDepthTestDistance: 30000
+      }
+    });
+    /* base ring + pulses */
+    viewer.entities.add({
+      polyline: {
+        positions: circlePositions(KIRINJI.lng, KIRINJI.lat, 60, 8),
+        width: 4, material: Cesium.Color.fromCssColorString("#ffe66d")
+      }
+    });
+    function phase(){ return (Date.now() / 2600) % 1; }
+    [0, 0.5].forEach(function(off){
+      viewer.entities.add({
+        position: kPos,
+        ellipse: {
+          semiMajorAxis: new Cesium.CallbackProperty(function(){
+            if(reduceMotion) return 150;
+            return 60 + ((phase() + off) % 1) * 300;
+          }, false),
+          semiMinorAxis: new Cesium.CallbackProperty(function(){
+            if(reduceMotion) return 150;
+            return 60 + ((phase() + off) % 1) * 300;
+          }, false),
+          height: 5,
+          material: new Cesium.ColorMaterialProperty(new Cesium.CallbackProperty(function(){
+            if(reduceMotion) return Cesium.Color.fromCssColorString("#ffe66d").withAlpha(0.35);
+            var ph = (phase() + off) % 1;
+            return Cesium.Color.fromCssColorString("#ffe66d").withAlpha(0.6 * (1 - ph));
+          }, false)),
+          outline: false
+        }
+      });
+    });
+
+    /* ---- initial view: 斜め上空から仙台市街 ---- */
+    viewer.camera.lookAt(
+      Cesium.Cartesian3.fromDegrees(CENTER.lng, CENTER.lat, 0),
+      new Cesium.HeadingPitchRange(Cesium.Math.toRadians(-18), Cesium.Math.toRadians(-52), 11500)
+    );
+    viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+
+    /* ---- interaction / auto-rotate ---- */
+    viewer.camera.moveStart.addEventListener(function(){ userInteracting = true; });
+    viewer.camera.moveEnd.addEventListener(function(){ userInteracting = false; lastInteract = performance.now(); });
+    stage.addEventListener("pointerdown", function(){ lastInteract = performance.now(); }, {passive: true});
+    stage.addEventListener("wheel", function(){ lastInteract = performance.now(); }, {passive: true});
+    lastInteract = performance.now(); lastTick = performance.now();
+    viewer.clock.onTick.addEventListener(function(){
+      var now = performance.now();
+      var dt = Math.min((now - lastTick) / 1000, 0.1); lastTick = now;
+      if(reduceMotion || flying || userInteracting) return;
+      if(now - lastInteract < 3500 || !orbitTarget) return;
+      var ang = 0.021 * dt; /* 約1.2度/秒 */
+      var enu = Cesium.Transforms.eastNorthUpToFixedFrame(orbitTarget);
+      var inv = Cesium.Matrix4.inverse(enu, new Cesium.Matrix4());
+      var local = Cesium.Matrix4.multiplyByPoint(inv, viewer.camera.positionWC, new Cesium.Cartesian3());
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var rotated = new Cesium.Cartesian3(local.x * ca - local.y * sa, local.x * sa + local.y * ca, local.z);
+      var newPos = Cesium.Matrix4.multiplyByPoint(enu, rotated, new Cesium.Cartesian3());
+      var dir = Cesium.Cartesian3.normalize(Cesium.Cartesian3.subtract(orbitTarget, newPos, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+      var normal = Cesium.Cartesian3.normalize(orbitTarget, new Cesium.Cartesian3());
+      var right = Cesium.Cartesian3.normalize(Cesium.Cartesian3.cross(dir, normal, new Cesium.Cartesian3()), new Cesium.Cartesian3());
+      var up = Cesium.Cartesian3.cross(right, dir, new Cesium.Cartesian3());
+      viewer.camera.setView({ destination: newPos, orientation: { direction: dir, up: up } });
+    });
   }
 })();
+
 </script>
 </body>
 </html>
