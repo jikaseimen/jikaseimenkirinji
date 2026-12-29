@@ -257,6 +257,7 @@ footer a{color:var(--teal)}
 .map-placeholder .big{font-size:22px;font-weight:900;margin:0 0 8px}
 .map-placeholder .small{color:var(--ink2);font-size:14px;margin:0 0 16px;line-height:1.8}
 .map-load{min-height:48px;padding:10px 22px;border-radius:999px;border:1px solid var(--teal);background:var(--teal);color:#06231c;font-weight:900;cursor:pointer;font-family:inherit;font-size:15px}
+.map-load:disabled{opacity:.65;cursor:wait}
 .map-hud{position:absolute;left:12px;top:12px;background:rgba(7,10,9,.82);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:290px;backdrop-filter:blur(6px)}
 .map-hud b{color:var(--ink)}
 .map-hud .kirinji{color:#ffe66d;font-weight:900}
@@ -542,13 +543,13 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   html.motion-on .finale.play .fline.climax::after{transform:translateX(-50%) scaleX(1) !important}
   .finale::before{animation:none !important}
 }
-</style>
-<style>
+/* ---------- VS position: hard override (mobile duel) ---------- */
 @media(max-width:820px){
- .duel{grid-template-columns:1fr 1fr !important;position:relative !important}
- .duel .vs{position:absolute !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;z-index:6 !important;width:48px;height:48px}
+  .duel{grid-template-columns:1fr 1fr !important;position:relative !important}
+  .duel .vs{position:absolute !important;left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;z-index:6 !important;width:48px;height:48px}
 }
-</style></head>
+</style>
+</head>
 <body>
 
 <header class="hero">
@@ -1560,34 +1561,62 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   var KIRINJI = {lat:38.27250, lng:140.87050};
   var CENTER = {lat:38.27000, lng:140.87700};
   var PLATEAU_URL = "https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/04-bldg-maxlod2-2024/tileset.json";
-  var CESIUM_BASE = "https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/";
+  /* 配信元は3つ用意し、1つが失敗・タイムアウトしたら自動で次に切り替える（スマホ回線対策） */
+  var CESIUM_SOURCES = [
+    "https://cdn.jsdelivr.net/npm/cesium@1.123/Build/Cesium/",
+    "https://unpkg.com/cesium@1.123/Build/Cesium/",
+    "https://cesium.com/downloads/cesiumjs/releases/1.123/Build/Cesium/"
+  ];
 
   function rng(seed){ var t=seed>>>0; return function(){ t+=0x6D2B79F5; var r=Math.imul(t^t>>>15,1|t); r^=r+Math.imul(r^r>>>7,61|r); return ((r^r>>>14)>>>0)/4294967296; }; }
 
-  function loadCesium(cb){
-    if(window.Cesium){ cb(); return; }
-    window.CESIUM_BASE_URL = CESIUM_BASE;
-    var link = document.createElement("link");
-    link.rel = "stylesheet"; link.href = CESIUM_BASE + "Widgets/widgets.css";
-    document.head.appendChild(link);
-    var s = document.createElement("script");
-    s.src = CESIUM_BASE + "Cesium.js";
-    s.onload = function(){ cb(); };
-    s.onerror = function(){ failMsg(); };
-    document.head.appendChild(s);
+  function loadCesium(onOk, onFail){
+    if(window.Cesium && window.Cesium.Viewer){ onOk(); return; }
+    var idx = 0;
+    function attempt(){
+      if(idx >= CESIUM_SOURCES.length){ onFail(); return; }
+      var base = CESIUM_SOURCES[idx++];
+      window.CESIUM_BASE_URL = base;
+      var link = document.createElement("link");
+      link.rel = "stylesheet"; link.href = base + "Widgets/widgets.css";
+      document.head.appendChild(link);
+      var s = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function(){
+        if(done) return; done = true;
+        if(s.parentNode) s.parentNode.removeChild(s);
+        attempt();
+      }, 25000);
+      s.src = base + "Cesium.js";
+      s.onload = function(){
+        if(done) return; done = true; clearTimeout(timer);
+        if(window.Cesium && window.Cesium.Viewer){ onOk(); }
+        else { if(s.parentNode) s.parentNode.removeChild(s); attempt(); }
+      };
+      s.onerror = function(){
+        if(done) return; done = true; clearTimeout(timer);
+        if(s.parentNode) s.parentNode.removeChild(s);
+        attempt();
+      };
+      document.head.appendChild(s);
+    }
+    attempt();
   }
   function failMsg(){
+    loading = false;
     var small = placeholder.querySelector(".small");
-    if(small) small.textContent = "3Dライブラリの読み込みに失敗しました。下の駅一覧で数字は確認できます。";
-    if(loadBtn) loadBtn.textContent = "読み込み失敗";
+    if(small) small.innerHTML = "3Dライブラリの読み込みに失敗しました。通信環境のよい場所で、もう一度お試しください。<br>下の駅一覧でも数字は確認できます。";
+    if(loadBtn){ loadBtn.disabled = false; loadBtn.textContent = "もう一度読み込む"; }
   }
   function start(){
     if(started || loading) return; loading = true;
-    if(loadBtn) loadBtn.textContent = "読み込み中…";
+    if(loadBtn){ loadBtn.disabled = true; loadBtn.textContent = "読み込み中…"; }
     loadCesium(function(){
       try{ init(); started = true; placeholder.style.display = "none"; hud.hidden = false; }
       catch(e){ failMsg(); if(loadBtn) loadBtn.textContent = "3Dは表示できません"; }
       loading = false;
+    }, function(){
+      failMsg();
     });
   }
   if(loadBtn) loadBtn.addEventListener("click", start);
