@@ -281,8 +281,8 @@ html.motion-on .duel .side.koda.in{animation:flyRight .7s cubic-bezier(.2,.9,.25
 html.motion-on .duel .big .count{display:inline-block;will-change:transform}
 html.motion-on .duel .big.slam .count{animation:slamNum .55s cubic-bezier(.12,2.2,.3,1) forwards}
 @keyframes slamNum{0%{transform:scale(2.6) translateY(-.18em);opacity:0;filter:blur(6px)}55%{transform:scale(.88) translateY(.03em);opacity:1;filter:blur(0)}75%{transform:scale(1.1)}100%{transform:scale(1) translateY(0)}}
-html.motion-on .duel.slammed{animation:stageShake .38s linear}
-@keyframes stageShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-2px,1px)}}
+html.motion-on .duel.slammed{animation:stageShake .52s linear}
+@keyframes stageShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-8px,4px) rotate(-.35deg)}35%{transform:translate(7px,-4px) rotate(.3deg)}55%{transform:translate(-5px,2px)}75%{transform:translate(3px,-1px)}90%{transform:translate(-1px,1px)}}
 html.motion-on .duel .vs{opacity:0}
 html.motion-on .duel .vs.in{opacity:1;animation:vsPop .5s cubic-bezier(.2,2,.3,1) forwards,vsBeat 1.6s ease-in-out .6s infinite}
 @keyframes vsPop{from{opacity:0;transform:scale(3)}to{opacity:1;transform:scale(1)}}
@@ -370,6 +370,52 @@ html.motion-on .station-list div.in,html.motion-on .map-legend .lg.in{animation:
 html.motion-lite .hero::after{animation:none}
 html.motion-lite .duel .vs.in{animation:vsPop .5s cubic-bezier(.2,2,.3,1) forwards}
 html.motion-lite .rcard::after{display:none}
+/* ================= IMPACT+ (second wave) ================= */
+/* background grid drifts faster; hero scanlines slide */
+html.motion-on body::before{animation-duration:9s,9s}
+html.motion-lite body::before{animation-duration:26s}
+html.motion-on .hero::before{animation:scanDrift 7s linear infinite}
+@keyframes scanDrift{from{background-position:0 0}to{background-position:0 47px}}
+/* hero particle canvas (JS, desktop full mode only) */
+.hero-particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.85}
+/* section headings: shine sweep runs forever */
+html.motion-on .sec-head h2{
+  background:linear-gradient(105deg,var(--ink) 32%,#ffffff 46%,var(--teal) 52%,var(--gold) 56%,var(--ink) 68%);
+  background-size:230% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:headShine 5.5s ease-in-out infinite}
+@keyframes headShine{0%,52%{background-position:125% 0}88%,100%{background-position:-70% 0}}
+/* divider bar: gradient keeps flowing after it grows */
+html.motion-on .sec-head .secbar{background-size:220% 100%;animation:barFlow 2.6s linear infinite}
+@keyframes barFlow{from{background-position:0 0}to{background-position:220% 0}}
+/* board title shimmers */
+html.motion-on .board-head .bt{animation:btGlow 3.4s ease-in-out infinite}
+@keyframes btGlow{0%,100%{text-shadow:0 0 4px rgba(238,194,94,.25)}50%{text-shadow:0 0 16px rgba(238,194,94,.8)}}
+/* VS: pop + beat + electric glow */
+html.motion-on .duel .vs.in{animation:vsPop .5s cubic-bezier(.2,2,.3,1) forwards,vsBeat 1.25s ease-in-out .6s infinite,vsGlow 1.25s ease-in-out .6s infinite}
+@keyframes vsGlow{0%,100%{text-shadow:0 0 6px rgba(238,194,94,.35)}50%{text-shadow:0 0 26px rgba(238,194,94,.95),0 0 46px rgba(255,106,85,.55)}}
+/* shockwave ring spawned on slam (JS) */
+.shockwave{position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;border:3px solid currentColor;opacity:0;z-index:3}
+.duel .side.kita .shockwave{color:var(--coral)}
+.duel .side.koda .shockwave{color:var(--teal)}
+html.motion-on .shockwave.go{animation:shockOut .95s cubic-bezier(.16,.8,.3,1) forwards}
+@keyframes shockOut{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.32)}}
+.shockwave.go2{animation-delay:.12s}
+/* numbers react: hover / tap bounce + glow (no recounting) */
+.duel .big .count,.rcard .rv,.wrow .wv{display:inline-block}
+html.motion-on .duel .big .count,html.motion-on .rcard .rv,html.motion-on .wrow .wv,html.motion-on .dmeta{transition:transform .25s cubic-bezier(.2,2,.3,1),text-shadow .25s ease}
+html.motion-on .duel .big:hover .count,html.motion-on .rcard .rv:hover,html.motion-on .wrow .wv:hover{transform:scale(1.07);text-shadow:0 0 24px rgba(238,194,94,.6)}
+html.motion-on .bump{animation:bumpNum .45s cubic-bezier(.2,2.2,.3,1)}
+@keyframes bumpNum{0%{transform:scale(1)}35%{transform:scale(1.17)}100%{transform:scale(1)}}
+/* ranking rows: periodic wave sweep */
+html.motion-on .frow.wave{animation:rowWave .7s ease-out}
+@keyframes rowWave{0%{background:rgba(47,214,181,.16)}100%{background:transparent}}
+/* station list items double as 3D camera buttons */
+.station-list div{transition:border-color .2s ease,background .2s ease}
+.station-list div:hover{border-color:var(--line2)}
+.station-list div.active{border-color:rgba(238,194,94,.7);background:rgba(238,194,94,.07)}
+/* scroll-velocity skew targets keep their own transitions clean */
+.vel-skew{will-change:transform}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -894,6 +940,16 @@ html.motion-lite .rcard::after{display:none}
   }
   document.getElementById("replayBtn").addEventListener("click", function(){ boardSeen = true; runFlaps(); });
 
+  /* periodic re-flip while the board is on screen (every 30s) */
+  if(!reduce){
+    var boardEl = document.querySelector(".board");
+    setInterval(function(){
+      if(document.hidden || !boardSeen || !boardEl) return;
+      var r = boardEl.getBoundingClientRect();
+      if(r.bottom > 0 && r.top < window.innerHeight) runFlaps();
+    }, 30000);
+  }
+
   /* ---- Volta: ring chart ---- */
   var data = [
     {name:"勾当台公園", val:83, color:"#2fd6b5", per:"24.44軒／万人"},
@@ -1060,8 +1116,19 @@ html.motion-lite .rcard::after{display:none}
   }, base + 260);
   setTimeout(function(){
     if(duel) duel.classList.add("slammed");
-    sides.forEach(function(s){ s.classList.add("flash"); });
-    setTimeout(function(){ if(duel) duel.classList.remove("slammed"); }, 450);
+    sides.forEach(function(s){
+      s.classList.add("flash");
+      /* shockwave rings burst out of each card */
+      for(var w = 0; w < 2; w++){
+        var ring = document.createElement("span");
+        ring.className = "shockwave" + (w ? " go2" : "");
+        ring.setAttribute("aria-hidden", "true");
+        s.appendChild(ring);
+        (function(el){ requestAnimationFrame(function(){ el.classList.add("go"); }); })(ring);
+        setTimeout((function(el){ return function(){ el.remove(); }; })(ring), 1250);
+      }
+    });
+    setTimeout(function(){ if(duel) duel.classList.remove("slammed"); }, 560);
   }, base + 260 + (lite ? 900 : 1150));
   var tk = document.querySelectorAll(".takeaways li");
   setTimeout(function(){ staggerIn(Array.prototype.slice.call(tk), "in", 0); }, base + 700);
@@ -1199,6 +1266,112 @@ html.motion-lite .rcard::after{display:none}
   }
   window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
   onScroll();
+
+  /* ---------- IMPACT+: hero particles (full mode only) ---------- */
+  var heroEl = document.querySelector(".hero");
+  if(heroEl && !lite){
+    var pcv = document.createElement("canvas");
+    pcv.className = "hero-particles"; pcv.setAttribute("aria-hidden", "true");
+    heroEl.insertBefore(pcv, heroEl.firstChild);
+    var pctx = pcv.getContext("2d");
+    var PW = 0, PH = 0, parts = [];
+    var PCOLORS = ["47,214,181", "238,194,94", "255,106,85", "124,199,255"];
+    function pResize(){
+      PW = heroEl.clientWidth; PH = heroEl.clientHeight;
+      pcv.width = PW; pcv.height = PH;
+    }
+    function pSpawn(init){
+      return {
+        x: Math.random() * PW,
+        y: init ? Math.random() * PH : PH + 6,
+        r: 0.8 + Math.random() * 2.1,
+        s: 0.25 + Math.random() * 0.75,
+        sway: Math.random() * Math.PI * 2,
+        sw: 0.2 + Math.random() * 0.7,
+        c: PCOLORS[Math.floor(Math.random() * PCOLORS.length)],
+        a: 0.25 + Math.random() * 0.55
+      };
+    }
+    pResize();
+    for(var pi = 0; pi < 44; pi++) parts.push(pSpawn(true));
+    window.addEventListener("resize", pResize);
+    (function pLoop(){
+      requestAnimationFrame(pLoop);
+      if(document.hidden) return;
+      var hr = heroEl.getBoundingClientRect();
+      if(hr.bottom < -80 || hr.top > window.innerHeight + 80) return; /* off-screen: skip draw */
+      pctx.clearRect(0, 0, PW, PH);
+      parts.forEach(function(p, i){
+        p.y -= p.s; p.sway += 0.012; p.x += Math.sin(p.sway) * p.sw * 0.4;
+        if(p.y < -8) parts[i] = pSpawn(false);
+        pctx.beginPath();
+        pctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pctx.fillStyle = "rgba(" + p.c + "," + p.a + ")";
+        pctx.fill();
+      });
+    })();
+  }
+
+  /* ---------- IMPACT+: scroll-velocity skew + section parallax ---------- */
+  var velEls = [];
+  if(h1) velEls.push(h1);
+  document.querySelectorAll(".sec-head h2").forEach(function(el){ velEls.push(el); });
+  if(!lite) document.querySelectorAll(".fname").forEach(function(el){ velEls.push(el); });
+  velEls.forEach(function(el){ el.classList.add("vel-skew"); });
+  var pxEls = [];
+  [[".board", 0.028], [".volta .ringbox", 0.05], [".duel", 0.02]].forEach(function(pair){
+    var el = document.querySelector(pair[0]);
+    if(el) pxEls.push({el: el, sp: lite ? pair[1] * 0.5 : pair[1], last: 999});
+  });
+  var lastY = window.scrollY || 0, velSm = 0;
+  (function velLoop(){
+    requestAnimationFrame(velLoop);
+    if(document.hidden) return;
+    var y = window.scrollY || window.pageYOffset;
+    velSm += ((y - lastY) - velSm) * 0.16;
+    lastY = y;
+    var sk = Math.max(-1.25, Math.min(1.25, velSm * 0.014));
+    var skCss = Math.abs(sk) < 0.03 ? "" : "skewY(" + sk.toFixed(3) + "deg)";
+    velEls.forEach(function(el){ el.style.transform = skCss; });
+    var vh = window.innerHeight || 800;
+    pxEls.forEach(function(p){
+      var r = p.el.getBoundingClientRect();
+      if(r.bottom < -120 || r.top > vh + 120) return;
+      var off = (r.top + r.height / 2 - vh / 2) * p.sp;
+      off = Math.max(-18, Math.min(18, off));
+      if(Math.abs(off - p.last) > 0.4){
+        p.last = off;
+        p.el.style.transform = "translateY(" + (-off).toFixed(1) + "px)";
+      }
+    });
+  })();
+
+  /* ---------- IMPACT+: ranking rows re-light as a wave ---------- */
+  if(board){
+    setInterval(function(){
+      if(document.hidden) return;
+      var r = board.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > window.innerHeight) return;
+      board.querySelectorAll(".frow").forEach(function(row, i){
+        setTimeout(function(){
+          row.classList.add("wave");
+          setTimeout(function(){ row.classList.remove("wave"); }, 760);
+        }, i * (lite ? 90 : 140));
+      });
+    }, lite ? 9000 : 6000);
+  }
+
+  /* ---------- IMPACT+: numbers bounce on tap / click (no recount) ---------- */
+  document.querySelectorAll(".duel .big, .rcard .rv, .wrow .wv, .dmeta").forEach(function(hit){
+    hit.addEventListener("click", function(){
+      var t = hit.classList.contains("big") ? hit.querySelector(".count") : hit;
+      if(!t) return;
+      t.classList.remove("bump");
+      void t.offsetWidth;
+      t.classList.add("bump");
+      setTimeout(function(){ t.classList.remove("bump"); }, 500);
+    });
+  });
 })();
 </script>
 <script>
@@ -1253,6 +1426,30 @@ html.motion-lite .rcard::after{display:none}
   }
   document.getElementById("mapResetBtn").addEventListener("click", function(){ view.az=-0.55; view.pol=0.92; view.dist=118; view.tx=0; view.tz=2; });
   document.getElementById("mapKirinjiBtn").addEventListener("click", function(){ if(!started) start(); if(kirinjiPos){ view.tx=kirinjiPos.x; view.tz=kirinjiPos.z; view.dist=42; view.pol=0.85; view.az=-0.4; } stage.scrollIntoView({behavior: reduceMotion?"auto":"smooth", block:"center"}); });
+
+  /* station list items fly the camera to that station */
+  var stationEls = document.querySelectorAll(".station-list div");
+  stationEls.forEach(function(el){
+    var b = el.querySelector("b");
+    var nm = b ? b.textContent.trim() : "";
+    var st = null;
+    STATIONS.forEach(function(s){ if(s.name === nm) st = s; });
+    if(!st) return;
+    el.style.cursor = "pointer";
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("title", "3D地図でこの駅へ寄る");
+    function go(){
+      stationEls.forEach(function(e){ e.classList.remove("active"); });
+      el.classList.add("active");
+      if(!started) start();
+      var p = toXZ(st.lat, st.lng);
+      view.tx = p.x; view.tz = p.z; view.dist = 46; view.pol = 0.88; view.az = -0.5;
+      stage.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "center"});
+    }
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+  });
 
   function makeLabel(text, sub, accent, scale){
     var cv=document.createElement("canvas"); cv.width=512; cv.height=144;
@@ -1389,11 +1586,11 @@ html.motion-lite .rcard::after{display:none}
     }
     resize(); if("ResizeObserver" in window) new ResizeObserver(resize).observe(stage); window.addEventListener("resize", resize);
 
-    var lastBolt=0; var lastInteract=0; var boltGap=document.documentElement.classList.contains("motion-lite")?180:85;
+    var lastBolt=0; var lastInteract=0; var lastBurst=0; var boltGap=document.documentElement.classList.contains("motion-lite")?180:85;
     function animate(ts){
       requestAnimationFrame(animate);
       // auto-rotate slowly when idle (stops while dragging, resumes after 3s)
-      if(!reduceMotion && !dragging && ts-lastInteract>3000){ view.az += document.documentElement.classList.contains("motion-lite") ? 0.0011 : 0.0019; }
+      if(!reduceMotion && !dragging && ts-lastInteract>3000){ view.az += document.documentElement.classList.contains("motion-lite") ? 0.0018 : 0.0034; }
       // smooth follow
       ["az","pol","dist","tx","tz"].forEach(function(k){ var pk="_"+k; view[pk]+=(view[k]-view[pk])*0.12; });
       var sp=Math.sin(view._pol), y=Math.cos(view._pol);
@@ -1407,7 +1604,17 @@ html.motion-lite .rcard::after{display:none}
         head.scale.setScalar(1+Math.sin(t*5.5)*0.10+Math.random()*0.05);
         beam.material.opacity=0.5+Math.random()*0.5;
         pulses.forEach(function(r){ var ph=((t*0.7)+r.userData.phase)%1; var s=1+ph*8.5; r.scale.set(s,s,s); r.material.opacity=0.75*(1-ph); });
-        if(ts-lastBolt>boltGap){ lastBolt=ts; bolts.forEach(function(bl){ bl.geometry.dispose(); bl.geometry=new THREE.BufferGeometry().setFromPoints(boltPoints()); bl.material.opacity=0.6+Math.random()*0.4; }); }
+        /* periodic lightning burst from the Kirinji pin (every ~4.2s) */
+        if(ts-lastBurst>4200) lastBurst=ts;
+        var bp=ts-lastBurst;
+        if(bp<380){
+          var bk=1-bp/380;
+          light.intensity+=3.4*bk;
+          glow.scale.multiplyScalar(1+0.3*bk);
+          head.scale.multiplyScalar(1+0.16*bk);
+        }
+        var gapNow = bp<380 ? 34 : boltGap;
+        if(ts-lastBolt>gapNow){ lastBolt=ts; bolts.forEach(function(bl){ bl.geometry.dispose(); bl.geometry=new THREE.BufferGeometry().setFromPoints(boltPoints()); bl.material.opacity= bp<380 ? 1 : 0.6+Math.random()*0.4; }); }
       } else {
         glow.scale.set(15,15,1);
       }
