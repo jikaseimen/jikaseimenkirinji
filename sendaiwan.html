@@ -440,6 +440,10 @@ void main(){
     if(cv.width!==w || cv.height!==h){ cv.width=w; cv.height=h; }
   }
   const t0 = performance.now(); let last = t0, frames = 0, acc = 0, accN = 0, camY = S.alt;
+  let posX = 0, posZ = 0, velX = 0, velZ = 0; const lkeys = {};
+  addEventListener('keydown', e=>{ lkeys[e.code]=true; });
+  addEventListener('keyup', e=>{ lkeys[e.code]=false; });
+  window.__litePos = ()=>({x:posX, z:posZ});
   function draw(now){
     resize();
     const t = (now - t0)/1000, dt = Math.min(0.05, (now-last)/1000); last = now;
@@ -447,14 +451,20 @@ void main(){
     const sun = [Math.cos(el)*Math.sin(az), Math.sin(el), -Math.cos(el)*Math.cos(az)];
     const sy = sun[1], warm = Math.min(1, Math.max(0, sy/0.3)), vis = Math.min(1, Math.max(0, (sy+0.05)/0.1));
     const sunCol = [1.0, 0.5+0.46*warm, 0.22+0.68*warm].map(c=>c*vis*S.sunDim*1.6);
-    const target = S.alt + heightAt(0, 0, t)*0.85;
+    { const sp2 = lkeys.ShiftLeft?6:1.5, fx2 = Math.sin(S.yaw), fz2 = -Math.cos(S.yaw);
+      let mx=0, mz=0;
+      if(lkeys.KeyW){mx+=fx2;mz+=fz2;} if(lkeys.KeyS){mx-=fx2;mz-=fz2;}
+      if(lkeys.KeyA){mx+=fz2;mz-=fx2;} if(lkeys.KeyD){mx-=fz2;mz+=fx2;}
+      velX += (mx*sp2 - velX)*Math.min(1, dt*1.5); velZ += (mz*sp2 - velZ)*Math.min(1, dt*1.5);
+      posX += velX*dt; posZ += velZ*dt; }
+    const target = S.alt + heightAt(posX, posZ, t)*0.85;
     camY += (target - camY)*Math.min(1, dt*6);
     const cy=Math.cos(S.yaw), sY=Math.sin(S.yaw), cp=Math.cos(S.pitch), sp=Math.sin(S.pitch);
     const F=[sY*cp, sp, -cy*cp], R=[cy, 0, sY], Uv=[-sY*sp, cp, cy*sp];
     const tanH = Math.tan(S.fov*Math.PI/360), asp = cv.width/cv.height;
     const exposure = 1.0 + 1.2*(1 - Math.min(1, Math.max(0, (sy+0.2)/0.2)));   // 夜は少しだけ持ち上げる（明るくしすぎない）
     gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform3f(U.uPos, 0, Math.max(0.3, camY), 0);
+    gl.uniform3f(U.uPos, posX, Math.max(0.3, camY), posZ);
     gl.uniform3fv(U.uF, F); gl.uniform3fv(U.uR, R); gl.uniform3fv(U.uU, Uv);
     gl.uniform3fv(U.uSun, sun); gl.uniform3fv(U.uSunCol, sunCol);
     gl.uniform2f(U.uTan, tanH*asp, tanH);
@@ -2403,8 +2413,8 @@ requestAnimationFrame(frame);
     const code=btn.dataset.k;
     const on = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keydown',{code})); };
     const off = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keyup',{code})); };
-    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off);
-    btn.addEventListener('pointercancel', off); btn.addEventListener('pointerleave', off);
+    btn.addEventListener('pointerdown', e=>{ try{ btn.setPointerCapture(e.pointerId); }catch(_){} on(e); });
+    btn.addEventListener('pointerup', off); btn.addEventListener('pointercancel', off);
     btn.addEventListener('contextmenu', e=>e.preventDefault());
   });
   document.querySelectorAll('#mPad [data-h]').forEach(btn=>{
@@ -2414,8 +2424,8 @@ requestAnimationFrame(frame);
       alt.value=v; alt.dispatchEvent(new Event('input')); };
     const on=e=>{ e.preventDefault(); step(); iv=setInterval(step,60); };
     const off=()=>{ if(iv){ clearInterval(iv); iv=null; } };
-    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off);
-    btn.addEventListener('pointercancel', off); btn.addEventListener('pointerleave', off);
+    btn.addEventListener('pointerdown', e=>{ try{ btn.setPointerCapture(e.pointerId); }catch(_){} on(e); });
+    btn.addEventListener('pointerup', off); btn.addEventListener('pointercancel', off);
     btn.addEventListener('contextmenu', e=>e.preventDefault());
   });
 })();
