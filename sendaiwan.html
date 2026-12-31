@@ -440,10 +440,6 @@ void main(){
     if(cv.width!==w || cv.height!==h){ cv.width=w; cv.height=h; }
   }
   const t0 = performance.now(); let last = t0, frames = 0, acc = 0, accN = 0, camY = S.alt;
-  let posX = 0, posZ = 0, velX = 0, velZ = 0; const lkeys = {};
-  addEventListener('keydown', e=>{ lkeys[e.code]=true; });
-  addEventListener('keyup', e=>{ lkeys[e.code]=false; });
-  window.__litePos = ()=>({x:posX, z:posZ});
   function draw(now){
     resize();
     const t = (now - t0)/1000, dt = Math.min(0.05, (now-last)/1000); last = now;
@@ -451,20 +447,14 @@ void main(){
     const sun = [Math.cos(el)*Math.sin(az), Math.sin(el), -Math.cos(el)*Math.cos(az)];
     const sy = sun[1], warm = Math.min(1, Math.max(0, sy/0.3)), vis = Math.min(1, Math.max(0, (sy+0.05)/0.1));
     const sunCol = [1.0, 0.5+0.46*warm, 0.22+0.68*warm].map(c=>c*vis*S.sunDim*1.6);
-    { const sp2 = lkeys.ShiftLeft?6:1.5, fx2 = Math.sin(S.yaw), fz2 = -Math.cos(S.yaw);
-      let mx=0, mz=0;
-      if(lkeys.KeyW){mx+=fx2;mz+=fz2;} if(lkeys.KeyS){mx-=fx2;mz-=fz2;}
-      if(lkeys.KeyA){mx+=fz2;mz-=fx2;} if(lkeys.KeyD){mx-=fz2;mz+=fx2;}
-      velX += (mx*sp2 - velX)*Math.min(1, dt*1.5); velZ += (mz*sp2 - velZ)*Math.min(1, dt*1.5);
-      posX += velX*dt; posZ += velZ*dt; }
-    const target = S.alt + heightAt(posX, posZ, t)*0.85;
+    const target = S.alt + heightAt(0, 0, t)*0.85;
     camY += (target - camY)*Math.min(1, dt*6);
     const cy=Math.cos(S.yaw), sY=Math.sin(S.yaw), cp=Math.cos(S.pitch), sp=Math.sin(S.pitch);
     const F=[sY*cp, sp, -cy*cp], R=[cy, 0, sY], Uv=[-sY*sp, cp, cy*sp];
     const tanH = Math.tan(S.fov*Math.PI/360), asp = cv.width/cv.height;
     const exposure = 1.0 + 1.2*(1 - Math.min(1, Math.max(0, (sy+0.2)/0.2)));   // 夜は少しだけ持ち上げる（明るくしすぎない）
     gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform3f(U.uPos, posX, Math.max(0.3, camY), posZ);
+    gl.uniform3f(U.uPos, 0, Math.max(0.3, camY), 0);
     gl.uniform3fv(U.uF, F); gl.uniform3fv(U.uR, R); gl.uniform3fv(U.uU, Uv);
     gl.uniform3fv(U.uSun, sun); gl.uniform3fv(U.uSunCol, sunCol);
     gl.uniform2f(U.uTan, tanH*asp, tanH);
@@ -2332,23 +2322,11 @@ requestAnimationFrame(frame);
   #wxChip{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(74px + env(safe-area-inset-top));z-index:6;
     display:none;color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
     background:rgba(10,14,20,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  #mPad{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));z-index:6;
     display:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:6px}
-  #mPad button{font:inherit;color:#fff;font-size:19px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
     background:rgba(10,14,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:none;user-select:none;-webkit-user-select:none}
-  #mPad button:active{background:rgba(70,140,220,.55)}
-  #mPad .up{grid-column:2;grid-row:1} #mPad .left{grid-column:1;grid-row:2} #mPad .down{grid-column:2;grid-row:3} #mPad .right{grid-column:3;grid-row:2}
-  #mPad .hUp{grid-column:3;grid-row:1;font-size:13px} #mPad .hDn{grid-column:1;grid-row:1;font-size:13px}
-  @media (pointer:coarse){ #mPad{display:grid} }
-  body.clean #hatsuBanner,body.clean #wxChip,body.clean #mPad{opacity:0;pointer-events:none}
 </style>
 <div id="hatsuBanner" role="button" aria-label="初日の出カウントダウン"><div class="t1"></div><div class="t2"></div></div>
 <div id="wxChip"></div>
-<div id="mPad" aria-label="移動ボタン">
-  <button class="hDn" data-h="-1">下</button><button class="up" data-k="KeyW">▲</button><button class="hUp" data-h="1">上</button>
-  <button class="left" data-k="KeyA">◀</button><button class="right" data-k="KeyD">▶</button>
-  <button class="down" data-k="KeyS">▼</button>
-</div>
 <script>
 (function(){
   "use strict";
@@ -2404,30 +2382,6 @@ requestAnimationFrame(frame);
     }catch(e){ chip.style.display='none'; }
   }
   wx(); setInterval(wx, 600000);
-  // ---- スマホ用パッド ----
-  if(matchMedia('(pointer:coarse)').matches){
-    const hint=document.getElementById('hint');
-    if(hint) hint.textContent='ドラッグで見回す ・ ピンチで高さ ・ 右下のボタンで漂う ・ Hで表示切替';
-  }
-  document.querySelectorAll('#mPad [data-k]').forEach(btn=>{
-    const code=btn.dataset.k;
-    const on = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keydown',{code})); };
-    const off = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keyup',{code})); };
-    btn.addEventListener('pointerdown', e=>{ try{ btn.setPointerCapture(e.pointerId); }catch(_){} on(e); });
-    btn.addEventListener('pointerup', off); btn.addEventListener('pointercancel', off);
-    btn.addEventListener('contextmenu', e=>e.preventDefault());
-  });
-  document.querySelectorAll('#mPad [data-h]').forEach(btn=>{
-    const dir=+btn.dataset.h, alt=document.getElementById('alt'); let iv=null;
-    const step=()=>{ let v=parseFloat(alt.value)*(dir>0?1.06:1/1.06);
-      v=Math.max(parseFloat(alt.min), Math.min(parseFloat(alt.max), v));
-      alt.value=v; alt.dispatchEvent(new Event('input')); };
-    const on=e=>{ e.preventDefault(); step(); iv=setInterval(step,60); };
-    const off=()=>{ if(iv){ clearInterval(iv); iv=null; } };
-    btn.addEventListener('pointerdown', e=>{ try{ btn.setPointerCapture(e.pointerId); }catch(_){} on(e); });
-    btn.addEventListener('pointerup', off); btn.addEventListener('pointercancel', off);
-    btn.addEventListener('contextmenu', e=>e.preventDefault());
-  });
 })();
 </script>
 </body>
