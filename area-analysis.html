@@ -76,6 +76,8 @@ section{padding:52px 0}
 .takeaways li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 
 .hero .subtitle{font-size:clamp(17px,3.4vw,24px);font-weight:900;color:var(--gold);letter-spacing:.06em;margin:6px 0 0}
+.ytwrap{position:relative;max-width:820px;margin:18px auto 6px;aspect-ratio:16/9;background:#000;border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* ---------- 共有ボタン ---------- */
 .share{margin:26px auto 6px;max-width:820px;text-align:center}
 .share .sh-t{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.24em;font-size:12px;color:var(--gold);margin:0 0 12px}
@@ -608,7 +610,7 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   </ul>
 
   <nav class="toc" aria-label="目次">
-    <a href="#board">ランキング</a><a href="#genres">飲食店の業種別</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ridership">乗降客数</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
+    <a href="#board">ランキング</a><a href="#genres">飲食店の業種別</a><a href="#verify">閉店倒産の検証</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ridership">乗降客数</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
   </nav>
   <div class="share" aria-label="このページを共有">
     <p class="sh-t">SHARE</p>
@@ -957,6 +959,27 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 
 
 
+
+<!-- ============ VERIFY ============ -->
+<section id="verify" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>閉店倒産の検証 ― 生き残る確率</h2></div>
+  <p class="sec-sub">結論。<strong>7年で開店170件・閉店122件。</strong><br>94店を店名で追ったら、残っていたのは52.1%。出店は「出す場所」と「残れるか」の両方。</p>
+  <div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/p8L6sP7P4cI" title="【AI検証動画】仙台のラーメン店の閉店倒産を検証" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="hero-note">AIが仙台のラーメン店の閉店倒産を全部検証した記録。「倒産79件」の正体も含めて検証済み（店主の検証、2026年12月）。</p>
+  <h3 class="subhead">人口10万人あたり ラーメン掲載件数（全国比較）</h3>
+  <div class="workers-grid">
+    <div class="wrow"><div class="wh"><span class="wn">1位 大阪市</span><span class="wv num">48.1<small>件</small></span></div><div class="wbar"><i style="width:100%"></i></div><p class="wd">掲載1,349件 ／ 人口2,805,371人</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">2位 福岡市</span><span class="wv num">45.3<small>件</small></span></div><div class="wbar"><i style="width:94%"></i></div><p class="wd">掲載754件 ／ 人口1,662,793人</p></div>
+    <div class="wrow me"><div class="wh"><span class="wn">3位 仙台市</span><span class="wv num">39.6<small>件</small></span></div><div class="wbar"><i style="width:82%"></i></div><p class="wd">掲載434件 ／ 人口1,096,146人。<b>仙台は全国3位。</b></p></div>
+    <div class="wrow"><div class="wh"><span class="wn">4位 東京都（全体）</span><span class="wv num">38.4<small>件</small></span></div><div class="wbar"><i style="width:80%"></i></div><p class="wd">掲載5,462件 ／ 人口14,236,627人</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">5位 札幌市</span><span class="wv num">35.9<small>件</small></span></div><div class="wbar"><i style="width:75%"></i></div><p class="wd">掲載704件 ／ 人口1,961,996人</p></div>
+    <div class="wrow"><div class="wh"><span class="wn">6位 名古屋市</span><span class="wv num">35.8<small>件</small></span></div><div class="wbar"><i style="width:74%"></i></div><p class="wd">掲載840件 ／ 人口2,345,186人</p></div>
+  </div>
+  <p class="hero-note">食べログ「ラーメン」掲載件数（2026年12月1日更新）／人口は令和7年国勢調査。掲載件数であり実店舗数ではない。専門店以外も含む。東京は23区単独のページが取れず東京都全体。</p>
+</div>
+</section>
+
 <!-- ============ NOTES / SOURCES ============ -->
 <section id="notes" style="padding-top:8px">
 <div class="wrap">
@@ -998,6 +1021,15 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
       <li>分類：筆頭がラーメン類＝専門店。中華・食堂・居酒屋・そば主体は除外。閉店表示0件。</li>
     </ul>
   </details>
+
+  <details class="srcbox">
+    <summary>閉店倒産の検証・全国比較</summary>
+    <ul class="src">
+      <li>閉店倒産の検証：店主のAI検証（2026年12月）。仙台市は7年で開店170件・閉店122件、94店を店名で追跡し残っていたのは52.1%。詳細は「店主からのお知らせ」掲載の検証とYouTube動画【AI検証動画】仙台のラーメン店の閉店倒産を検証。</li>
+      <li>全国比較：食べログ「ラーメン」掲載件数（2026年12月1日更新）と令和7年国勢調査の人口で算出。掲載件数であり実店舗数ではない。</li>
+    </ul>
+  </details>
+
 
   <details class="srcbox">
     <summary>乗降客数（仙台市交通局・JR東日本、2024年度）</summary>
