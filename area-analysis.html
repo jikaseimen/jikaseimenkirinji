@@ -74,6 +74,18 @@ section{padding:52px 0}
 .takeaways{list-style:none;margin:26px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:760px){.takeaways{grid-template-columns:1fr}}
 .takeaways li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+
+/* ---------- 共有ボタン ---------- */
+.share{margin:26px auto 6px;max-width:820px;text-align:center}
+.share .sh-t{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.24em;font-size:12px;color:var(--gold);margin:0 0 12px}
+.share .sh-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.share a,.share button{display:inline-flex;align-items:center;gap:7px;font:700 14px "Zen Kaku Gothic New",sans-serif;color:#fff;text-decoration:none;border:1px solid var(--line2);border-radius:999px;padding:9px 18px;cursor:pointer;background:var(--panel2)}
+.share a.sh-x{background:#000;border-color:#333}
+.share a.sh-line{background:#06c755;border-color:#06c755}
+.share a.sh-fb{background:#1877f2;border-color:#1877f2}
+.share a.sh-hb{background:#00a4de;border-color:#00a4de}
+.share button.sh-cp{background:var(--gold);border-color:var(--gold);color:#141414}
+.share .sh-msg{display:block;min-height:1.2em;font-size:12px;color:var(--teal);margin-top:8px}
 .takeaways .tn{font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;letter-spacing:.14em;color:var(--gold);margin:0 0 6px}
 .takeaways .tt{font-weight:900;font-size:18px;line-height:1.5;margin:0 0 6px}
 .takeaways .td{font-size:14.5px;color:var(--ink2);margin:0;line-height:1.8}
@@ -596,6 +608,17 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   <nav class="toc" aria-label="目次">
     <a href="#board">ランキング</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
   </nav>
+  <div class="share" aria-label="このページを共有">
+    <p class="sh-t">SHARE</p>
+    <div class="sh-row">
+      <a class="sh-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=%E3%82%B0%E3%83%AB%E3%83%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E3%82%B9%E3%82%AF%E3%83%AC%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%E3%81%97%E3%81%A6%E4%BB%99%E5%8F%B0%E3%81%AE%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%BA%97%E3%80%81%E5%85%A8%E9%83%A8%E6%95%B0%E3%81%88%E3%81%9F%E4%BB%B6%E3%80%82%E5%8C%97%E4%BB%99%E5%8F%B0%E3%81%AF36%2C399%E4%BA%BA%E3%81%AB9%E8%BB%92%E3%80%82%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92%E3%81%AF33%2C963%E4%BA%BA%E3%81%AB83%E8%BB%92%E3%80%82%E4%BA%BA%E5%8F%A3%E3%81%AF%E3%81%BB%E3%81%BC%E5%90%8C%E3%81%98%E3%80%82%E5%BA%97%E3%81%AE%E6%95%B0%E3%81%AF9%E5%80%8D%E3%80%82&url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">Xでポスト</a>
+      <a class="sh-line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">LINEで送る</a>
+      <a class="sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">Facebook</a>
+      <a class="sh-hb" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/panel/?url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">はてなブックマーク</a>
+      <button type="button" class="sh-cp">URLをコピー</button>
+    </div>
+    <small class="sh-msg" aria-live="polite"></small>
+  </div>
 </div>
 </header>
 
@@ -964,6 +987,18 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
       <li>店舗ピン：店名なし。ピンの位置は目安です。実際の店舗の場所ではありません。円内の分布イメージとして店舗数分を配置。</li>
     </ul>
   </details>
+
+  <div class="share" aria-label="このページを共有">
+    <p class="sh-t">SHARE</p>
+    <div class="sh-row">
+      <a class="sh-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=%E3%82%B0%E3%83%AB%E3%83%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%82%92%E3%82%B9%E3%82%AF%E3%83%AC%E3%82%A4%E3%83%94%E3%83%B3%E3%82%B0%E3%81%97%E3%81%A6%E4%BB%99%E5%8F%B0%E3%81%AE%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%BA%97%E3%80%81%E5%85%A8%E9%83%A8%E6%95%B0%E3%81%88%E3%81%9F%E4%BB%B6%E3%80%82%E5%8C%97%E4%BB%99%E5%8F%B0%E3%81%AF36%2C399%E4%BA%BA%E3%81%AB9%E8%BB%92%E3%80%82%E5%8B%BE%E5%BD%93%E5%8F%B0%E5%85%AC%E5%9C%92%E3%81%AF33%2C963%E4%BA%BA%E3%81%AB83%E8%BB%92%E3%80%82%E4%BA%BA%E5%8F%A3%E3%81%AF%E3%81%BB%E3%81%BC%E5%90%8C%E3%81%98%E3%80%82%E5%BA%97%E3%81%AE%E6%95%B0%E3%81%AF9%E5%80%8D%E3%80%82&url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">Xでポスト</a>
+      <a class="sh-line" target="_blank" rel="noopener" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">LINEで送る</a>
+      <a class="sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">Facebook</a>
+      <a class="sh-hb" target="_blank" rel="noopener" href="https://b.hatena.ne.jp/entry/panel/?url=https%3A%2F%2Fjikaseimen.github.io%2Fjikaseimenkirinji%2Farea-analysis.html">はてなブックマーク</a>
+      <button type="button" class="sh-cp">URLをコピー</button>
+    </div>
+    <small class="sh-msg" aria-live="polite"></small>
+  </div>
 
   <footer>
     <p>確認日：2026年12月29日。人口・世帯は2020年国勢調査ベースの加工値。店舗はグルメサイトをスクレイピングして取得（「ラーメン・つけ麺」、半径1km、同日取得）。筆頭がラーメン類の店を専門店とした。判定は距離表示ベース。中心部は重複カウントあり。</p>
@@ -1952,6 +1987,10 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   }
 })();
 
+</script>
+
+<script>
+document.querySelectorAll('.sh-cp').forEach(function(b){b.addEventListener('click',function(){var msg=b.closest('.share').querySelector('.sh-msg');function done(){msg.textContent='URLをコピーしました';setTimeout(function(){msg.textContent=''},2500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html').then(done).catch(function(){msg.textContent='コピーできませんでした'})}else{var t=document.createElement('textarea');t.value='https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){msg.textContent='コピーできませんでした'}document.body.removeChild(t)}})});
 </script>
 </body>
 </html>
