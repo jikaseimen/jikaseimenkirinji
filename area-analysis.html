@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <script>try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-on");if(window.innerWidth<760||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)){document.documentElement.classList.add("motion-lite");}}}catch(e){}</script>
 <link rel="icon" href="data:,">
-<title>仙台ラーメン出店分析サイト</title>
-<meta name="description" content="結論：中心部は密集、北仙台は薄い。グルメサイトをスクレイピングして駅から半径1kmのラーメン専門店を数えた。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:type" content="website"><meta property="og:title" content="仙台ラーメン出店分析サイト"><meta property="og:description" content="仙台6エリアのラーメン専門店を、駅から半径1kmでグルメサイトで数え直しました。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:url" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html"><meta property="og:image" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis-ogp.png"><meta name="twitter:card" content="summary_large_image">
+<title>仙台飲食店出店分析サイト</title>
+<meta name="description" content="結論：中心部は密集、北仙台は薄い。グルメサイトをスクレイピングして駅から半径1kmのラーメン専門店を数えた。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:type" content="website"><meta property="og:title" content="仙台飲食店出店分析サイト"><meta property="og:description" content="仙台6エリアのラーメン専門店を、駅から半径1kmでグルメサイトで数え直しました。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:url" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html"><meta property="og:image" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis-ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -568,9 +568,9 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 <header class="hero">
 <div class="wrap">
   <p class="date">仙台6エリア ・ 駅から半径1km ・ 2026年12月29日調べ</p>
-  <h1>仙台ラーメン<span class="hl-t">出店分析</span>サイト</h1>
+  <h1>仙台飲食店<span class="hl-t">出店分析</span>サイト</h1>
   <p class="subtitle">グルメサイトをスクレイピングしました</p>
-  <p class="lead">結論。<strong>中心部は密集。北仙台は薄い。</strong><br>6駅・半径1kmのラーメン専門店を、<strong>グルメサイトをスクレイピングして集計</strong>した。</p>
+  <p class="lead">結論。<strong>中心部は密集。北仙台は薄い。</strong><br>6駅・半径1kmのラーメン専門店と、<strong>飲食店の業種別</strong>を、グルメサイトをスクレイピングして集計した。</p>
 
   <div class="duel" aria-label="北仙台と勾当台公園の対比">
     <div class="side kita">
@@ -608,7 +608,7 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   </ul>
 
   <nav class="toc" aria-label="目次">
-    <a href="#board">ランキング</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ridership">乗降客数</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#genres">飲食店の業種別</a><a href="#notes">注意点・出典</a>
+    <a href="#board">ランキング</a><a href="#genres">飲食店の業種別</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ridership">乗降客数</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
   </nav>
   <div class="share" aria-label="このページを共有">
     <p class="sh-t">SHARE</p>
@@ -722,6 +722,26 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
     </article>
   </div>
   <p class="hero-note">「1軒あたり」＝人口÷専門店数。409人 vs 4,044人。約10倍差。</p>
+</div>
+</section>
+
+<!-- ============ GENRES ============ -->
+<section id="genres" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>飲食店の業種別 ― 半径1kmの掲載件数</h2></div>
+  <p class="sec-sub">結論。<strong>勾当台公園が全ジャンル最多。</strong><br>どの駅でも居酒屋が最大。ラーメンは中心部3駅に集中。</p>
+  <table class="mini">
+    <thead><tr><th>駅</th><th class="num">全ジャンル</th><th class="num">ラーメン</th><th class="num">そば</th><th class="num">うどん</th><th class="num">寿司</th><th class="num">焼肉</th><th class="num">居酒屋</th><th class="num">カフェ・喫茶店</th></tr></thead>
+    <tbody>
+      <tr><td data-l="駅"><strong>勾当台公園駅</strong></td><td data-l="全ジャンル" class="num">3,050件</td><td data-l="ラーメン" class="num">120件</td><td data-l="そば" class="num">57件</td><td data-l="うどん" class="num">32件</td><td data-l="寿司" class="num">88件</td><td data-l="焼肉" class="num">91件</td><td data-l="居酒屋" class="num">813件</td><td data-l="カフェ" class="num">300件</td></tr>
+      <tr><td data-l="駅"><strong>仙台駅</strong></td><td data-l="全ジャンル" class="num">2,303件</td><td data-l="ラーメン" class="num">111件</td><td data-l="そば" class="num">36件</td><td data-l="うどん" class="num">28件</td><td data-l="寿司" class="num">66件</td><td data-l="焼肉" class="num">65件</td><td data-l="居酒屋" class="num">554件</td><td data-l="カフェ" class="num">264件</td></tr>
+      <tr><td data-l="駅"><strong>北四番丁駅</strong></td><td data-l="全ジャンル" class="num">1,679件</td><td data-l="ラーメン" class="num">77件</td><td data-l="そば" class="num">37件</td><td data-l="うどん" class="num">16件</td><td data-l="寿司" class="num">47件</td><td data-l="焼肉" class="num">51件</td><td data-l="居酒屋" class="num">390件</td><td data-l="カフェ" class="num">175件</td></tr>
+      <tr><td data-l="駅"><strong>長町駅</strong></td><td data-l="全ジャンル" class="num">292件</td><td data-l="ラーメン" class="num">17件</td><td data-l="そば" class="num">7件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">10件</td><td data-l="焼肉" class="num">11件</td><td data-l="居酒屋" class="num">43件</td><td data-l="カフェ" class="num">41件</td></tr>
+      <tr><td data-l="駅"><strong>北仙台駅</strong></td><td data-l="全ジャンル" class="num">236件</td><td data-l="ラーメン" class="num">14件</td><td data-l="そば" class="num">4件</td><td data-l="うどん" class="num">3件</td><td data-l="寿司" class="num">3件</td><td data-l="焼肉" class="num">5件</td><td data-l="居酒屋" class="num">32件</td><td data-l="カフェ" class="num">35件</td></tr>
+      <tr><td data-l="駅"><strong>泉中央駅</strong></td><td data-l="全ジャンル" class="num">235件</td><td data-l="ラーメン" class="num">10件</td><td data-l="そば" class="num">5件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">6件</td><td data-l="焼肉" class="num">7件</td><td data-l="居酒屋" class="num">49件</td><td data-l="カフェ" class="num">15件</td></tr>
+    </tbody>
+  </table>
+  <p class="hero-note">グルメサイトの駅検索・半径1kmのジャンル別掲載件数（2026年12月31日確認）。専門店数（筆頭ジャンルで判定）とは数え方が違う。1店が複数ジャンルに出るため、ジャンル別の合計は全ジャンルと一致しない。</p>
 </div>
 </section>
 
@@ -936,25 +956,6 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 </section>
 
 
-<!-- ============ GENRES ============ -->
-<section id="genres" style="padding-top:8px">
-<div class="wrap">
-  <div class="sec-head"><h2>飲食店の業種別 ― 半径1kmの掲載件数</h2></div>
-  <p class="sec-sub">結論。<strong>勾当台公園が全ジャンル最多。</strong><br>どの駅でも居酒屋が最大。ラーメンは中心部3駅に集中。</p>
-  <table class="mini">
-    <thead><tr><th>駅</th><th class="num">全ジャンル</th><th class="num">ラーメン</th><th class="num">そば</th><th class="num">うどん</th><th class="num">寿司</th><th class="num">焼肉</th><th class="num">居酒屋</th><th class="num">カフェ・喫茶店</th></tr></thead>
-    <tbody>
-      <tr><td data-l="駅"><strong>勾当台公園駅</strong></td><td data-l="全ジャンル" class="num">3,050件</td><td data-l="ラーメン" class="num">120件</td><td data-l="そば" class="num">57件</td><td data-l="うどん" class="num">32件</td><td data-l="寿司" class="num">88件</td><td data-l="焼肉" class="num">91件</td><td data-l="居酒屋" class="num">813件</td><td data-l="カフェ" class="num">300件</td></tr>
-      <tr><td data-l="駅"><strong>仙台駅</strong></td><td data-l="全ジャンル" class="num">2,303件</td><td data-l="ラーメン" class="num">111件</td><td data-l="そば" class="num">36件</td><td data-l="うどん" class="num">28件</td><td data-l="寿司" class="num">66件</td><td data-l="焼肉" class="num">65件</td><td data-l="居酒屋" class="num">554件</td><td data-l="カフェ" class="num">264件</td></tr>
-      <tr><td data-l="駅"><strong>北四番丁駅</strong></td><td data-l="全ジャンル" class="num">1,679件</td><td data-l="ラーメン" class="num">77件</td><td data-l="そば" class="num">37件</td><td data-l="うどん" class="num">16件</td><td data-l="寿司" class="num">47件</td><td data-l="焼肉" class="num">51件</td><td data-l="居酒屋" class="num">390件</td><td data-l="カフェ" class="num">175件</td></tr>
-      <tr><td data-l="駅"><strong>長町駅</strong></td><td data-l="全ジャンル" class="num">292件</td><td data-l="ラーメン" class="num">17件</td><td data-l="そば" class="num">7件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">10件</td><td data-l="焼肉" class="num">11件</td><td data-l="居酒屋" class="num">43件</td><td data-l="カフェ" class="num">41件</td></tr>
-      <tr><td data-l="駅"><strong>北仙台駅</strong></td><td data-l="全ジャンル" class="num">236件</td><td data-l="ラーメン" class="num">14件</td><td data-l="そば" class="num">4件</td><td data-l="うどん" class="num">3件</td><td data-l="寿司" class="num">3件</td><td data-l="焼肉" class="num">5件</td><td data-l="居酒屋" class="num">32件</td><td data-l="カフェ" class="num">35件</td></tr>
-      <tr><td data-l="駅"><strong>泉中央駅</strong></td><td data-l="全ジャンル" class="num">235件</td><td data-l="ラーメン" class="num">10件</td><td data-l="そば" class="num">5件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">6件</td><td data-l="焼肉" class="num">7件</td><td data-l="居酒屋" class="num">49件</td><td data-l="カフェ" class="num">15件</td></tr>
-    </tbody>
-  </table>
-  <p class="hero-note">グルメサイトの駅検索・半径1kmのジャンル別掲載件数（2026年12月31日確認）。専門店数（筆頭ジャンルで判定）とは数え方が違う。1店が複数ジャンルに出るため、ジャンル別の合計は全ジャンルと一致しない。</p>
-</div>
-</section>
 
 <!-- ============ NOTES / SOURCES ============ -->
 <section id="notes" style="padding-top:8px">
