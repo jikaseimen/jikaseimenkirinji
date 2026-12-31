@@ -606,7 +606,7 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   </ul>
 
   <nav class="toc" aria-label="目次">
-    <a href="#board">ランキング</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#notes">注意点・出典</a>
+    <a href="#board">ランキング</a><a href="#map3d">3D地図（PLATEAU）</a><a href="#workers">働く人</a><a href="#ridership">乗降客数</a><a href="#ring">店舗数の割合</a><a href="#docket">エリア別（要点3つ）</a><a href="#genres">飲食店の業種別</a><a href="#notes">注意点・出典</a>
   </nav>
   <div class="share" aria-label="このページを共有">
     <p class="sh-t">SHARE</p>
@@ -799,6 +799,27 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 </div>
 </section>
 
+
+<!-- ============ RIDERSHIP ============ -->
+<section id="ridership" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>乗降客数 ― 駅の流れ</h2></div>
+  <p class="sec-sub">結論。<strong>仙台駅が桁違い。</strong><br>地下鉄だけなら泉中央が最多。北四番丁は流れより住む人の街。</p>
+  <table class="mini">
+    <thead><tr><th>駅</th><th class="num">地下鉄（南北線）乗車</th><th class="num">JR乗車</th><th class="num">乗車合計</th><th class="num">乗降換算</th></tr></thead>
+    <tbody>
+      <tr><td data-l="駅"><strong>仙台駅</strong></td><td data-l="地下鉄乗車" class="num">52,276人</td><td data-l="JR乗車" class="num">92,919人</td><td data-l="乗車合計" class="num">145,195人</td><td data-l="乗降換算" class="num">290,390人</td></tr>
+      <tr><td data-l="駅"><strong>泉中央駅</strong></td><td data-l="地下鉄乗車" class="num">23,970人</td><td data-l="JR乗車" class="num">―</td><td data-l="乗車合計" class="num">23,970人</td><td data-l="乗降換算" class="num">47,940人</td></tr>
+      <tr><td data-l="駅"><strong>長町駅</strong></td><td data-l="地下鉄乗車" class="num">9,107人</td><td data-l="JR乗車" class="num">9,570人</td><td data-l="乗車合計" class="num">18,677人</td><td data-l="乗降換算" class="num">37,354人</td></tr>
+      <tr><td data-l="駅"><strong>勾当台公園駅</strong></td><td data-l="地下鉄乗車" class="num">16,938人</td><td data-l="JR乗車" class="num">―</td><td data-l="乗車合計" class="num">16,938人</td><td data-l="乗降換算" class="num">33,876人</td></tr>
+      <tr><td data-l="駅"><strong>北仙台駅</strong></td><td data-l="地下鉄乗車" class="num">8,424人</td><td data-l="JR乗車" class="num">4,282人</td><td data-l="乗車合計" class="num">12,706人</td><td data-l="乗降換算" class="num">25,412人</td></tr>
+      <tr><td data-l="駅"><strong>北四番丁駅</strong></td><td data-l="地下鉄乗車" class="num">9,199人</td><td data-l="JR乗車" class="num">―</td><td data-l="乗車合計" class="num">9,199人</td><td data-l="乗降換算" class="num">18,398人</td></tr>
+    </tbody>
+  </table>
+  <p class="hero-note">1日平均・2024年度。公式公表は「乗車人員」のみのため、乗降換算は乗車人員×2。仙台駅の地下鉄は南北線分（東西線込みの地下鉄全体は82,105人）。出典：仙台市交通局「駅別乗車人員の推移」、JR東日本「各駅の乗車人員」。</p>
+</div>
+</section>
+
 <!-- ============ RING ============ -->
 <section id="ring" style="padding-top:8px">
 <div class="wrap">
@@ -912,6 +933,27 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 </div>
 </section>
 
+
+<!-- ============ GENRES ============ -->
+<section id="genres" style="padding-top:8px">
+<div class="wrap">
+  <div class="sec-head"><h2>飲食店の業種別 ― 半径1kmの掲載件数</h2></div>
+  <p class="sec-sub">結論。<strong>勾当台公園が全ジャンル最多。</strong><br>どの駅でも居酒屋が最大。ラーメンは中心部3駅に集中。</p>
+  <table class="mini">
+    <thead><tr><th>駅</th><th class="num">全ジャンル</th><th class="num">ラーメン</th><th class="num">そば</th><th class="num">うどん</th><th class="num">寿司</th><th class="num">焼肉</th><th class="num">居酒屋</th><th class="num">カフェ・喫茶店</th></tr></thead>
+    <tbody>
+      <tr><td data-l="駅"><strong>勾当台公園駅</strong></td><td data-l="全ジャンル" class="num">3,050件</td><td data-l="ラーメン" class="num">120件</td><td data-l="そば" class="num">57件</td><td data-l="うどん" class="num">32件</td><td data-l="寿司" class="num">88件</td><td data-l="焼肉" class="num">91件</td><td data-l="居酒屋" class="num">813件</td><td data-l="カフェ" class="num">300件</td></tr>
+      <tr><td data-l="駅"><strong>仙台駅</strong></td><td data-l="全ジャンル" class="num">2,303件</td><td data-l="ラーメン" class="num">111件</td><td data-l="そば" class="num">36件</td><td data-l="うどん" class="num">28件</td><td data-l="寿司" class="num">66件</td><td data-l="焼肉" class="num">65件</td><td data-l="居酒屋" class="num">554件</td><td data-l="カフェ" class="num">264件</td></tr>
+      <tr><td data-l="駅"><strong>北四番丁駅</strong></td><td data-l="全ジャンル" class="num">1,679件</td><td data-l="ラーメン" class="num">77件</td><td data-l="そば" class="num">37件</td><td data-l="うどん" class="num">16件</td><td data-l="寿司" class="num">47件</td><td data-l="焼肉" class="num">51件</td><td data-l="居酒屋" class="num">390件</td><td data-l="カフェ" class="num">175件</td></tr>
+      <tr><td data-l="駅"><strong>長町駅</strong></td><td data-l="全ジャンル" class="num">292件</td><td data-l="ラーメン" class="num">17件</td><td data-l="そば" class="num">7件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">10件</td><td data-l="焼肉" class="num">11件</td><td data-l="居酒屋" class="num">43件</td><td data-l="カフェ" class="num">41件</td></tr>
+      <tr><td data-l="駅"><strong>北仙台駅</strong></td><td data-l="全ジャンル" class="num">236件</td><td data-l="ラーメン" class="num">14件</td><td data-l="そば" class="num">4件</td><td data-l="うどん" class="num">3件</td><td data-l="寿司" class="num">3件</td><td data-l="焼肉" class="num">5件</td><td data-l="居酒屋" class="num">32件</td><td data-l="カフェ" class="num">35件</td></tr>
+      <tr><td data-l="駅"><strong>泉中央駅</strong></td><td data-l="全ジャンル" class="num">235件</td><td data-l="ラーメン" class="num">10件</td><td data-l="そば" class="num">5件</td><td data-l="うどん" class="num">4件</td><td data-l="寿司" class="num">6件</td><td data-l="焼肉" class="num">7件</td><td data-l="居酒屋" class="num">49件</td><td data-l="カフェ" class="num">15件</td></tr>
+    </tbody>
+  </table>
+  <p class="hero-note">グルメサイトの駅検索・半径1kmのジャンル別掲載件数（2026年12月31日確認）。専門店数（筆頭ジャンルで判定）とは数え方が違う。1店が複数ジャンルに出るため、ジャンル別の合計は全ジャンルと一致しない。</p>
+</div>
+</section>
+
 <!-- ============ NOTES / SOURCES ============ -->
 <section id="notes" style="padding-top:8px">
 <div class="wrap">
@@ -944,7 +986,7 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
   <p class="hero-note">地価は出典・基準日が違う。横比較は目安。</p>
 
   <h3 class="subhead">出典</h3>
-  <p class="sec-sub" style="margin-bottom:6px">確認日は全て2026年12月29日。引用時は出典と確認日を一緒に。</p>
+  <p class="sec-sub" style="margin-bottom:6px">確認日は各出典に記載（2026年12月29日／31日）。引用時は出典と確認日を一緒に。</p>
 
   <details class="srcbox" open>
     <summary>店舗（グルメサイトなんとかログのスクレイピング）と分類の方法</summary>
@@ -953,6 +995,21 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
       <li>分類：筆頭がラーメン類＝専門店。中華・食堂・居酒屋・そば主体は除外。閉店表示0件。</li>
     </ul>
   </details>
+
+  <details class="srcbox">
+    <summary>乗降客数（仙台市交通局・JR東日本、2024年度）</summary>
+    <ul class="src">
+      <li>地下鉄：仙台市交通局「仙台市地下鉄 駅別乗車人員の推移」（2024年度・1日平均）。JR：JR東日本「各駅の乗車人員」（2024年度・1日平均）。どちらも公式公表は乗車人員のみのため、乗降客数は乗車人員×2の換算値。仙台駅は地下鉄南北線とJRの合算（地下鉄東西線分は含まない）。確認日は2026年12月31日。</li>
+    </ul>
+  </details>
+
+  <details class="srcbox">
+    <summary>飲食店の業種別（グルメサイトのジャンル別掲載件数）</summary>
+    <ul class="src">
+      <li>グルメサイトの駅検索・半径1kmで、ジャンルごとの掲載件数を取得。対象ジャンル：ラーメン・つけ麺、そば、うどん、寿司、焼肉、居酒屋、カフェ・喫茶店。2026年12月31日取得。専門店数（筆頭ジャンルで判定）とは集計方法が異なる。</li>
+    </ul>
+  </details>
+
 
   <details class="srcbox">
     <summary>人口・世帯（主値、2020年国勢調査ベース加工）</summary>
