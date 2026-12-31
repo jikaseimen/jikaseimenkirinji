@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="dark">
 <script>try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion-on");if(window.innerWidth<760||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)){document.documentElement.classList.add("motion-lite");}}}catch(e){}</script>
 <link rel="icon" href="data:,">
-<title>グルメサイトをスクレイピングして仙台のラーメン店を全部数えた件。</title>
-<meta name="description" content="結論：中心部は密集、北仙台は薄い。グルメサイトをスクレイピングして駅から半径1kmのラーメン専門店を数えた。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:type" content="website"><meta property="og:title" content="グルメサイトをスクレイピングして仙台のラーメン店を全部数えた件。"><meta property="og:description" content="仙台6エリアのラーメン専門店を、駅から半径1kmでグルメサイトで数え直しました。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:url" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html"><meta property="og:image" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis-ogp.png"><meta name="twitter:card" content="summary_large_image">
+<title>仙台ラーメン出店分析サイト</title>
+<meta name="description" content="結論：中心部は密集、北仙台は薄い。グルメサイトをスクレイピングして駅から半径1kmのラーメン専門店を数えた。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:type" content="website"><meta property="og:title" content="仙台ラーメン出店分析サイト"><meta property="og:description" content="仙台6エリアのラーメン専門店を、駅から半径1kmでグルメサイトで数え直しました。北仙台は3.6万人に9軒、勾当台公園は3.4万人に83軒。"><meta property="og:url" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis.html"><meta property="og:image" content="https://jikaseimen.github.io/jikaseimenkirinji/area-analysis-ogp.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -75,6 +75,7 @@ section{padding:52px 0}
 @media(max-width:760px){.takeaways{grid-template-columns:1fr}}
 .takeaways li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
 
+.hero .subtitle{font-size:clamp(17px,3.4vw,24px);font-weight:900;color:var(--gold);letter-spacing:.06em;margin:6px 0 0}
 /* ---------- 共有ボタン ---------- */
 .share{margin:26px auto 6px;max-width:820px;text-align:center}
 .share .sh-t{font-family:"Archivo",sans-serif;font-weight:700;letter-spacing:.24em;font-size:12px;color:var(--gold);margin:0 0 12px}
@@ -567,7 +568,8 @@ html.motion-on .frow.wave{animation:rowWave .7s ease-out}
 <header class="hero">
 <div class="wrap">
   <p class="date">仙台6エリア ・ 駅から半径1km ・ 2026年12月29日調べ</p>
-  <h1>グルメサイトをスクレイピングして<br>仙台のラーメン店を<span class="hl-t">全部数えた</span>件。</h1>
+  <h1>仙台ラーメン<span class="hl-t">出店分析</span>サイト</h1>
+  <p class="subtitle">グルメサイトをスクレイピングしました</p>
   <p class="lead">結論。<strong>中心部は密集。北仙台は薄い。</strong><br>6駅・半径1kmのラーメン専門店を、<strong>グルメサイトをスクレイピングして集計</strong>した。</p>
 
   <div class="duel" aria-label="北仙台と勾当台公園の対比">
