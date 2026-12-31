@@ -2312,5 +2312,113 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+
+<style>
+  #hatsuBanner{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top));z-index:6;
+    display:none;text-align:center;color:#fff;padding:10px 22px 12px;border-radius:16px;cursor:pointer;
+    background:rgba(20,12,4,.55);border:1px solid rgba(255,200,140,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #hatsuBanner .t1{font-size:12px;letter-spacing:.14em;color:#ffc98a;font-weight:600}
+  #hatsuBanner .t2{font-size:clamp(22px,6vw,34px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}
+  #wxChip{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(74px + env(safe-area-inset-top));z-index:6;
+    display:none;color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(10,14,20,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #mPad{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(150px + env(safe-area-inset-bottom));z-index:6;
+    display:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:6px}
+  #mPad button{font:inherit;color:#fff;font-size:19px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+    background:rgba(10,14,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:none;user-select:none;-webkit-user-select:none}
+  #mPad button:active{background:rgba(70,140,220,.55)}
+  #mPad .up{grid-column:2;grid-row:1} #mPad .left{grid-column:1;grid-row:2} #mPad .down{grid-column:2;grid-row:3} #mPad .right{grid-column:3;grid-row:2}
+  #mPad .hUp{grid-column:3;grid-row:1;font-size:13px} #mPad .hDn{grid-column:1;grid-row:1;font-size:13px}
+  @media (pointer:coarse){ #mPad{display:grid} }
+  body.clean #hatsuBanner,body.clean #wxChip,body.clean #mPad{opacity:0;pointer-events:none}
+</style>
+<div id="hatsuBanner" role="button" aria-label="初日の出カウントダウン"><div class="t1"></div><div class="t2"></div></div>
+<div id="wxChip"></div>
+<div id="mPad" aria-label="移動ボタン">
+  <button class="hDn" data-h="-1">下</button><button class="up" data-k="KeyW">▲</button><button class="hUp" data-h="1">上</button>
+  <button class="left" data-k="KeyA">◀</button><button class="right" data-k="KeyD">▶</button>
+  <button class="down" data-k="KeyS">▼</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  // ---- 初日の出バナー（仙台・計算値） ----
+  const LAT=38.27, LON=140.87, H0=-0.833;
+  function sunEl(date){
+    const rad=Math.PI/180, n=date.getTime()/86400000+2440587.5-2451545.0;
+    const L=(280.460+0.9856474*n)%360, g=(357.528+0.9856003*n)*rad;
+    const lam=(L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*rad, eps=(23.439-0.0000004*n)*rad;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam), Math.cos(lam)), dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    const gmst=((18.697374558+24.06570982441908*n)%24+24)%24;
+    const H=(gmst*15+LON)*rad-ra, ph=LAT*rad;
+    return Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H))/rad;
+  }
+  function nextSunrise(from){
+    let t=from.getTime(), prev=sunEl(new Date(t));
+    for(let i=0;i<800;i++){ const t2=t+120000, e2=sunEl(new Date(t2));
+      if(prev<H0 && e2>=H0){ let a=t,b=t2; for(let k=0;k<14;k++){ const m=(a+b)/2; if(sunEl(new Date(m))<H0) a=m; else b=m; } return new Date(b); }
+      t=t2; prev=e2; }
+    return null;
+  }
+  const banner=document.getElementById('hatsuBanner'), bt1=banner.querySelector('.t1'), bt2=banner.querySelector('.t2');
+  const jst = d => new Date(d.toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  const hm = d => d.toLocaleTimeString('ja-JP',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Tokyo'});
+  function tick(){
+    const now=new Date();
+    const rise=nextSunrise(new Date(now.getTime()-30*60000));
+    if(!rise){ banner.style.display='none'; return; }
+    const diff=rise-now, j=jst(now), isNY = (j.getMonth()===0 && j.getDate()===1);
+    const name = isNY ? '2027年 初日の出' : '日の出';
+    if(diff>0 && diff<=60*60000){
+      const s=Math.ceil(diff/1000), hh=Math.floor(s/3600), mm=Math.floor(s%3600/60), ss=s%60;
+      bt1.textContent=name+' '+hm(rise);
+      bt2.textContent='あと '+(hh>0?hh+'時間':'')+String(mm).padStart(2,'0')+'分'+String(ss).padStart(2,'0')+'秒';
+      banner.style.display='block';
+    } else if(diff<=0 && diff>-30*60000){
+      bt1.textContent=isNY?'あけましておめでとうございます':name+' '+hm(rise);
+      bt2.textContent=isNY?'初日の出が昇りました':'日の出から '+Math.floor(-diff/60000)+'分';
+      banner.style.display='block';
+    } else banner.style.display='none';
+  }
+  tick(); setInterval(tick,1000);
+  banner.addEventListener('click', ()=>{ const b=document.getElementById('riseBtn'); if(b) b.click(); });
+  // ---- 仙台の実況天気チップ ----
+  const chip=document.getElementById('wxChip');
+  const JA = c => c===0?'快晴':c===1?'晴れ':c===2?'晴れ時々曇り':c===3?'曇り':(c===45||c===48)?'霧':(c>=51&&c<=57)?'霧雨':(c>=61&&c<=67)?'雨':(c>=71&&c<=77)?'雪':(c>=80&&c<=82)?'にわか雨':(c>=85&&c<=86)?'にわか雪':c>=95?'雷雨':'—';
+  async function wx(){
+    try{
+      const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=38.2682&longitude=140.8694&current=temperature_2m,weather_code&timezone=Asia%2FTokyo');
+      const j=await r.json(), c=j.current||{};
+      chip.textContent='仙台 いま '+JA(c.weather_code)+(c.temperature_2m!=null?' '+Math.round(c.temperature_2m)+'℃':'');
+      chip.style.display='block';
+    }catch(e){ chip.style.display='none'; }
+  }
+  wx(); setInterval(wx, 600000);
+  // ---- スマホ用パッド ----
+  if(matchMedia('(pointer:coarse)').matches){
+    const hint=document.getElementById('hint');
+    if(hint) hint.textContent='ドラッグで見回す ・ ピンチで高さ ・ 右下のボタンで漂う ・ Hで表示切替';
+  }
+  document.querySelectorAll('#mPad [data-k]').forEach(btn=>{
+    const code=btn.dataset.k;
+    const on = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keydown',{code})); };
+    const off = e=>{ e.preventDefault(); dispatchEvent(new KeyboardEvent('keyup',{code})); };
+    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointercancel', off); btn.addEventListener('pointerleave', off);
+    btn.addEventListener('contextmenu', e=>e.preventDefault());
+  });
+  document.querySelectorAll('#mPad [data-h]').forEach(btn=>{
+    const dir=+btn.dataset.h, alt=document.getElementById('alt'); let iv=null;
+    const step=()=>{ let v=parseFloat(alt.value)*(dir>0?1.06:1/1.06);
+      v=Math.max(parseFloat(alt.min), Math.min(parseFloat(alt.max), v));
+      alt.value=v; alt.dispatchEvent(new Event('input')); };
+    const on=e=>{ e.preventDefault(); step(); iv=setInterval(step,60); };
+    const off=()=>{ if(iv){ clearInterval(iv); iv=null; } };
+    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off);
+    btn.addEventListener('pointercancel', off); btn.addEventListener('pointerleave', off);
+    btn.addEventListener('contextmenu', e=>e.preventDefault());
+  });
+})();
+</script>
 </body>
 </html>
